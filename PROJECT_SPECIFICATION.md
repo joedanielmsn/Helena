@@ -1,0 +1,717 @@
+# Helena — Product and Engineering Specification
+
+**Document status:** Foundational specification for a fresh implementation  
+**Product:** Helena  
+**Primary first deliverable:** Helena Desktop  
+**Longer-term platform direction:** Helena OS, based on CachyOS  
+**Audience:** Project owner, developers, and coding agents
+
+---
+
+## 1. Executive summary
+
+Helena is intended to be a persistent, personality-led AI companion integrated into the desktop environment. She is not simply a chatbot in a window. The intended experience is a 3D character present on the desktop, able to communicate through voice and conventional controls, maintain useful long-term context, and proactively offer assistance when appropriate.
+
+The project has two related but distinct deliverables:
+
+1. **Helena Desktop** — the first product to build. It contains the companion experience and the services required to make it work.
+2. **Helena OS** — a later Helena-oriented operating-system experience based initially on CachyOS. The intention is to reuse its installer and proven infrastructure where sensible rather than create an entire distribution and installer from scratch.
+
+The desktop application must come first. It should become coherent, useful, testable, and reliable before deep operating-system customization begins.
+
+### Guiding priorities
+
+- A convincing, expressive, persistent 3D desktop companion.
+- Natural voice and desktop interaction, including both wake-word and wake-key activation.
+- Local-first processing and strong privacy boundaries.
+- One carefully selected local model as the normal primary model.
+- Hardware-aware model/runtime selection and resource management.
+- Long-term, inspectable memory, with Obsidian as the preferred direction.
+- A modular architecture that can later integrate with a customized CachyOS-based system.
+- Confirmation before uncertain or consequential actions.
+
+This specification distinguishes agreed product direction from open engineering choices. Do not invent certainty where the project has not selected a framework, language, model, database, avatar engine, speech stack, or installer technology.
+
+---
+
+## 2. Product vision and identity
+
+### 2.1 What Helena is
+
+Helena is a desktop-native AI companion with a consistent identity. The user should experience her as an ongoing assistant who is available throughout normal computer use, not as a tool that must be opened and reintroduced every time.
+
+She should:
+- Communicate naturally and maintain conversational continuity.
+- Be aware of relevant interaction context when the user has granted the required permissions.
+- Offer help when there is a clear and useful opportunity.
+- Remain quiet when interruption would not be useful.
+- Express state through her character, animation, and voice.
+- Explain limitations honestly, especially when a task requires internet access, permission, or a capability she does not have.
+
+### 2.2 What Helena is not
+
+Do not reduce the product to:
+- A static animated wallpaper.
+- A voice-only assistant with no meaningful desktop presence.
+- A generic chat window with a character pasted beside it.
+- An always-recording black box with unclear privacy behaviour.
+- A collection of unrelated large models running simultaneously.
+- An operating-system fork built before the companion itself works.
+
+### 2.3 Personality and identity
+
+Helena must maintain a recognizable identity. The exact personality bible, voice, visual design, character art, and backstory have not yet been finalized. Keep these configurable and data-driven where practical. Do not invent a final character design or personality specification without a separate decision.
+
+Her behaviour should feel friendly, conversational, proactive when relevant, honest about uncertainty, and consistent across sessions. Proactivity must not become constant interruption.
+
+---
+
+## 3. Scope and delivery order
+
+### 3.1 The desktop application comes first
+
+The agreed order is:
+1. Establish the desktop application's smallest reliable foundation.
+2. Implement application lifecycle, tray behaviour, and basic user controls.
+3. Integrate the 3D avatar and its state/animation interface.
+4. Add text interaction and the local model runtime.
+5. Add voice input/output, wake-key, and wake-word capabilities.
+6. Add persistent memory and investigate Obsidian integration.
+7. Add proactive behaviour with strict privacy and interruption controls.
+8. Stabilize, package, test, and document the desktop product.
+9. Begin the CachyOS-based Helena OS work after the desktop foundation is proven.
+
+This is a planning order, not a rigid waterfall. Independent prototypes are acceptable, but do not skip the desktop foundation or let OS customization consume the project before the companion works.
+
+### 3.2 Keep application and operating system separate
+
+Maintain clear boundaries between:
+- **Companion application:** avatar, conversation, audio, model orchestration, memory, settings, and companion logic.
+- **Platform integration:** startup, tray, global hotkeys, window management, notifications, permissions, and OS-specific services.
+- **Future OS layer:** installer, system defaults, desktop integration, packaging, system services, update, and recovery strategy.
+
+The companion should remain useful on a supported existing operating system. Helena OS should enhance and integrate it, not be the only environment in which it can run.
+
+---
+
+## 4. Desktop application requirements
+
+### 4.1 Persistent lifecycle
+
+The application should support:
+- Normal launch into the companion experience.
+- Background operation without requiring the main control window to remain open.
+- A persistent system-tray icon.
+- Reopening the interface from the tray.
+- Clear status indication, such as ready, listening, muted, working, unavailable, or error.
+- User-controlled pause/disable for listening and proactive features.
+- Graceful shutdown that releases audio devices, model resources, and background services.
+
+Closing the main window should normally hide/minimize Helena to the tray. If the user explicitly invokes quit, ask for confirmation before terminating. The confirmation must have a clear way to proceed with exit; it must not trap the user.
+
+The user must always be able to tell whether Helena is running and how to stop her.
+
+### 4.2 Installer and setup
+
+The planned Windows distribution path is a conventional `.exe` installer. It should automate required setup rather than make users manually assemble dependencies.
+
+Installer responsibilities should be evaluated and may include:
+- Installing application files and required dependencies.
+- Checking prerequisites.
+- Creating shortcuts.
+- Offering or explaining startup behaviour.
+- Registering required platform integration.
+- Providing a clean uninstall path.
+- Preserving user data during normal upgrades unless the user explicitly chooses to remove it.
+- Reporting failures clearly and avoiding partial, unrecoverable setup.
+
+The eventual CachyOS/Linux path needs platform-appropriate packaging. Do not assume the Windows installer design applies directly to Linux. Supported desktop platforms and packaging technologies remain to be decided.
+
+### 4.3 Settings and control surface
+
+Plan a clear settings/control area for:
+- Startup and background behaviour.
+- Tray and window behaviour.
+- Listening state, wake word, and wake key.
+- Microphone and audio-device selection.
+- Avatar visibility, size, position, and interaction mode.
+- Model status, model selection, and resource preferences.
+- Memory controls and storage location.
+- Network/cloud permissions and disclosures.
+- Diagnostics and logs.
+- Exit and recovery controls.
+
+Settings can be delivered incrementally, but the architecture should not make them difficult to add.
+
+---
+
+## 5. 3D avatar and desktop presence
+
+### 5.1 Core visual requirement
+
+Helena should be represented by a real-time 3D character with visible depth. A flat image or static 2D overlay does not meet the intended end state.
+
+The avatar system should support:
+- A 3D model and real-time rendering.
+- Idle animation so the character does not appear frozen.
+- Facial expressions.
+- Animation states tied to companion activity.
+- Smooth transitions between states.
+- Character movement across the desktop.
+- Dynamic resizing/adaptation.
+- Transparent or otherwise unobtrusive desktop presentation.
+- Click-through mode.
+
+The rendering engine, model format, rig, animation pipeline, and asset workflow are open technical decisions. Research options against performance, licensing, platform support, tooling, and maintainability before selecting one.
+
+### 5.2 Character state model
+
+Drive the avatar through an explicit state model rather than allowing unrelated UI components to trigger animations ad hoc.
+
+Plan for semantic states such as:
+- Idle / available.
+- Listening.
+- User speaking.
+- Thinking / model processing.
+- Speaking.
+- Proactively offering help.
+- Acknowledging interaction.
+- Paused / muted.
+- Loading / initializing.
+- Error / unavailable.
+
+These are baseline state categories, not a final animation catalogue. The art/animation design can define multiple animations and transitions for each state.
+
+Expose a small stable interface through which conversation and audio systems request a character state. The avatar must not need to know model-runtime internals.
+
+### 5.3 Movement, placement, and sizing
+
+Helena should be able to choose a sensible desktop position and move independently. Keep this behaviour predictable and respectful:
+- Avoid covering important controls or content where practical.
+- Avoid rapid, distracting movement.
+- Respect user-placed or pinned positions when that option exists.
+- Support manual adjustment of position and size.
+- Adapt to different display sizes and multi-monitor setups.
+- Recover gracefully when displays are disconnected or resolution changes.
+
+The placement algorithm is not decided. Start with safe deterministic placement and user overrides before introducing more autonomous behaviour.
+
+### 5.4 Click-through behaviour
+
+Click-through mode is desired so the character can remain visible without intercepting normal desktop input. The project also wants Helena to show an expression when the user clicks through her.
+
+There is a technical tension: a fully click-through window normally does not receive the click. Do not fake this requirement or assume it is universally possible. Investigate platform-specific input transparency, hit-testing, global input observation, and accessibility/security constraints. If a platform cannot reliably detect the click while passing it through, document the limitation and offer a practical alternative, such as a temporary interactive mode or configurable click-through toggle.
+
+### 5.5 Accessibility and comfort
+
+- Animation should be subtle during normal work.
+- Provide a way to pause or reduce motion.
+- Do not rely on colour alone to communicate state.
+- Keep controls keyboard-accessible.
+- Allow the character to be hidden without terminating the assistant.
+- Respect display scaling and high-DPI screens.
+
+---
+
+## 6. Listening, wake mechanisms, and conversation
+
+### 6.1 Two activation mechanisms
+
+The product direction includes both always-available listening and explicit activation:
+1. **Wake word:** a configurable spoken phrase that activates an interaction.
+2. **Wake key:** a configurable keyboard shortcut that summons or activates Helena.
+
+Both should coexist. Neither should make the other unavailable.
+
+### 6.2 Listening lifecycle and privacy controls
+
+The intended experience is that Helena is available from startup and can listen for the wake word. This must be implemented with explicit, understandable privacy controls.
+
+Required controls and behaviour:
+- First-run explanation of what is processed locally and when.
+- Microphone permission and device selection.
+- Visible listening/muted/paused status.
+- Persistent mute/pause control.
+- Ability to disable wake-word detection.
+- Ability to disable automatic startup.
+- Clear settings for listening behaviour.
+- Clear handling when the microphone is unavailable or permission is denied.
+
+Document actual audio capture, buffering, processing, retention, and network behaviour. Do not call the system private merely because it is local.
+
+### 6.3 Proactive conversational participation
+
+Helena is intended to look for appropriate opportunities to join a conversation. This does not mean interrupting constantly or treating every detected sound as an invitation.
+
+The proactive system should:
+- Distinguish passive availability from an active conversation.
+- Use conservative thresholds and contextual relevance.
+- Prefer a short offer to help over taking an action without permission.
+- Avoid repeating prompts when the user does not respond.
+- Respect quiet, focus, presentation, and muted modes.
+- Let the user disable proactive participation.
+- Never infer permission for consequential actions from ambient audio alone.
+
+Define precisely which signals are available and permitted. Do not assume unrestricted access to other applications' audio, screen contents, or private conversations.
+
+### 6.4 Confirmation and uncertainty
+
+A core interaction decision is that Helena asks for confirmation when unsure. Apply this especially when:
+- The requested action or target is ambiguous.
+- An action changes files, settings, accounts, or system state.
+- An action is destructive, difficult to reverse, or externally visible.
+- A request has multiple materially different interpretations.
+- The required permission or data source is unclear.
+
+For low-risk conversational answers, she can state uncertainty without forcing an unnecessary confirmation. A confirmation should explain what will happen and, where appropriate, whether it can be undone.
+
+### 6.5 Voice pipeline
+
+Natural voice interaction is part of the intended experience. The speech recognition, text-to-speech, voice, audio routing, and wake-word technologies are not selected. Keep them behind replaceable interfaces. Text conversation must be testable independently of audio.
+
+---
+
+## 7. AI model and runtime management
+
+### 7.1 One primary local model
+
+The agreed direction is one primary local model rather than multiple large models loaded simultaneously, because the target computer may have limited resources.
+
+The runtime should:
+- Load the selected primary model.
+- Keep it available while resource constraints permit.
+- Expose readiness, loading, failure, and unloading states.
+- Support controlled shutdown and recovery.
+- Avoid unnecessary duplicate model instances.
+- Allow deliberate model changes through a clear user-facing process.
+
+Small specialist utilities or non-generative components do not necessarily violate the one-primary-model principle. The key constraint is avoiding multiple large general-purpose models concurrently without a clear need.
+
+### 7.2 Hardware discovery
+
+Helena should inspect the machine to determine which model/runtime configurations are practical. Relevant information may include:
+- CPU architecture and supported instruction sets.
+- System RAM.
+- GPU vendor and model.
+- VRAM availability.
+- Operating system, drivers, and runtime compatibility.
+- Available storage for model files.
+- Current resource pressure where the platform exposes it.
+
+Collect only what is needed for local capability assessment. Do not upload hardware inventory without clear permission and a real need.
+
+### 7.3 Benchmarking and selection
+
+The intended system automatically tests compatible models and selects a good fit. This must not become a blind download-and-run process.
+
+A safe selection workflow:
+1. Detect hardware and supported runtimes.
+2. Identify compatible candidates from a controlled, documented catalogue/source.
+3. Estimate memory and storage requirements.
+4. Apply conservative resource limits.
+5. Run bounded, representative tests.
+6. Compare response quality, latency, memory use, and stability.
+7. Select a configuration balancing quality and responsiveness.
+8. Record the selected configuration and why it was chosen.
+9. Let the user review or override the selection.
+
+The scoring formula and model catalogue remain open decisions. Benchmark results are workload-dependent and should not be presented as universal truth.
+
+### 7.4 Model discovery and upgrades
+
+Helena should be able to look for potentially better models and recommend them. Begin with recommendation-first behaviour:
+- Explain why an alternative may be better.
+- Check compatibility and resource requirements.
+- Do not replace a working model automatically without an explicit, agreed policy.
+- Preserve rollback to the previous working configuration.
+- Do not download or execute arbitrary model-related code without source validation and user authorization.
+
+Testing an alternative must not destabilize the currently working assistant.
+
+### 7.5 VRAM and system RAM management
+
+The project wants the model to move to system RAM when demanding applications need VRAM. Treat this as a desired resource-management outcome, not a guaranteed capability.
+
+Runtimes implement CPU offload, layer placement, unified memory, swapping, and reloads differently. Investigate what the chosen runtime actually supports. The resource manager should:
+- Monitor resource availability where supported.
+- Prefer graceful offload or reduced GPU allocation when available.
+- Avoid aggressive swapping that makes the system unusable.
+- Explain when a model must be paused, unloaded, or reloaded.
+- Restore the normal interactive configuration when resources become available.
+- Never promise seamless VRAM-to-RAM migration unless proven on the selected runtime and hardware.
+
+### 7.6 Failure behaviour
+
+If the model fails to load, crashes, or becomes unavailable:
+- Keep the desktop shell and avatar responsive.
+- Show a comprehensible status.
+- Preserve conversation and memory data safely.
+- Offer a retry or settings path.
+- Avoid restart loops.
+- Record useful diagnostics without logging private content by default.
+
+---
+
+## 8. Privacy, security, and offline behaviour
+
+### 8.1 Local-first principle
+
+The project explicitly prioritizes keeping privacy-sensitive information and major decisions local. Implement this as an architectural principle, not merely a marketing statement.
+
+Default expectations:
+- Local inference for the core companion where practical.
+- Local memory storage by default.
+- Local processing of sensitive data whenever feasible.
+- No silent transmission of conversation content, microphone audio, files, or personal context.
+- Clear disclosure before a feature uses a cloud service or sends data externally.
+
+### 8.2 Offline behaviour
+
+Core companion features should remain useful without internet access. Depending on what has been installed locally, offline functionality should include:
+- Desktop interface and avatar.
+- Configured local model.
+- Local memory retrieval.
+- Local settings and controls.
+- Local speech components, if installed and supported.
+
+When a task requires current online information or a remote service, Helena should explain that internet access is needed. She must not pretend an offline answer is live or current.
+
+### 8.3 Network boundaries
+
+Every network-enabled capability should declare:
+- Whether it works offline.
+- What data leaves the machine.
+- Which service receives it.
+- Why transfer is required.
+- Whether user approval is required.
+- What is known about external retention.
+
+Do not add a cloud fallback that silently receives local conversation content when the local model fails.
+
+### 8.4 Security requirements
+
+- Store credentials using the platform's secure storage mechanism.
+- Never commit secrets, tokens, or private user data.
+- Validate inputs crossing process, plugin, and service boundaries.
+- Use least-privilege permissions.
+- Make model download sources explicit and verifiable.
+- Do not execute downloaded scripts or binaries without validation and user authorization.
+- Make destructive actions confirmable and reversible where practical.
+- Keep diagnostics useful without capturing unnecessary private content.
+
+---
+
+## 9. Memory and Obsidian direction
+
+### 9.1 Intended capability
+
+Helena should maintain useful long-term context across sessions. Memory is not just a transcript archive. It should make relevant facts, preferences, project context, and prior decisions retrievable when they matter.
+
+Obsidian is the preferred direction for the long-term memory/knowledge interface. This is a direction to investigate, not yet a finalized storage implementation.
+
+### 9.2 Memory principles
+
+The memory subsystem should:
+- Store information in a human-readable, inspectable form where practical.
+- Separate raw conversation history from curated long-term knowledge.
+- Organize notes by topic, project, or another understandable structure.
+- Retrieve only relevant context for a given interaction.
+- Preserve provenance where possible (source and date created/updated).
+- Handle contradictions and outdated information carefully.
+- Allow the user to inspect, correct, export, and delete memories.
+- Avoid storing sensitive information unnecessarily.
+- Work offline.
+
+### 9.3 Obsidian integration questions
+
+Research and decide:
+- Whether Helena writes directly into a user-selected Obsidian vault.
+- Whether the vault is the canonical memory store or a human-readable synchronized view.
+- How notes are structured and linked.
+- How indexing and retrieval work.
+- How updates and deletions are reflected.
+- How conflicts are handled when notes are edited outside Helena.
+- What happens if Obsidian is not installed or the vault is unavailable.
+
+Do not make Obsidian a hard runtime dependency until the integration design is validated. Keep a storage adapter boundary so another local backend can be used if needed.
+
+---
+
+## 10. Future operating system: CachyOS foundation
+
+### 10.1 Agreed direction
+
+The future Helena OS should start from CachyOS. The project prefers removing or changing unneeded components from a working foundation rather than building an Arch-based system and installer entirely from scratch.
+
+Reuse the CachyOS installer and existing system infrastructure wherever practical. This is a starting strategy, not permission to remove packages blindly.
+
+### 10.2 OS work is a later phase
+
+Do not begin by stripping down the OS. First make Helena Desktop functional and stable. When OS work begins:
+- Inventory the base system and its services.
+- Identify what each component does and what depends on it.
+- Separate optional desktop applications from essential system components.
+- Preserve hardware support, networking, boot, updates, security, recovery, and package management.
+- Make changes reproducible and documented.
+- Keep a recovery route and test in virtual machines or spare hardware before relying on the result.
+- Avoid maintaining a large private fork of upstream components unless there is a clear reason.
+
+### 10.3 Integration goal
+
+The eventual OS should provide a coherent Helena-branded experience with deep companion integration. The companion should still be a distinct application/service with clear lifecycle and permissions, not an inseparable process that makes the operating system unusable if it crashes.
+
+---
+
+## 11. Architecture guidance
+
+No programming language, UI framework, rendering engine, model runtime, database, or packaging tool has been finalized. The coding agent should research and recommend choices before locking them in.
+
+### 11.1 Suggested logical subsystems
+
+Keep responsibilities separated. A possible logical decomposition is:
+
+- **Desktop shell:** windows, tray, startup, settings, notifications, platform integration.
+- **Avatar renderer:** 3D scene, model, animation, expressions, position, size, transparency, click-through behaviour.
+- **Companion core:** conversation lifecycle, intent handling, state, personality configuration, proactive policy.
+- **Audio service:** device management, wake-word detection, speech recognition, speech synthesis, mute/pause controls.
+- **Model manager:** hardware inspection, model/runtime selection, loading, inference, benchmarking, resource coordination.
+- **Memory service:** storage adapters, Obsidian integration, indexing, retrieval, provenance, user controls.
+- **Action/tool layer:** explicitly permissioned capabilities, confirmation gates, audit trail for consequential actions.
+- **Platform adapter:** OS-specific APIs behind stable interfaces.
+- **Diagnostics:** health status, logs, crash reporting controls, performance metrics.
+
+These are conceptual boundaries, not a mandated microservice architecture. Prefer a simple modular application/process layout initially. Do not create distributed services or complex IPC without a demonstrated need.
+
+### 11.2 Stable interfaces
+
+Define interfaces around capabilities, not implementation details. For example:
+- Avatar receives semantic state and presentation commands.
+- Audio publishes listening and speech events.
+- Model manager exposes readiness and inference requests.
+- Memory exposes search/read/write/update/delete operations with provenance.
+- Platform adapter exposes tray, startup, hotkey, and window operations.
+- Action layer exposes permissioned actions and confirmation requirements.
+
+Use typed messages/events where appropriate. Avoid circular dependencies and shared mutable global state.
+
+### 11.3 Configuration and data
+
+- Keep user data separate from application binaries and source code.
+- Use platform-appropriate configuration/data directories.
+- Version configuration and provide migration logic.
+- Make paths configurable when sensible.
+- Never put user memory or model files in the Git repository.
+- Provide safe defaults and recover from malformed configuration.
+
+---
+
+## 12. Reliability, performance, and user experience
+
+### 12.1 Responsiveness
+
+The avatar and desktop shell should remain responsive while the model is loading or generating. Long-running work must not block the UI thread. Audio capture, inference, memory retrieval, and rendering should be coordinated without freezing the desktop.
+
+### 12.2 Resource awareness
+
+The product is intended to run on the user's actual hardware, which may be constrained. Measure:
+- Idle CPU and memory use.
+- Avatar rendering cost.
+- Audio pipeline overhead.
+- Model memory and VRAM use.
+- Inference latency.
+- Behaviour under GPU pressure.
+- Startup and shutdown time.
+
+Do not set arbitrary performance targets until target hardware is known. Establish baseline measurements and document test machines.
+
+### 12.3 Failure isolation
+
+A failure in one subsystem should not take down everything:
+- Avatar failure should not destroy memory.
+- Model failure should not prevent opening settings or exiting.
+- Audio failure should not crash the desktop shell.
+- Obsidian unavailability should not erase or corrupt memory.
+- OS integration failure should leave a recoverable application state.
+
+### 12.4 User trust
+
+The user should be able to answer at any time:
+- Is Helena running?
+- Is the microphone active?
+- Is wake-word detection enabled?
+- Is she processing locally?
+- Is any data being sent over the network?
+- Which model is active?
+- Where is memory stored?
+- How do I pause or exit?
+
+Make these states discoverable without requiring the user to inspect logs.
+
+---
+
+## 13. Testing and acceptance criteria
+
+Treat each major subsystem as independently testable.
+
+### 13.1 Desktop lifecycle
+- Application launches reliably.
+- Tray icon remains available during background operation.
+- Closing the main window hides the app rather than unexpectedly terminating it.
+- Explicit quit asks for confirmation and can complete.
+- Shutdown releases resources.
+
+### 13.2 Avatar
+- A real-time 3D character renders with visible depth.
+- Idle animation runs smoothly enough on the target hardware.
+- Semantic application states map to appropriate avatar states.
+- Position and size can be adjusted.
+- Multi-monitor and display-change behaviour is tested.
+- Click-through limitations are documented and behaviour is not falsely represented.
+
+### 13.3 Interaction and audio
+- Text interaction works without a microphone.
+- Wake key can activate Helena.
+- Wake word can activate Helena when enabled and supported.
+- Mute/pause controls work and visibly change status.
+- Microphone permission/device failures are handled clearly.
+- Proactive behaviour can be disabled and does not repeatedly interrupt.
+- Uncertain or consequential actions request confirmation.
+
+### 13.4 Model runtime
+- Hardware discovery returns understandable local results.
+- Candidate selection checks compatibility and resource needs.
+- Benchmarking is bounded and does not destabilize the machine.
+- Only the intended primary large model is loaded during normal operation.
+- Runtime failures leave the shell usable.
+- VRAM offload behaviour is described accurately for the selected runtime.
+
+### 13.5 Memory
+- Memory persists across application restarts.
+- Retrieval returns relevant stored information.
+- The user can inspect and correct stored information.
+- Deletion and export behaviour is tested.
+- Obsidian being unavailable does not crash the companion.
+- No private memory is committed to Git.
+
+### 13.6 Privacy and security
+- Offline core functionality is tested.
+- Network transfers are documented and permissioned.
+- Logs do not contain secrets or unnecessary private conversation content.
+- Destructive actions have confirmation gates.
+- Model and application updates use verifiable sources.
+
+---
+
+## 14. Suggested implementation roadmap
+
+This roadmap is a recommended breakdown; exact milestones and technologies should be proposed by the implementation team.
+
+### Milestone 0 — Repository and technical decision record
+- Inspect the empty/fresh repository.
+- Establish project documentation, contribution conventions, and decision records.
+- Research candidate desktop frameworks and 3D rendering approaches.
+- Compare platform support, packaging, performance, licensing, developer experience, and long-term maintenance.
+- Recommend a stack with explicit trade-offs before committing to it.
+
+### Milestone 1 — Minimal desktop shell
+- Application starts and exits reliably.
+- Tray icon and hide/show behaviour work.
+- Explicit quit confirmation works.
+- Settings skeleton and status model exist.
+- Logging and diagnostics are safe by default.
+
+### Milestone 2 — Avatar proof of concept
+- Render a real-time 3D character.
+- Establish idle animation and semantic state transitions.
+- Implement positioning, sizing, transparency, and platform feasibility tests for click-through.
+- Measure performance on target hardware.
+
+### Milestone 3 — Text conversation and local model
+- Integrate one local model/runtime behind a clean interface.
+- Provide basic conversation UI and avatar state changes.
+- Handle loading, inference, errors, and shutdown.
+- Keep UI responsive.
+
+### Milestone 4 — Voice
+- Add microphone selection and permissions.
+- Add speech recognition and speech synthesis.
+- Add wake key and wake word as distinct activation paths.
+- Add visible listening status and persistent mute/pause controls.
+
+### Milestone 5 — Memory
+- Implement a local memory abstraction and user controls.
+- Prototype Obsidian vault integration.
+- Add indexing/retrieval and provenance.
+- Test offline use and data safety.
+
+### Milestone 6 — Proactivity and model adaptation
+- Add conservative proactive interaction policies.
+- Add hardware inspection and controlled benchmarking.
+- Add model recommendations and safe rollback.
+- Add resource-pressure handling based on actual runtime capabilities.
+
+### Milestone 7 — Desktop stabilization and packaging
+- Test startup, upgrades, shutdown, recovery, privacy, and performance.
+- Build the intended Windows installer.
+- Validate supported Linux desktop packaging if included in the first release.
+- Document installation, configuration, troubleshooting, and limitations.
+
+### Milestone 8 — Helena OS exploration
+- Study CachyOS architecture, installer, packages, services, update/recovery process.
+- Prototype changes in a VM.
+- Remove or replace components only with dependency analysis and recovery testing.
+- Integrate the proven desktop application.
+- Maintain reproducible build and installation documentation.
+
+---
+
+## 15. Open decisions — do not silently assume
+
+The following are not finalized by the product planning captured so far:
+
+- Implementation language and desktop framework.
+- 3D rendering engine and character asset format.
+- Character model, rig, animation library, visual design, and final personality/voice.
+- Exact supported desktop platforms and release order.
+- Windows installer technology and Linux packaging format.
+- Wake-word engine and wake phrase.
+- Speech-to-text and text-to-speech engines.
+- Local model, model format, inference runtime, and model catalogue.
+- Benchmark methodology and automatic-switch policy.
+- Exact hardware/resource thresholds.
+- Obsidian vault architecture and whether it is canonical storage or a view.
+- Memory schema, embedding/indexing technology, and retention policy.
+- Exact scope of proactive sensing and which OS permissions it requires.
+- Click-through implementation on each target platform.
+- Whether Helena OS retains the default CachyOS desktop environment or replaces parts of it.
+- Branding, iconography, installer appearance, and final visual theme.
+
+For each major decision, create a short Architecture Decision Record (ADR) that includes the problem, options considered, trade-offs, chosen approach, and consequences. Ask the project owner only when a product decision is genuinely required; otherwise research and recommend the strongest option with evidence.
+
+---
+
+## 16. Instructions to coding agents working in this repository
+
+1. Read this document and [FEATURE_LIST.md](FEATURE_LIST.md) completely before proposing or changing architecture.
+2. Treat the agreed product direction as requirements, but treat items explicitly labelled open or exploratory as undecided.
+3. Do not start by building Helena OS. Start with Helena Desktop.
+4. Do not choose technologies solely because they are familiar. Compare credible options against the product's actual requirements.
+5. Do not add heavyweight dependencies without explaining why they are needed.
+6. Keep the application modular, but avoid premature microservices and unnecessary abstraction.
+7. Do not implement always-on audio without visible status, first-run disclosure, and reliable mute/pause controls.
+8. Do not silently transmit user content to cloud services.
+9. Do not execute actions with meaningful consequences without appropriate confirmation.
+10. Do not promise resource migration, click-through reactions, or platform features until proven on the actual target platform.
+11. Keep secrets, model weights, generated user data, vault contents, and private logs out of Git.
+12. Add tests and documentation alongside functionality.
+13. Record significant technical choices as ADRs.
+14. Work in small, reviewable increments. After each milestone, report what works, what is unverified, known limitations, and the next recommended step.
+15. If an implementation detail conflicts with the product intent, explain the conflict and propose alternatives rather than quietly weakening the requirement.
+
+---
+
+## 17. Definition of success
+
+Helena succeeds when the user can launch a reliable desktop companion that remains available in the background, presents an expressive real-time 3D character, supports natural text and voice interaction through both wake-word and wake-key activation, uses a suitable local model without overwhelming the computer, remembers useful context locally, and behaves proactively without violating user trust.
+
+The desktop application should be stable and independently useful before the project evolves into a CachyOS-based Helena operating system. The OS should ultimately feel purpose-built for Helena while retaining the reliability, maintainability, and recoverability of a well-engineered system.
