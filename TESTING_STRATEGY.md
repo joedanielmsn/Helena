@@ -213,3 +213,12 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test process argv handling against shell injection, path traversal, environment leakage and oversized output.
 - Verify Bubblewrap filesystem/network isolation, task workspace scoping, timeout/cancellation, process/resource limits and refusal when sandbox setup fails.
 - Verify no automatic sudo, package-manager or protected-system modifications.
+## Camera and ambient sound tests
+- Test XDG Camera portal permission request, PipeWire remote access, device hot-plug, revoke, logout and session failure.
+- Verify camera capture cannot fall back to direct V4L2 when portal access is denied.
+- Test MediaPipe Holistic latency, CPU/RAM use, frame-rate limits, downsampling and false/missed detections.
+- Verify no raw frame/video retention and no identity inference from landmark-only processing.
+- Test social introduction behaviour: Helena waits for owner introduction and does not autonomously identify/greet strangers.
+- Compare YAMNet ONNX outputs with the reference model on a curated audio set; verify conversion provenance and class-map licence.
+- Test ambient sound permission independently from speech permission; verify raw audio is discarded and classifier uncertainty is surfaced.
+- Verify sound labels cannot independently trigger consequential actions.
