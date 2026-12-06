@@ -1,139 +1,262 @@
 # Helena Implementation Master Plan
 
-**Status:** Initial baseline; audit and validation required.  
-**Target:** Feature-rich Helena Desktop 1.0 on CachyOS/Linux. Helena OS is a later project.
+**Status:** Execution-ready plan. Product and architecture planning is performed in the Helena planning conversation; Hermes is the implementation executor.  
+**Target:** Feature-rich Helena Desktop 1.0 on CachyOS/Linux. Helena OS is a later project.  
+**Start condition:** Hermes must not begin implementation until the owner explicitly authorises the build. Once authorised, Hermes starts with Phase 0 preflight and validation—not architecture planning.
 
-## Authority
-Read this with PROJECT_SPECIFICATION.md, FEATURE_LIST.md and CHARACTER_BIBLE.md. Those are the approved product requirements. This plan sequences delivery; it does not override them. Resolve conflicts with the owner. Unapproved technical choices remain proposals.
+## 1. Authority and source of truth
 
-## Delivery principles
-- Build a coherent, integrated, tested 1.0, not disconnected demos or UI placeholders.
-- Deliver incrementally with a continuously buildable application where practical.
-- Keep the local central coordinator as orchestration authority; online agents are specialist workers.
-- Enforce permissions, privacy and security outside model authority.
-- Local-first; task-specific, minimised, authorised external disclosure only.
-- Zero spending/chargeable use without explicit owner approval.
-- Owner approves major architecture, consequential system changes, destructive actions, protected production integration and spending.
-- Preserve existing work; no silent overwrites, deletions, scope reduction or architecture changes.
-- No secrets, personal memories, private vault data, user files or model weights in Git.
-- Prioritise owner activity and system responsiveness over background work.
-- Preserve the agreed astral/Ascended Helena identity.
+Read and follow these files in order:
+1. PROJECT_SPECIFICATION.md — approved product and engineering requirements.
+2. FEATURE_LIST.md — full feature inventory and intended 1.0 baseline.
+3. CHARACTER_BIBLE.md — Helena's identity, behaviour and visual direction.
+4. TECHNICAL_ARCHITECTURE.md — selected stack, component boundaries and validation gates.
+5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-040 and their status.
+6. IMPLEMENTATION_MASTER_PLAN.md — delivery sequence and phase gates.
+7. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
+8. CODING_STANDARDS.md — mandatory engineering rules.
+9. TESTING_STRATEGY.md — required verification.
 
-## Task contract
-Every task must state: ID, objective, requirement links, dependencies, allowed files, steps, outputs, tests, acceptance criteria, evidence, non-goals, approval needs and recovery procedure. Statuses: Not Started, In Progress, Blocked, In Review, Verified. A task is Verified only after its criteria and evidence are checked.
+Product requirements are not optional suggestions. Do not reduce the approved feature baseline, replace features with placeholders, or reinterpret Helena as a generic chatbot. If documents conflict, stop the affected task and report the exact conflict; do not guess.
 
-## Phase 0 — Discovery (first authorised work; audit only)
-1. Inventory repository, branches, commits, source, docs, assets, licences and working-tree changes.
-2. Verify Hermes' actual terminal/Git/GitHub/internet/file/build/test capabilities and limits.
-3. Audit CachyOS/kernel/desktop environment/compositor, exact CPU/GPU, drivers, CUDA/Vulkan, RAM/VRAM, storage/free space, thermals and power constraints.
-4. Determine whether code exists and what must be preserved; do not assume a fresh start from the spec alone.
-5. Identify requirements gaps, contradictions, risks and open decisions.
-6. Produce AUDIT_REPORT.md, HARDWARE_ENVIRONMENT_REPORT.md, REPOSITORY_INVENTORY.md and RISK_REGISTER.md.
-7. Use read-only inspection by default. No system-wide installs, security changes, destructive edits, spending or external disclosure.
-**Gate 0:** evidence-backed reports, verified access, preservation plan and unresolved-question list; no unapproved modifications.
+## 2. Non-negotiable architecture
 
-## Phase 1 — Requirements and architecture validation
-- Trace every requirement in the three foundational documents to a component, milestone, task, test and acceptance criterion.
-- Preserve the approved 1.0 scope; classify later/experimental items only with transparent rationale and owner approval for scope reductions.
-- Define component contracts, trust boundaries, data flows, permission taxonomy, threat model, failure modes and resource budgets.
-- Research current official docs, licences, maintenance and security posture.
-- Prototype high-risk options on actual CachyOS hardware: desktop shell/transparency/multi-monitor/accessibility, 3D renderer, local inference, voice, memory retrieval, IPC and sandboxing.
-- Record evidence and trade-offs in ADRs; seek owner approval for foundational choices.
-**Gate 1:** traceability complete, prototypes measured, licences/security reviewed, foundational ADRs approved.
+- Rust + Tokio is the trusted local core and sole policy authority.
+- CPython 3.14 GIL-enabled workers use uv, asyncio, grpc.aio and Pydantic 2.x.
+- Backend contracts use proto3 Protobuf and gRPC: Tonic on Rust, grpcio in Python, private UDS on Linux. Buf governs schemas and breaking changes.
+- Qt 6.12.x with a thin C++17 host and Qt Quick/QML is the selected desktop-shell direction. The GTK4 challenger and target-machine prototype are validation gates, not permission to redesign.
+- Godot 4 is the selected separate-process holographic renderer direction; GDScript is the default renderer language.
+- Qt ↔ Rust uses QLocalSocket + JSON-RPC 2.0. Godot ↔ Rust uses authenticated loopback WebSocket + JSON-RPC 2.0.
+- llama.cpp/llama-server with GGUF is the initial local inference engine. Granite 4.2 3B Q4_K_M is the primary benchmark candidate; Qwen3.5 2B is the comparison candidate. No production model is locked until evaluation.
+- Rust owns the Model Gateway, provider routing, credentials access and fail-closed zero-spend enforcement.
+- Markdown is canonical memory; SQLx 0.9.x + bundled SQLite/FTS5 stores derived indexes and metadata. fastembed-rs + multilingual-e5-small is the initial embedding direction. No separate vector database in 1.0 unless measured evidence justifies it.
+- Apalis SQLite + SQLx provides durable jobs. Helena's Rust core retains task graph, policy and result authority.
+- sherpa-onnx is the speech toolkit; CPAL 0.18.x is audio I/O. Zipformer/Whisper, Silero VAD and Kokoro/Matcha are the initial speech-model shortlist.
+- Wasmtime/WASM is preferred for portable third-party plugins. Native/Python workers use Bubblewrap, Landlock and reviewed seccomp profiles where supported. Fail closed if required isolation cannot be established.
+- External tools use the official Rust rmcp MCP client. MCP is not an internal IPC protocol or permission system.
+- Linux desktop awareness uses XDG ScreenCast/RemoteDesktop portals, PipeWire/EIS, AT-SPI and cap-std.
+- Browser automation uses Playwright Python with a dedicated Helena Chromium profile. Terminal execution uses explicit executable/argv through Tokio, Bubblewrap and cap-std.
+- Credentials use Secret Service through the Rust keyring abstraction. Backups containing private data use age-format encryption with recovery material kept separately.
+- CachyOS/Arch-compatible PKGBUILD is the primary 1.0 distribution. Updates are package-manager-led and require explicit user action.
+- Diagnostics use Rust tracing and Python structlog. CI uses cargo-deny, pip-audit, Buf checks, lockfile verification, tests, SBOM and release attestations.
+- Project code direction is GPL-3.0-or-later; project documentation CC BY-SA 4.0; all third-party models/assets/voices have independent licences and provenance.
 
-## Phase 2 — Engineering foundation
-Repository/build conventions; reproducible dev setup; pinned dependencies; core lifecycle/configuration; structured logging/diagnostics; versioned component interfaces; communication bus; central permission engine/audit; resource-aware scheduler; CI; isolated test environment; developer docs.
-**Gate 2:** clean documented build, lifecycle/integration tests, permission tests, CI and recovery procedure pass.
+Do not add a new language, framework, database, IPC protocol, model framework, vector database, service broker or package manager without an ADR proposal and owner approval.
 
-## Phase 3 — First usable companion
-Desktop launch/tray/presence controls; basic renderer interface and identity; local coordinator and local text conversation; replaceable model backend interface; offline/degraded behaviour; honest error states; initial permission surfaces.
-**Gate 3:** owner can launch and converse locally with visible companion; restart and permission denial are verified.
+## 3. Delivery principles
 
-## Phase 4 — Intelligence, memory and voice
-Model registry/routing/context/fallback; online specialist adapters with privacy and zero-spend enforcement; hybrid memory, retention, retrieval, provenance, supersession and review inbox; Obsidian-facing integration; speech recognition/synthesis, turn-taking and wake controls; searchable history under retention rules.
-**Gate 4:** model/memory evaluations meet published criteria; no unauthorised disclosure; voice quality/latency measured.
+- Build a coherent, integrated, reliable Desktop 1.0—not disconnected demos or UI placeholders.
+- Keep the core usable when optional workers, models, browser, voice, network or renderer fail.
+- Permissions are enforced outside models, agents, plugins and UI code.
+- Deny by default when scope, identity or approval is unclear.
+- Local-first; external workers receive only task-specific, minimised, authorised context.
+- No paid APIs, subscriptions, purchases or chargeable actions without explicit owner approval. Unknown pricing is blocked.
+- No silent system-wide package installs, sudo, protected OS modifications or security weakening.
+- No automatic sending, posting, publishing, purchasing or consequential external submission.
+- Microphone, camera, screen, clipboard, filesystem, browser, input control and network permissions are separate, visible and revocable.
+- No raw microphone/camera/screen capture retention by default.
+- Preserve user data, existing repository work and rollback points.
+- Never commit secrets, credentials, private memories, user files, browser profiles, model weights or private exports.
+- Keep owner foreground work responsive; background tasks are bounded and pausable.
+- Distinguish attempted, completed-and-verified, failed and unverified work. Never claim success without evidence.
 
-## Phase 5 — Daily desktop experience
-Navigation/home/conversation/workspaces/widgets/accessibility; character rig, expressions, gaze, gestures, lip sync and idle states; notifications/DND; browser/terminal/file tools with scoped permissions and isolation; Projects Dashboard; independent workspace; Astral Studio; resource/storage views; backup/restore; updates/rollback; import/export and documentation.
-**Gate 5:** end-to-end workflows, accessibility review, backup restoration and target-hardware resource budgets pass.
+## 4. Task contract
 
-## Phase 6 — Awareness, autonomy and extensions
-Permission-controlled desktop/screen context and optional camera/microphone; visible sensor state, pause/revoke and retention; agent task graph/delegation/result verification; proactive scheduling and independent projects; plugin manifests/scopes/compatibility/isolation/integrity/lifecycle; SDK and community documentation.
-**Gate 6:** adversarial permission, sensor, agent and plugin tests pass.
+Every implementation task must include:
+- Task ID and title.
+- Objective and linked requirement IDs/sections.
+- Dependencies and prerequisite gate.
+- Allowed files/directories and explicitly forbidden areas.
+- Step-by-step implementation scope.
+- Expected outputs and interfaces.
+- Unit, integration, security/privacy and performance tests as relevant.
+- Measurable acceptance criteria.
+- Evidence required for review.
+- Non-goals and architecture constraints.
+- Owner approval requirements.
+- Rollback/recovery procedure.
 
-## Phase 7 — Helena Desktop 1.0 release
-Full regression, long-run, crash/restart, update/rollback, backup/restore and platform tests; performance/thermal profiling; clean installer/uninstaller; security review; SBOM and code/model/voice/font/artwork licence audit; offline/degraded validation; docs, known limitations and release notes.
-**Gate 7:** all 1.0 criteria met or explicitly waived by owner; no unresolved critical security/data-loss defects; reproducible install/build, verified restore/rollback and owner sign-off.
+Task states: Not Started, In Progress, Blocked, In Review, Verified. A commit or agent assertion is not verification. Only mark Verified after all acceptance criteria and evidence are checked.
 
-## Helena OS
-Do not fork or deeply customise the OS before Desktop 1.0 is stable. Later, assess reusable CachyOS components, installer, services, update model, hardware support and maintenance burden as a separately approved project.
+## 5. Parallel workstreams
 
-## Reporting
-Each batch reports task IDs/status, branch/commits/files, exact commands/actions, tests and results, acceptance evidence, resource measurements, deviations, blockers, risks, owner decisions and rollback point. No unsupported completion percentages.
+Use bounded parallelism only after shared contracts are fixed. At most three independent workstreams should run concurrently on the target laptop; do not run GPU-heavy model, renderer and voice benchmarks simultaneously.
 
-## Open audit/ADR items
-Actual repo state; hardware/desktop/compositor/storage; GUI and renderer; local model/backend; voice stack; memory/Obsidian semantics; IPC; sandbox/plugin model; packaging/update; formal licence and asset/model rights; realistic hardware targets. Gather evidence; do not invent answers.
+Suggested workstreams:
+- WS-A Core/security/data: Rust runtime, permissions, IPC, database, task queue, credentials and sandbox.
+- WS-B Desktop UI: Qt/QML shell, design system, panels and accessibility.
+- WS-C Hologram: Godot process, character rig, animation and renderer bridge.
+- WS-D Intelligence/memory/voice: llama.cpp, Model Gateway, Python workers, memory, embeddings and audio.
+- WS-E Desktop tools/integrations: portals, AT-SPI, files, terminal, browser and MCP.
+- WS-F QA/release: CI, testing, licensing, packaging, SBOM and release evidence.
 
+Rules:
+- Each task has one accountable lead and one writer per shared file/schema/migration.
+- Use short-lived task branches/worktrees; main remains buildable.
+- Parallel tasks must have fixed interfaces and disjoint write scopes.
+- Do not allow two agents to edit the same schema, migration, lockfile, architecture document or shared component simultaneously.
+- Integrate in dependency order; run contract and regression tests after each merge.
+- Review every delegated worker's output as untrusted.
 
-## Language-selection requirement
-The owner is comfortable with multiple programming languages because AI agents will perform much of the coding. This is permission to choose the best justified language per subsystem, not permission to add languages without need. The architecture phase must compare language/runtime choices, interop cost, maintainability, test tooling, security, licensing, contributor accessibility and target-hardware performance. Keep the number of languages deliberate; document every boundary and obtain owner approval for the final stack.
+## 6. Delivery phases
 
+### Phase 0 — Execution preflight and selected-stack validation
 
-## Confirmed core-language direction
-Rust is the owner-approved language for the core runtime. The final execution plan must assign lifecycle, orchestration authority, permissions/policy enforcement, resource management, trusted tool boundaries and platform integration to Rust-owned components. Do not expand Rust into unrelated subsystems merely for uniformity; use explicit contracts at language boundaries.
+This is a predetermined verification phase, not an architecture-planning phase. Hermes must not independently select replacements.
 
+Tasks:
+- Inventory repository state, branches, uncommitted changes and existing work. Preserve all existing work.
+- Capture exact CachyOS version, kernel, desktop environment/compositor, Wayland/X11 session, CPU model, GPU/VRAM, driver, CUDA/Vulkan availability, RAM, storage/free space, PipeWire, portals, AT-SPI and KWallet/Secret Service availability.
+- Verify the pinned toolchain and selected dependencies are installable in isolated environments. Do not install system-wide dependencies without approval.
+- Run the Qt 6.12.x prototype and minimal GTK4 comparison; record transparency, window behaviour, accessibility, multi-monitor/DPI, GPU/CPU/RAM and compositor results.
+- Run the Godot 4 transparent overlay prototype and record the same target-machine evidence.
+- Benchmark Granite/Qwen only after the owner approves the model downloads. Do not download weights automatically.
+- Benchmark voice models only after the owner selects/approves the model packs; audit all model archive licences.
+- Verify Bubblewrap, user namespaces, Landlock, seccomp profiles, XDG portals, EIS and AT-SPI. If required sandboxing cannot be established, refuse untrusted execution.
+- Smoke-test SQLx/SQLite FTS5, Apalis SQLite migrations, WAL backup/restore and crash recovery.
+- Produce a preflight report with exact versions, commands, logs, measurements, pass/fail results and blockers.
 
-## Confirmed Rust async runtime
-Tokio is the owner-approved asynchronous runtime for the Rust core. Execution tasks must use it for suitable asynchronous I/O, timers and task scheduling, while keeping CPU-heavy work away from async worker threads. Implement bounded concurrency, cancellation, deadlines, backpressure and graceful shutdown from the outset.
+**Gate G0:** All selected dependencies are feasible on the target or a specific blocker is documented. Qt/Godot prototypes meet their critical requirements or a failed criterion is presented for owner review. No architecture substitutions are made by Hermes. The owner/ChatGPT resolves material blockers before affected implementation proceeds.
 
-## Confirmed communication architecture
-Use proto3 Protobuf + gRPC for backend service contracts (Rust Tonic/Tokio and Python gRPC), transported over filesystem-backed UDS on CachyOS/Linux. Use a narrow JSON-RPC 2.0 bridge over Qt QLocalSocket between the Rust-owned UI gateway and Qt/QML plus the holographic renderer. All privileged commands must pass through Rust's central permission engine. External providers use HTTPS adapters. Important background work must be persisted rather than relying on transient RPC streams. Windows support later requires a named-pipe transport adapter with current-user ACLs.
+### Phase 1 — Engineering foundation
 
-## Confirmed Python and local inference foundations
-Python intelligence workers use CPython + asyncio + stable gRPC AsyncIO (grpc.aio), with Protobuf contracts shared with Rust. Rust remains the only central coordinator and policy authority. Use uv-managed isolated environments with pyproject.toml and committed uv.lock; do not install project dependencies into system Python. Keep blocking/CPU-heavy work out of asyncio event loops. Avoid general-purpose agent frameworks owning orchestration or permissions.
+Deliver:
+- Rust Cargo workspace and crate boundaries.
+- Python uv workspace, pyproject.toml and uv.lock.
+- Qt/CMake project skeleton and QML module structure.
+- Shared Protobuf schemas, Buf configuration, Rust/Python code generation.
+- CI for formatting, linting, type checks, builds, unit tests, schema compatibility, dependency audits and generated-code freshness.
+- Structured diagnostics, correlation IDs, redaction and log rotation.
+- XDG data/config/state/cache paths and configuration schema.
+- Development scripts and contributor setup.
+- Buildable empty application skeleton with health reporting.
 
-The initial local inference runtime is a separately supervised llama.cpp llama-server process using GGUF models. Rust owns lifecycle, health checks, resource limits and provider-neutral model routing. Keep the server local-only; use configurable CPU/GPU layer offload and benchmark model size, quantisation, context and concurrency on target hardware before choosing defaults. Audit each model's licence independently.
+**Gate G1:** Clean checkout builds reproducibly; CI passes; generated contracts match; no secrets or private data are present; app starts and shuts down cleanly.
 
-## Confirmed memory foundation
-Store canonical memory as private, human-readable Markdown records with stable IDs and structured metadata/provenance. Keep these records outside the Git repository. A Rust-owned SQLite service maintains rebuildable metadata indexes and FTS5 lexical search; use WAL with a controlled single-writer queue and short transactions. Embeddings are stored with model/version metadata, with exact similarity ranking initially; add a vector extension or dedicated store only after measurable scale/performance need. Obsidian is optional, not required at runtime. Memory categories remain logical classifications. Enforce sensitivity separately from importance, provenance/confidence, revisions/supersession, user correction/deletion and no full transcript retention by default.
+### Phase 2 — Core runtime, permissions and persistence
 
-## Confirmed local audio foundation
-Use sherpa-onnx as the initial replaceable local audio inference toolkit for streaming/non-streaming ASR, TTS and VAD. Keep audio capture, playback, permission indicators, consent and retention policy in Helena's trusted layers. Select actual ASR/TTS models and voice assets only after language, quality, latency, hardware and licence evaluation. Benchmark whisper.cpp as an alternative transcription path. Speaker recognition is off by default and requires explicit informed consent.
-## Confirmed holographic renderer direction
-Use Godot 4 as the leading separate-process 3D renderer, with GDScript for ordinary presentation/animation logic. Keep it strictly presentation-only; Rust owns lifecycle, identity, memory, permissions and authoritative state. The Rust gateway communicates with Godot using validated JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint; Qt continues using QLocalSocket. The renderer must reconnect and recover presentation state without affecting the core. Before final ADR-004 acceptance, prototype transparency, always-on-top, click-through, compositor compatibility, multi-monitor/DPI, GPU/CPU/RAM cost, accessibility, crash recovery, IPC and licence compliance on the actual CachyOS/NVIDIA machine.
-## Confirmed plugin/tool isolation architecture
-Rust remains the sole permission authority. Prefer Wasmtime/WASM components for new third-party plugins using a narrow capability-based host API and execution/memory/output budgets. Run native and Python plugins out-of-process using Bubblewrap namespaces, minimal read-only runtime, task-scoped workspace, network disabled by default, and Landlock/seccomp defense-in-depth when supported. systemd user services manage lifecycle/resource limits but are not the only security boundary. If the required sandbox cannot be established, do not silently execute untrusted code unsandboxed. External network and credentials are brokered by trusted connectors; plugins receive no general-purpose tokens. Test filesystem escapes, symlinks, namespace availability, denied network, resource exhaustion, revocation, crashes and sandbox failure on CachyOS.
-## Confirmed CachyOS deployment direction
-Ship Helena Desktop 1.0 primarily as a native Arch-compatible PKGBUILD package. Build from pinned sources/dependencies in clean CI, generate an SBOM and GitHub artifact attestations, and verify release identity/digests. Keep model weights and voice/assets separate from the base package. Use desktop autostart and systemd user services scoped to the logged-in session; do not enable lingering by default. Updates are package-manager-led and require explicit user action; no silent privileged installs or protected OS modifications. AppImage/Flatpak and other platforms are future work after native 1.0 stabilises. Release acceptance includes clean install/upgrade/uninstall, package integrity, dependency closure, data preservation, rollback and attestation verification.
-## Confirmed project licensing direction
-Use GPL-3.0-or-later for Helena application source code and CC BY-SA 4.0 for project documentation. Original shipped character/art/model/animation assets may use CC BY-SA 4.0 only when contributors have the rights and explicitly agree. Keep user-created/private Astral Studio content and all third-party assets/models/voices/datasets under separate terms; never assume the project licence applies. Contributors retain copyright; no CLA or copyright assignment. Defer mandatory DCO sign-off until a privacy-conscious public contribution policy is established. Before release, complete exact Qt module compatibility review, full dependency/asset provenance audit, SPDX/SBOM generation and inclusion of required notices. Do not create final licence files or ship unclear-provenance assets before that audit.
-## Confirmed credential and backup direction
-Use freedesktop Secret Service on Linux (validate KWallet compatibility on CachyOS) through the Rust keyring abstraction; future Windows/macOS adapters use native OS credential stores. No plaintext fallback if the keyring is unavailable. Keep secrets out of logs/configuration and away from plugins/general workers; use trusted brokered provider calls. Store private app data under restrictive XDG permissions and document that this does not protect against same-user malware. Use age-format encrypted backup archives with recovery material stored separately; verify integrity and perform full restore tests. Do not depend on the pre-1.0 Rust age crate without a separate maturity/security review.
-## Confirmed AI provider gateway and zero-spend design
-Rust owns the provider registry, model routing, credential access, capability declarations, quotas, retries and spend policy. Use Tokio-compatible reqwest for provider HTTPS; Python workers call the Model Gateway through gRPC and cannot bypass it or keep general provider credentials. Use HTTPX for other authorised Python integrations. Default-deny remote model calls; activate only providers/models with current, verified zero-cost terms for the exact intended use. Unknown/ambiguous pricing, policy failure, changed terms, exhausted quota or missing usage data blocks the request before transmission. Apply privacy filtering and provider eligibility requirements. No agent/plugin can change spend policy. Do not add LiteLLM as a separate proxy in 1.0.
-## Initial local coordinator model benchmark profile
-Benchmark IBM Granite 4.2 3B GGUF Q4_K_M first (approximately 2.24 GB weights), starting at 4K context with adaptive CPU/GPU offload and one active generation. Compare Qwen3.5 2B as a low-memory candidate, noting its official card's research/prototyping intended-use statement. Do not declare a production default until target-machine tests cover task decomposition, tool-call accuracy, permission-boundary compliance, instruction following, multilingual performance, hallucination rate, latency, throughput, peak RAM/VRAM, thermal impact and long-run stability. Record exact model revision/hash and licence. Model downloads require user selection and weights never enter Git.
-## Initial voice model profiles
-Use sherpa-onnx. Benchmark INT8 streaming Zipformer English as primary ASR and a small multilingual Whisper model as a non-streaming fallback for completed utterances/language coverage. Use local Silero VAD. Benchmark Kokoro 82M English v0.19 as the multi-speaker TTS primary and Matcha English LJSpeech as a lightweight fallback. Let the user audition/select the voice; do not hardcode a speaker or clone a real person. Audit Kokoro/eSpeak NG archive contents and licences separately. Rust exclusively owns microphone permission, visible indicators, short-lived buffers, retention, VAD/ASR/TTS lifecycle, barge-in and cancellation. No raw-audio retention by default; speaker identification stays off unless explicitly enabled with informed consent.
-## Confirmed memory embedding direction
-Use fastembed-rs inside the Rust memory service with intfloat/multilingual-e5-small (384 dimensions, 512-token input, MIT model licence). Apply `passage: ` to stored chunks and `query: ` to search queries; normalize consistently. Keep FTS5/BM25 and Markdown canonical records. Store embeddings/model/chunker versions in SQLite and begin with exact in-process similarity; do not add a vector database until corpus/latency benchmarks require it. Chunk long records, embed in bounded background batches, and invalidate/delete/rebuild vectors whenever canonical memories change or are deleted. Validate multilingual retrieval and resource use.
-## Confirmed audio device layer
-Use CPAL 0.18.x in Rust. Prefer native PipeWire on CachyOS, with PulseAudio and ALSA fallbacks; use WASAPI for future Windows support. Keep audio callbacks real-time safe and minimal, handing samples to bounded preallocated buffers and worker threads. Rust owns microphone permission and visible indicators. Test device enumeration, format negotiation, hot-plug, suspend/resume, latency and fallback behaviour.
-## Confirmed Qt shell implementation direction
-Prototype Qt 6.12.x with a thin C++17 host and QML/Qt Quick UI, built using CMake and qt_add_qml_module. Initial modules: Core, Gui, Qml, Quick, QuickControls2, QuickLayouts and Network (QLocalSocket). C++ handles bootstrap, native window integration and the JSON-RPC bridge only; QML handles presentation and ephemeral view state; Rust remains authoritative. QML uses a narrow typed facade and cannot open arbitrary sockets, invoke shell commands or access secrets. Godot owns 3D, so do not use Qt Quick 3D. Audit each Qt module's exact licence and prefer LGPLv3-compatible choices. Finalise only after CachyOS/NVIDIA/compositor, accessibility, performance, DPI and reconnect prototypes plus alternative comparison.
-## Confirmed external tool protocol
-Use the official Rust rmcp SDK as an MCP client for third-party tool servers. Support local stdio and remote Streamable HTTP. MCP is only an adapter protocol; internal IPC stays Protobuf/gRPC, QLocalSocket JSON-RPC and the renderer WebSocket bridge. Treat all server metadata and outputs as untrusted. Local servers run in the selected sandbox with sanitized environment, no general credentials and no network by default. Remote servers use Rust-controlled network policy and scoped keyring credentials. Connection, installation and permission grants are separate; routine actions may use existing grants while sensitive actions require confirmation. Disable server-initiated sampling by default. Do not expose Helena as an MCP server in 1.0.
-## Confirmed resource telemetry and scheduling
-Use sysinfo 0.40.x for CPU/RAM/process/disk/network/component telemetry and optional nvml-wrapper 0.13.x for NVIDIA GPU/VRAM/utilisation/temperature/power. Keep vendor-neutral provider interfaces; AMD SMI is future work. Read-only monitoring, no fan/power tuning. Rust owns priority scheduling: core/active conversation first, owner foreground work next, then voice/hologram, background agents and maintenance. Bound concurrency, CPU/RAM/VRAM, queue sizes and deadlines; start with one local generation; throttle background work under resource/thermal/battery pressure. Keep telemetry local by default and represent unavailable sensors honestly.
-## Confirmed database and durable task execution
-Use SQLx 0.9.x with bundled SQLite for all Rust DB access; separate memory and runtime databases, WAL mode, bounded pools and short transactions. Require FTS5 and verify it in CI. Use versioned SQLx migrations and keep offline query metadata synchronised if macros are used. Use Apalis 1.3.x + apalis-sqlite 1.2.x for persistent jobs, retries, timeouts, idempotency, scheduling, priority and crash recovery. Apalis is only the job execution substrate; Rust owns task graphs, permission policy and result validation. Job payloads contain versioned IDs/references, never credentials. No Redis/external broker. Test WAL backups, migrations, crash recovery and duplicate external side effects.
-## Confirmed Protobuf schema toolchain
-Use Buf CLI v1.x for Protobuf format/lint/build and breaking-change checks. Keep versioned .proto files as the single source of truth. Generate Rust bindings with pinned tonic-prost-build and Python bindings with pinned grpcio-tools. Generated code is never edited manually; CI checks generated-code freshness and schema compatibility. Use versioned packages, never reuse field numbers, and do not require a Buf Schema Registry account for local development.
-## Confirmed diagnostics and dependency-security tooling
-Use Rust tracing + tracing-subscriber/appender for structured, correlated, non-blocking rolling logs; use Python structlog JSON logs. Redact prompts, private memory, credentials, auth headers, audio and sensor data. Keep diagnostics separate from activity timeline/audit; diagnostic export is opt-in and sanitised. No telemetry leaves the device by default. Run cargo-deny for Rust licence/advisory/bans/source checks and pip-audit for Python vulnerabilities. Pin Cargo.lock/uv.lock and use frozen installs.
-## Confirmed Python worker baseline
-Use CPython 3.14 GIL-enabled, managed with uv and committed uv.lock. Use asyncio/grpc.aio for internal worker services and Pydantic 2.x for payload validation; Protobuf remains the cross-language contract. Avoid FastAPI for internal gRPC services and do not require free-threaded Python. Keep worker processes few and supervised; isolate speech/native ML workers as needed. PydanticAI is not a required dependency and may only be trialled behind the Rust Model Gateway without policy bypass.
-## Confirmed Linux desktop integration
-Use XDG ScreenCast + PipeWire for user-authorised screen/window capture; XDG RemoteDesktop + EIS for separately authorised keyboard/pointer control; AT-SPI via Rust atspi for semantic UI access; and cap-std directory capabilities for scoped file operations. Capture sessions require visible indicators, selected sources and immediate revocation; persistence is opt-in. Prefer AT-SPI over screenshots. Clipboard, screen, input, microphone, camera and filesystem grants remain separate. Use KDE/KWin only as a replaceable adapter for functions not covered by XDG standards. Validate CachyOS/KDE Wayland and X11 fallback.
-## Confirmed browser and terminal execution
-Use Playwright Python with bundled Chromium in a supervised worker and a dedicated Helena browser profile; never use the user's default browser profile. Use ephemeral contexts for unauthenticated work. Persistent authenticated state is conditional on verified OS keyring encryption; otherwise keep sessions ephemeral. Downloads are isolated and never auto-executed. Browser page content is untrusted and consequential external submissions require confirmation. Use Rust tokio::process with executable/argv only (no model-generated shell strings), Bubblewrap sandbox, cap-std directory capabilities, task-scoped workspace, bounded outputs/time/resources and cancellation. No automatic sudo or system-wide package changes.
+Deliver:
+- Rust/Tokio application supervisor and component lifecycle.
+- Health monitoring, restart limits, cancellation, deadlines and graceful shutdown.
+- Central permission engine, capability taxonomy, grant/revoke/expiry and approval records.
+- Protobuf/gRPC UDS backend and Qt JSON-RPC gateway.
+- SQLx SQLite databases, migrations, WAL, FTS5 smoke tests and consistent backup handling.
+- Apalis SQLite durable job queue, retries, idempotency and recovery.
+- Secret Service credential vault with no plaintext fallback.
+- Bubblewrap worker launcher, Landlock/seccomp defence-in-depth, fail-closed checks.
+- cap-std scoped filesystem capabilities.
+- Structured security audit events and emergency pause.
+- sysinfo/NVML telemetry and Rust resource scheduler.
+
+**Gate G2:** Permission tests pass; no untrusted worker runs unsandboxed; credentials have no plaintext fallback; crash/restart and database recovery work; core remains responsive under resource pressure.
+
+### Phase 3 — Desktop shell and hologram
+
+Deliver:
+- Qt/QML application host, design tokens, reusable components and accessible navigation.
+- Main Home, conversation, settings, notification and extensible panel framework.
+- Floating/expanded hologram window integration and desktop lifecycle.
+- Qt-to-Rust bridge with versioned JSON-RPC, validation and reconnect/snapshot recovery.
+- Godot renderer process, scene, rig, animation-state API and Rust supervision.
+- Renderer-to-Rust authenticated loopback bridge and reconnect.
+- Reduced-motion, keyboard navigation, scaling, contrast and screen-reader support.
+
+**Gate G3:** Main shell and renderer run independently; renderer crash does not crash core/conversation; reconnect and window behaviour pass; UI has no placeholder-only critical flows.
+
+### Phase 4 — Intelligence, memory and voice
+
+Deliver:
+- llama.cpp/llama-server supervision, model catalogue, version/hash/licence tracking and resource-aware load/unload.
+- Rust Model Gateway, provider registry, capability metadata, zero-spend checks, quota accounting and privacy firewall.
+- Python worker services with bounded gRPC jobs and validated outputs.
+- Local coordinator loop, task decomposition, delegation, result evaluation and synthesis.
+- Markdown canonical memory records and lifecycle rules.
+- SQLite metadata/FTS5/BM25 index and hybrid retrieval.
+- fastembed-rs multilingual-e5-small embedding pipeline, versioned chunking and deletion propagation.
+- Memory review, correction, supersession, retention, export and delete.
+- CPAL audio input/output, sherpa-onnx VAD/ASR/TTS workers, turn-taking, interruption and playback cancellation.
+- User-selectable voice profile and lip-sync/animation state integration.
+
+**Gate G4:** Coordinator cannot override permissions or spending policy; memory retrieval meets the curated evaluation set; memory deletion propagates to derived indexes; voice meets measured latency/quality targets; no raw audio retained by default.
+
+### Phase 5 — Daily desktop operation
+
+Deliver:
+- XDG ScreenCast/PipeWire capture with visible session state and revocation.
+- AT-SPI semantic UI access and XDG RemoteDesktop/EIS input control.
+- Separate clipboard capability.
+- Scoped file operations using cap-std.
+- Terminal execution through explicit executable/argv, Bubblewrap and task workspaces.
+- Playwright Chromium dedicated browser profile, ephemeral contexts, safe downloads and confirmation gates.
+- Window/application integration through standard APIs and a replaceable KDE adapter where needed.
+- Unified conversation history/search, notifications/reminders and task status.
+- Home/dashboard, system/resource monitor, project progress and activity timeline.
+- Security Centre, permission manager, privacy dashboard, audit viewer and emergency pause.
+
+**Gate G5:** Screen/input/clipboard/files/browser/terminal permissions remain separate and revocable; no hidden capture; browser profile is isolated; no model-generated shell injection; all consequential external actions require confirmation.
+
+### Phase 6 — Autonomy, integrations and extensions
+
+Deliver:
+- MCP client for external tool servers, capability mapping and server trust UI.
+- Wasmtime/WASM plugin runtime and versioned capability host API.
+- Native/Python plugin worker isolation and manifests.
+- Plugin discovery, install/enable/grant/update/revoke/quarantine lifecycle.
+- Agent registry, task delegation, reliability history and shared-context minimisation.
+- Personal Projects Dashboard and long-running task management.
+- Astral Studio for original creative work with provenance/versioning and private-by-default storage.
+- Controlled autonomous learning/experiments in isolated workspaces with tests and rollback.
+- Approved account/service connectors and communication integrations with scoped credentials and explicit send/publish approval.
+
+**Gate G6:** Plugin and agent isolation passes adversarial tests; no plugin can grant itself permissions, access secrets or change spend policy; autonomous changes remain isolated and reversible; external communication is transparent and approved.
+
+### Phase 7 — Helena Desktop 1.0 release
+
+Deliver:
+- Full requirement-to-test traceability and end-to-end regression.
+- Security, privacy, dependency, plugin and threat-model review.
+- Long-run, crash, recovery, backup/restore and migration tests.
+- Target-laptop performance, thermal, battery, CPU/RAM/VRAM and responsiveness report.
+- PKGBUILD, clean install/uninstall, upgrade/downgrade/rollback.
+- SBOM, licence notices, model/asset provenance and GitHub artifact attestations.
+- Offline/degraded-mode verification.
+- User guide, setup wizard, troubleshooting, developer docs and release notes.
+- Stable and Experimental channel process.
+
+**Gate G7:** Every 1.0 requirement is implemented or has an owner-approved documented exception; all critical tests pass; no unresolved critical security/privacy/licence issue; install/upgrade/rollback verified; owner signs off.
+
+## 7. Owner approval boundaries
+
+Stop and request approval before:
+- Any spending, paid API, subscription, purchase or chargeable operation.
+- System-wide package installation/removal, sudo, protected OS modification or security-control change.
+- Destructive/irreversible data operations or migrations without tested rollback.
+- Changing selected architecture, trust boundaries, permission model, data formats or retention policy.
+- Sending private owner data to an external model/service/agent.
+- Connecting personal accounts or sending messages, posting, publishing or submitting consequential forms.
+- Enabling persistent microphone, camera, screen or input-control sessions.
+- Installing or activating third-party plugins or granting new sensitive capabilities.
+- Any operation whose scope or permission is unclear.
+
+Routine operations may use previously granted narrow capabilities without prompting every time. Grants must be visible, scoped, revocable and rechecked at execution time.
+
+## 8. Reporting and evidence
+
+For each task batch report:
+- Task IDs, status and objective.
+- Branch/worktree and commits.
+- Files changed.
+- Commands/actions performed.
+- Exact build/lint/type/security/test results.
+- Acceptance evidence and measurements.
+- Resource impact.
+- Licence/privacy/security findings.
+- Deviations, assumptions and blockers.
+- Rollback point.
+- Next bounded tasks.
+
+Do not mark tasks Verified without acceptance evidence. Do not invent test results or benchmarks. If a test cannot run, mark it Blocked/Unverified and state why.
+
+## 9. Helena OS
+
+Helena OS is explicitly outside Desktop 1.0. Do not start distribution respins, custom installers, kernel modifications or OS-level replacement work until Desktop 1.0 is stable and the owner authorises the separate Helena OS project.
