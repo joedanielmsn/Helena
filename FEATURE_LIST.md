@@ -1173,3 +1173,20 @@ Helena will have exactly two user-facing release channels:
 - **Experimental:** An opt-in channel for newer, less mature features and builds. Experimental components should be clearly labelled, tested separately where feasible, and kept isolated from stable operation when practical. Users must be able to understand the additional risk and return to a stable release.
 
 There will be no separate Alpha, Beta or Nightly channels. Internal development builds and CI artifacts may still be used by contributors, but they are not additional supported user-facing release channels. Maintain release notes, compatibility checks, backups where appropriate and a tested rollback/recovery path for significant updates.
+
+
+## Testing and Quality Assurance (Confirmed)
+
+Helena will use layered testing and a dedicated safe testing environment:
+1. Unit tests for individual components and functions.
+2. Integration tests for interactions and contracts between components.
+3. End-to-end tests for complete user workflows.
+4. AI behaviour and reasoning evaluations, including task-specific quality and reliability checks.
+5. Memory accuracy, retrieval relevance, provenance and retention-policy tests.
+6. Security tests for authentication, authorisation, permission boundaries, isolation and data handling.
+7. Performance and resource-use benchmarks across representative workloads.
+8. Hardware and platform compatibility tests, prioritising CachyOS/Linux initially.
+9. Long-running stability, recovery and fault-injection tests where safe.
+10. Automated required checks before changes are merged and before stable releases.
+
+Maintain a dedicated testing environment for experiments, prototypes, new capabilities and potentially risky changes. Keep it separate from the working installation and real user data wherever feasible, using synthetic or sanitised test data. Test changes through reviewable branches/builds, record results and known limitations, and verify rollback/recovery paths. Passing automated tests is evidence, not a guarantee of correctness or security. Experimental features must not silently affect stable operation. Tests must not incur costs or disclose private data without explicit approval.
