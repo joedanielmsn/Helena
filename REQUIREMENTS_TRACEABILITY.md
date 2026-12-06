@@ -138,7 +138,7 @@
 | Voice and speech system | P4-15..P4-19 |
 | Holographic rendering | P0-05, P3-07..P3-10 |
 | Networking and communication | P1-04..P1-05, P2-05..P2-06, P4-03, P6-01, P6-10 |
-| Security and privacy | P2-03, P2-09..P2-15, P4-04, P5-01..P5-16, P6-01..P6-14 |
+| Security and privacy | THREAT_MODEL.md T-01..T-20; P2-03, P2-09..P2-15, P4-04, P5-01..P5-17, P6-01..P6-14, P7-03 |
 | Reliability and fault tolerance | P2-01..P2-17, P7-04 |
 
 ## 2. PROJECT_SPECIFICATION.md traceability
