@@ -482,3 +482,18 @@ Research references:
 - cap-std capability filesystem: https://docs.rs/cap-std/latest/cap_std/
 
 **Status:** XDG ScreenCast/RemoteDesktop portals + PipeWire/EIS, AT-SPI and cap-std selected for Linux desktop integration. Validate on CachyOS/KDE/Wayland and X11 fallback. Screen, input, clipboard, microphone, camera and file permissions remain separate and revocable.
+## Browser automation and terminal execution — selected implementation
+**Browser:** Use Playwright Python with its bundled Chromium as the 1.0 browser automation engine. Keep it in a supervised, sandboxed Python worker communicating with Rust over gRPC. Use an isolated Helena-owned profile under the XDG data directory, never the user's default browser profile. Unauthenticated research uses ephemeral contexts. Authenticated sessions use the Helena profile only after the user signs in and grants the relevant account/site capability. Do not import personal browser cookies or password stores. Persistent profile storage is sensitive: restrict filesystem permissions and test the bundled Chromium's OS keyring integration; if cookies/credentials would be stored in plaintext, disable persistent authenticated state and use temporary sessions instead. Never export raw cookies/tokens to models or logs.
+
+Downloads go only to per-task workspaces, are treated as untrusted files and are never auto-executed. Use headed/visible mode for interactive tasks where practical and show current browser activity in Helena's UI. Apply navigation safety checks (HTTP/HTTPS only by default, block local/private network destinations and file URLs unless explicitly authorised, revalidate redirects/DNS results to reduce SSRF). Browser content, DOM, accessibility snapshots and downloaded files are untrusted; defend against prompt injection. Submitting forms, sending messages, publishing, purchases or other consequential external actions require explicit owner confirmation at the point of action, even if the page requests otherwise.
+
+**Terminal/process execution:** Use Rust `tokio::process::Command` with an explicit executable and argument vector. Do not construct shell command strings from model output; shell invocation is disabled by default. Set a task-scoped working directory, sanitized environment, bounded stdin/stdout/stderr, timeout, cancellation, process-count and resource budgets. Execute untrusted commands in Bubblewrap with only the task workspace and declared read-only dependencies mounted. Use cap-std for filesystem operations. New executables, network access, system-wide package installation, privileged operations and writes outside the task workspace require separate grants; never use sudo automatically. Use isolated Git worktrees for code-editing tasks and verify diffs/tests before presenting results.
+
+Research references:
+- Playwright Python browser automation: https://playwright.dev/python/docs/intro
+- Playwright browser-context isolation: https://playwright.dev/python/docs/browser-contexts
+- Playwright authentication/storage state: https://playwright.dev/python/docs/auth
+- Tokio process API: https://docs.rs/tokio/latest/tokio/process/
+- Bubblewrap: https://github.com/containers/bubblewrap
+
+**Status:** Playwright Python + dedicated Chromium profile selected for browser automation. Tokio process execution + Bubblewrap + cap-std selected for terminal/file task boundaries. Persistent browser authentication remains conditional on verified keyring-backed storage.
