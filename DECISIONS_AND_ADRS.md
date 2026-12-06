@@ -130,3 +130,14 @@ Use private, human-readable Markdown records as the canonical portable memory re
 
 ### D-021 rationale and boundaries
 Use sherpa-onnx for the first local audio pipeline because it covers streaming/non-streaming ASR, TTS, VAD and related tasks, supports Linux and Rust/Python APIs, and is Apache-2.0. Keep audio capture, permission indicators and retention policy in Helena's own trusted layers. Do not select specific speech models or voice assets until quality, latency, language coverage, resource use and individual licences are evaluated. whisper.cpp remains an alternative transcription benchmark/fallback. Piper is not selected as the default engine: its current code is GPL-3.0-or-later, its maintainers are seeking help, and each voice has separate dataset/licence obligations. Speaker recognition remains off by default and requires explicit informed consent.
+## Renderer decision update — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-022 | Godot 4 is the leading dedicated holographic renderer; GDScript by default; separate process | Selected direction; target-machine prototype pending |
+
+### D-022 rationale and boundaries
+Select Godot 4 as the leading renderer for Helena's separate 3D hologram process. Its documented feature set includes Linux/X11/Wayland transparent windows, always-on-top, polygon mouse passthrough, focus controls, screen-reader support and built-in 3D animation facilities. Use GDScript for ordinary scene/animation/presentation logic. Avoid adding C# or C++ absent measured need. The renderer is presentation-only and cannot own personality, memory, planning, permissions, tools, credentials or sensor policy. Rust supervises it and provides validated state/animation commands.
+
+Use JSON-RPC 2.0 over an authenticated loopback WebSocket endpoint for Godot-to-Rust gateway communication. Bind only to loopback, use an ephemeral port and per-launch random capability token, validate every message, enforce payload/concurrency limits, and expose no remotely reachable listener. Qt continues to use QLocalSocket. Renderer restart must not interrupt core conversation; on reconnect, request a fresh presentation snapshot.
+
+Godot is MIT-licensed, but its bundled third-party components and all character assets, models, animations, textures, fonts and audio require separate notices/licence review. Bevy remains a possible future replacement; custom Vulkan is rejected as unnecessary for 1.0. ADR-004 remains conditional on transparent overlay, compositor, click-through, multi-monitor, performance, recovery, IPC and accessibility tests on the actual CachyOS/NVIDIA setup.
