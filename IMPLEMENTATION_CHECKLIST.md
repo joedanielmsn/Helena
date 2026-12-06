@@ -80,10 +80,10 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P4-01 llama.cpp supervisor — local server lifecycle, health, limits and restart. Depends: G2/P0-06.
 - [ ] P4-02 Model catalogue — hashes, quantisation, licence, provenance, hardware profile and rollback. Depends: P4-01.
 - [ ] P4-03 Model Gateway — provider-neutral request API, capability metadata and local inference adapter. Depends: P2-05/P4-01.
-- [ ] P4-04 Zero-spend gate — verified zero-cost allowlist, quota counters and fail-closed unknown pricing. Depends: P4-03/P2-03.
+- [ ] P4-04 Zero-spend gate — verified zero-cost allowlist, quota counters and fail-closed unknown pricing/charge triggers. No paid fallback, auto-recharge or billing activation. Depends: P4-03/P2-03.
 - [ ] P4-05 Python AI worker service — grpc.aio workers, validation, bounded concurrency and restart. Depends: P2-05/P1-02.
 - [ ] P4-06 Coordinator loop — context assembly, planning, task decomposition and synthesis under Rust authority. Depends: P4-03/P4-05.
-- [ ] P4-07 Specialist delegation — worker selection, scoped context, evaluation and fallback. Depends: P4-06/P2-08.
+- [ ] P4-07 Specialist delegation — worker selection, scoped context, evaluation and fallback. Fallbacks must independently pass provider eligibility, privacy and zero-spend checks. Depends: P4-06/P2-08.\n- [ ] P4-20 Provider eligibility registry — dated/source-linked manifests for account age, application audience, region, model terms, pricing/charge triggers, quotas, retention, human review and training use. Deny unknown/stale/incompatible providers before network transmission. Depends: P4-03/P4-04/P2-03. Accept: policy tests prove disallowed providers cannot be configured or called; no adult-account or proxy workaround.
 - [ ] P4-08 AI evaluation harness — tool accuracy, planning, refusal, hallucination, latency and resource metrics. Depends: P4-06.
 - [ ] P4-09 Markdown memory store — stable IDs, frontmatter, provenance, importance/sensitivity, versioning and retention. Depends: P2-07.
 - [ ] P4-10 Memory indexing — SQLite metadata, FTS5/BM25, WAL and rebuild from Markdown. Depends: P4-09.
@@ -95,7 +95,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P4-16 TTS and turn-taking — Kokoro/Matcha, selectable voice, barge-in, cancellation and lip-sync events. Depends: P4-15/P3-09.
 - [ ] P4-18 Ambient sound classification — YAMNet ONNX through ONNX Runtime CPU, separate opt-in microphone permission and event-confidence handling. Depends: P4-15/P2-03. Accept: model provenance verified, reference-output comparison passes, no raw audio retained, low-stakes labels only.
 - [ ] P4-19 Wake controls — implement wake-key and optional local wake-word lifecycle, false-activation controls and visible listening state. Depends: P4-15/P4-16. Accept: wake-key and wake-word can be separately configured/revoked; no hidden recording or raw-audio retention.
-- [ ] P4-17 Gate G4 — intelligence/memory/voice acceptance. Depends: P4-01..P4-19. Accept: policy isolation, evaluation results and privacy tests pass.
+- [ ] P4-17 Gate G4 — intelligence/memory/voice acceptance. Depends: P4-01..P4-20. Accept: policy isolation, provider eligibility, zero-spend, evaluation results and privacy tests pass.
 
 ## Phase 5 — Daily desktop operation
 
