@@ -449,3 +449,17 @@ Research references:
 - pip-audit: https://pypi.org/project/pip-audit/
 
 **Status:** tracing/structlog and cargo-deny/pip-audit selected as the default diagnostics and dependency-security toolchain. No external telemetry exporter is enabled by default.
+## Python worker runtime — final baseline
+Use **CPython 3.14, GIL-enabled build** for the 1.0 Python worker environment. Current published Linux x86-64 wheels exist for the selected critical integrations (grpcio and sherpa-onnx); Pydantic 2.x and uv support this baseline. Pin the exact patch version in the development/runtime configuration and use `uv` with committed `uv.lock`. Do not select free-threaded CPython by default; extension compatibility and measured benefit do not justify it for 1.0.
+
+Use built-in `asyncio` and `grpc.aio` for async worker services, and Pydantic 2.x for validation of model/worker payloads at process boundaries. Protobuf remains the cross-language contract source of truth; Pydantic models are internal validation types, not a competing RPC schema. Do not add FastAPI/HTTP endpoints when gRPC already serves the internal API. Keep AI/skill services in a small number of long-lived, supervised worker processes rather than one process per skill. Isolate speech/ML workers from the core and from each other where failure or native-library conflicts justify it. CPU-bound pure-Python work uses bounded process workers or native libraries; do not assume asyncio makes CPU work parallel.
+
+Do not make PydanticAI a mandatory 1.0 dependency. Python workers use direct typed service logic and request remote model operations from the Rust Model Gateway. A specialist worker may prototype PydanticAI behind the same gateway only if it demonstrably improves a task and does not bypass Rust policy, provider routing or spend enforcement.
+
+Research references:
+- CPython support in uv: https://docs.astral.sh/uv/reference/policies/python/
+- grpcio supported Python versions/wheels: https://pypi.org/project/grpcio/
+- sherpa-onnx supported Python wheels: https://pypi.org/project/sherpa-onnx/
+- Pydantic supported Python versions: https://pypi.org/project/pydantic/
+
+**Status:** CPython 3.14 GIL-enabled + uv + asyncio/grpc.aio + Pydantic 2.x selected for 1.0. Re-check wheel availability and native dependency compatibility when pinning the final lockfile.
