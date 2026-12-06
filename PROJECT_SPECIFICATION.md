@@ -1528,3 +1528,10 @@ The initial architecture will use ten logical layers: Core Runtime (lifecycle an
 The most promising architecture to prototype is a **Rust core + Python AI/skills layer + replaceable desktop shell + separate 3D character renderer + SQLite/Markdown memory**. For local inference, llama.cpp is the leading initial candidate, with vLLM and ONNX Runtime as optional specialised runtimes. Qt/QML, Tauri and GTK remain GUI candidates; Godot is a particularly interesting candidate for the holographic character renderer. This is a research shortlist, not a final technology decision.
 
 Before locking any component, run a small proof of concept on CachyOS that measures startup time, idle and animated CPU/GPU/RAM use, transparency/compositor behaviour, multi-monitor handling, accessibility, crash recovery, update packaging and dependency licensing. Also choose Helena's own open-source licence and contribution policy before accepting external contributions. This document is a technical planning record, not legal advice.
+
+
+## Open-Source Licensing Philosophy — Copyleft Direction (Confirmed)
+
+The owner has chosen a **copyleft** philosophy for Helena's own source code. The goal is to allow people to inspect, study, modify, fork and redistribute Helena while requiring distributed derivative works to remain open under the same or a compatible copyleft licence, subject to the actual licence terms. This is intended to protect the openness of the community-developed project rather than permit proprietary closed-source derivatives of the covered code.
+
+**GPL-3.0-or-later is the leading candidate to evaluate, not yet the formally selected project licence.** Before adoption, review compatibility with the selected GUI framework and every dependency/module, linking and plugin architecture, distribution method, contributions, assets and model-related materials. Keep the application licence distinct from licences for dependencies, plugins, model weights, datasets, voices, artwork and other assets. Publish clear contribution and third-party notice policies. Do not claim that all content or runtime models are covered by Helena's source-code licence.
