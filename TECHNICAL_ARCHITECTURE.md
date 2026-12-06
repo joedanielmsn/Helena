@@ -50,3 +50,7 @@ System/component diagrams; trust/data-flow diagrams; threat model; interface con
 
 ## Acceptance
 Every 1.0 requirement maps to a component/contract; trust boundaries and permissions are explicit; critical prototypes pass on CachyOS; resource feasibility and licence compatibility are evidenced; material ADRs have owner approval.
+
+
+## Language strategy — owner-approved direction
+A multi-language implementation is acceptable. The fact that AI coding agents will perform much of the implementation means we need not force a single language solely to simplify human coding, but language count must still be justified by clear component responsibilities. Each language boundary must have documented interfaces, schemas, build/test ownership and error semantics. Avoid gratuitous language proliferation and cross-language calls on hot paths. Rust, Python and TypeScript remain candidates for evaluation, not final selections; C/C++ should be limited to justified native/library/performance needs. Final stack requires research, prototypes and owner-approved ADRs.
