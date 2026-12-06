@@ -1,0 +1,66 @@
+# Helena Coding Standards
+
+## General
+- Follow approved specifications, architecture contracts and ADRs. If ambiguous or contradictory, stop and ask.
+- Prefer simple modular designs; avoid premature abstractions and unnecessary microservices.
+- Keep interfaces typed, explicit, versioned and documented.
+- Keep changes reviewable; preserve existing behaviour unless the task explicitly changes it.
+- Never silently remove requirements, features, tests, documentation or safeguards.
+
+## Repository
+- Inspect Git status, branch and history before edits; never overwrite owner work.
+- Use task branches/worktrees for parallel work; one writer per shared file/schema/interface.
+- Do not force-push, rewrite shared history or bypass review protections without approval.
+- Commit coherent changes with task IDs and descriptive messages.
+- Exclude secrets, credentials, private memories/vaults, user files, model weights and unlicensed assets.
+- Keep generated artifacts out of source unless explicitly required.
+
+## Security and permissions
+- Deny by default; enforce policy in trusted code, not prompts.
+- Separate read/create/edit/execute/move/delete/share/transmit/sensor/settings permissions.
+- Validate untrusted model, agent, plugin, browser and tool output.
+- Use safe APIs and parameterised operations; never interpolate untrusted text into shell commands.
+- Apply timeouts, resource limits, cancellation and bounded retries.
+- Never expose credentials in logs, errors, prompts, fixtures or commits.
+- Sandboxing is defence in depth; document residual risk.
+- Do not weaken security/privacy controls without owner approval.
+
+## Privacy and data
+- Minimise collection, retention and external disclosure.
+- Keep private memory and credentials out of Git.
+- Online workers receive only task-specific, minimised, authorised context.
+- Redact sensitive log values.
+- Sensor use must be visible, separately permissioned, pausable and revocable; no raw audio/video retention by default.
+- Document data location, purpose, retention, deletion and export.
+
+## Reliability and resources
+- Handle errors explicitly; never claim success without verification.
+- Use bounded retries, cancellation and idempotency where applicable.
+- Checkpoint long tasks and prevent duplicate external actions.
+- Validate configuration and persisted data at boundaries.
+- Provide graceful degradation and recovery paths.
+- Measure before optimising; respect CPU/RAM/VRAM/disk/network/battery/thermal limits.
+- Owner activity takes priority; avoid unbounded models or agents.
+- Benchmark on the actual target laptop.
+
+## Dependencies and licences
+- Pin versions and record provenance.
+- Review maintenance, vulnerabilities, transitive dependencies and licence compatibility.
+- Maintain SBOM and notices.
+- Audit model weights, datasets, voices, fonts, artwork and icons separately from source-code licences.
+- No unknown binaries, system-wide installs or chargeable dependencies without approval.
+
+## Tests and documentation
+- Add regression tests with behaviour changes.
+- Test denial/error paths as well as success paths.
+- Use synthetic/disposable test data; never destructive-test live user files/accounts.
+- Document public interfaces, configuration, data formats and operational assumptions.
+- Never weaken tests just to make CI green without explanation and approval.
+
+## AI/agent contributions
+- Treat generated code and agent outputs as untrusted until reviewed, built and tested.
+- Verify API/version/security/licence claims against authoritative sources.
+- Give workers only task-required access; review their changes and evidence.
+
+## Definition of done
+Scope met; tests and acceptance criteria evidenced; security/privacy/resource impact reviewed; docs updated; changes committed and recoverable; no concealed blockers.
