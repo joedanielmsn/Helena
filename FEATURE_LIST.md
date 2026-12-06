@@ -280,3 +280,11 @@ These exploratory ideas should be researched and validated before becoming hard 
 - Keep the memory engine independent of Obsidian so capture and retrieval continue when the interface is closed or unavailable.
 - Evaluate a local-first Markdown vault as the human-readable canonical record, paired with rebuildable local indexes for full-text and semantic retrieval, relationships, and recency-aware search.
 - Treat indexes as derived data, never the sole copy; preserve portability, transparency, backups, privacy controls, and interface flexibility.
+
+### Hybrid memory retention and review
+- Automatically retain clearly useful, ordinary, low-sensitivity memories.
+- Place uncertain candidate memories into a review inbox or ask for confirmation before making them permanent.
+- Require explicit permission before retaining potentially sensitive information.
+- Let the user inspect, correct, and delete retained memories.
+- Explain what was retained and why; avoid promoting trivial or fleeting details into permanent memory.
+- Mark inferred or uncertain details appropriately and make mistaken inferences easy to correct.
