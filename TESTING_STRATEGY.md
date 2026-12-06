@@ -159,3 +159,12 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify remote endpoints are allowlisted and scoped credentials remain in the keyring.
 - Verify every MCP call is checked by Rust permission policy and sensitive actions require confirmation.
 - Verify server-initiated sampling is disabled by default and cannot cause hidden provider calls.
+## Hardware telemetry and resource scheduling tests
+- Validate sysinfo CPU/RAM/process/disk/network refresh accuracy and polling overhead.
+- Validate NVML detection and NVIDIA VRAM/utilisation/temperature/power metrics against trusted system tools; test missing library/driver paths.
+- Verify no privileged operations or GPU tuning are performed by the monitoring layer.
+- Test unavailable thermal/battery sensors and confirm UI shows unavailable rather than fabricated values.
+- Stress memory/VRAM pressure, CPU saturation, thermal throttling, low battery, model unload/reload and background pause/resume.
+- Verify active conversation and permission enforcement retain priority under load.
+- Measure telemetry overhead and ensure polling does not materially affect responsiveness or battery life.
+- Verify no system/process telemetry leaves the device without explicit permission.
