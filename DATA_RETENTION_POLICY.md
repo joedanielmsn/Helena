@@ -106,3 +106,7 @@ P4-09..P4-13, P5-14..P5-17, P2-17 and P7-12 must implement and test this policy.
 
 ## Media metadata retention
 Media-player identity, track title and playback state are transient widget data and are not persisted by default. Do not add listening history to memory or send track metadata to remote models without a separate explicit data-disclosure grant.
+
+
+## Quick notes
+Quick notes are stored locally in a separate note collection and remain until the owner deletes them or sets an expiry. They are not automatically promoted into semantic long-term memory or sent to external models. Promotion to long-term memory is an explicit user action that records provenance and sensitivity. Expired notes are deleted with confirmation/recovery rules appropriate to their content.
