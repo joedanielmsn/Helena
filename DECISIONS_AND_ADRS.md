@@ -200,7 +200,7 @@ LiteLLM was evaluated but not selected for 1.0 because a separate proxy duplicat
 ## Local coordinator model shortlist — 2026-12-06
 
 ### D-028 rationale and boundaries
-Granite 4.2 3B is the primary benchmark candidate because its official model card lists reasoning, tool calling, agentic workflows and multilingual dialogue, and IBM publishes an official GGUF distribution for llama.cpp. Q4_K_M is approximately 2.24 GB. Begin with a 4,096-token context and adaptive CPU/GPU offload; do not assume full GPU residency on the reported 4 GB VRAM laptop.
+Granite 4.2 3B is the primary benchmark candidate because its official model card lists reasoning, tool calling, agentic workflows and multilingual dialogue, and IBM publishes an official GGUF distribution for llama.cpp. Q4_K_M is approximately 2.24 GB. Begin with a 4,096-token context and adaptive CPU/GPU offload; do not assume full GPU residency on the reported 4 GB VRAM laptop. Initial targets are <=13 GB total system RAM, <=3.2 GB model VRAM with the hologram active, p50/p95 short-task TTFT of <=3/8 seconds and p50 output throughput >=8 tokens/second; these are measured targets, with stability and OS headroom taking priority.
 
 Qwen3.5 2B is a smaller Apache-2.0 comparison candidate with published tool-use evaluations, but its official model card frames intended use primarily as prototyping/research, so it is not assumed suitable for production coordination. Evaluate both using Helena-specific tool, planning, permission, instruction-following, multilingual, latency and resource tests. No production default is locked until target-machine evidence exists. Model weights are downloaded only after user selection and are never committed to Git.
 ## Voice model shortlist — 2026-12-06
