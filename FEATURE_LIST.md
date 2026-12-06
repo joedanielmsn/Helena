@@ -1,5 +1,7 @@
 # Helena — Feature List
 
+> **Implementation authority (2026-12-06):** This file remains the feature inventory and product-scope source of truth. Implementation task mappings are in REQUIREMENTS_TRACEABILITY.md; selected technologies and validation gates are in TECHNICAL_ARCHITECTURE.md and DECISIONS_AND_ADRS.md. Preserve any feature's explicitly exploratory status; do not silently omit confirmed features.
+
 > Consolidated feature inventory for the fresh Helena repository. This records the product direction agreed in planning conversations. See [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md) for detailed behaviour, boundaries, architectural guidance, and delivery order, and [CHARACTER_BIBLE.md](CHARACTER_BIBLE.md) for Helena's evolving character and presentation decisions.
 
 ## 1. Identity and experience
