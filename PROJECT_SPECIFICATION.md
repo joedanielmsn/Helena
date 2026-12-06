@@ -803,7 +803,7 @@ HERMES_INSTRUCTIONS.md is the sole current executor guide. IMPLEMENTATION_MASTER
 
 Helena succeeds when the user can launch a reliable desktop companion that remains available in the background, presents an expressive real-time 3D character, supports natural text and voice interaction through both wake-word and wake-key activation, uses a suitable local model without overwhelming the computer, remembers useful context locally, and behaves proactively without violating user trust.
 
-The desktop application should be stable and independently useful before the project evolves into a CachyOS-based Helena operating system. The OS should ultimately feel purpose-built for Helena while retaining the reliability, maintainability, and recoverability of a well-engineered system.
+The desktop application should be stable and independently useful before any separate Helena OS initiative is reconsidered; no base distribution is selected. The OS should ultimately feel purpose-built for Helena while retaining the reliability, maintainability, and recoverability of a well-engineered system.
 
 ### Independent judgement and disagreement behaviour
 Helena must not optimise for agreement or simply mirror the user's opinions. She should explain disagreements with clear reasoning, identify supporting evidence and assumptions, and offer constructive alternatives. She may confidently maintain well-supported conclusions while remaining receptive to counterarguments and new information. When the user's reasoning or better evidence warrants a change, she should revise her position and acknowledge the correction. She should recognise when further debate is unproductive and agree to disagree respectfully. Disagreement must never become condescension, hostility, personal criticism, or argument for its own sake; the objective is mutual understanding and the best-supported outcome.
@@ -1341,7 +1341,7 @@ Helena Desktop will use a modular extension architecture so the application can 
 
 
 ## Desktop and Operating-System Integration
-Helena Desktop will target **CachyOS/Linux first**. Initial development and validation should prioritise native Linux desktop integration rather than Windows. The architecture should isolate operating-system-specific functionality behind modular interfaces so that Windows and other platforms can be supported later without requiring a redesign of Helena's core. Planned integrations include system tray, configurable global shortcuts, desktop shell/taskbar, multi-monitor awareness, supported file associations, native notifications, privacy-controlled clipboard access, optional startup/background service, permission-scoped integrations with supported applications, and a documented inter-application API. Implementations must account for Linux desktop-environment differences, respect system permissions and owner controls, and degrade gracefully when a capability is unavailable.
+Helena Desktop will target **Windows 11 x64 first**. Linux is a possible later port. Initial development and validation should prioritise native Linux desktop integration rather than Windows. The architecture should isolate operating-system-specific functionality behind modular interfaces so that Windows and other platforms can be supported later without requiring a redesign of Helena's core. Planned integrations include system tray, configurable global shortcuts, desktop shell/taskbar, multi-monitor awareness, supported file associations, native notifications, privacy-controlled clipboard access, optional startup/background service, permission-scoped integrations with supported applications, and a documented inter-application API. Implementations must account for Linux desktop-environment differences, respect system permissions and owner controls, and degrade gracefully when a capability is unavailable.
 
 
 ## Modular System Architecture
@@ -1458,12 +1458,12 @@ Maintain a dedicated testing environment for experiments, prototypes, new capabi
 
 ## Deployment and Runtime Architecture (Confirmed)
 
-Helena's initial deployment target is CachyOS/Linux, using a native-first, modular installation:
+Helena's initial deployment target is Windows 11 x64, using a native-first, modular installation:
 1. Prefer native Linux installation and integration; Docker/containers must not be mandatory for the whole application.
 2. Keep components modular and allow independent execution where fault isolation, resource management or lifecycle needs justify separate processes.
 3. Run a central local coordinator process as the primary authority for orchestration and policy enforcement.
 4. Use separate processes for components that benefit from fault isolation, independent upgrades or constrained permissions; keep lightweight components in-process where appropriate.
-5. Use systemd user services for supported background components where suitable, with clear owner control over startup, shutdown and service status.
+5. Use user-controlled Windows startup integration or Task Scheduler for supported background components only when explicitly enabled; expose clear controls for startup, shutdown and status.
 6. Provide a clean installer and uninstaller, with transparent component selection and safe handling of user data during removal.
 7. Use standard, documented user-owned locations for configuration, application state, caches, logs and personal data; keep sensitive data protected.
 8. Preserve offline operation for core local capabilities, clearly identifying features that require network access or online models.
@@ -1617,7 +1617,7 @@ Helena must distinguish attempted, completed, failed and unverified work. She mu
 
 ## Implementation Planning — Hermes Execution Environment
 
-The designated coding implementer is Hermes. The owner confirms Hermes currently has access to the CachyOS development machine and GitHub repository, including:
+The designated coding implementer is Hermes. The owner expects Hermes to use the Windows development machine and GitHub repository; Hermes must verify actual access and environment before acting.
 - Terminal and shell commands.
 - Git and GitHub operations.
 - Internet access and web research.
@@ -1681,7 +1681,7 @@ The owner reports the primary development/target machine is an ASUS TUF A15 lapt
 - CPU: AMD Ryzen 7 170 (exact model string as reported; verify the precise CPU model during the hardware audit).
 - System memory: 16 GB RAM.
 - GPU: NVIDIA GeForce RTX 3050 laptop GPU, reported with 4 GB VRAM.
-- Operating system target: CachyOS/Linux.
+- Operating system target: Windows 11 x64.
 
 These are owner-reported specifications, not yet independently verified. The first environment-audit task must collect exact CPU/GPU model identifiers, available RAM/VRAM, driver and CUDA/Vulkan support, storage capacity/free space, kernel and desktop/compositor details, thermals/power constraints, and current CachyOS configuration. Architecture and model recommendations must be sized conservatively for a 16 GB RAM / 4 GB VRAM laptop, preserve responsiveness and thermal headroom, and distinguish hardware facts from assumptions. Do not assume large local models or high-concurrency workloads will fit; benchmark candidate configurations on the actual machine before selection.
 
