@@ -1,6 +1,6 @@
 # Helena Implementation Checklist
 
-**Status:** Execution checklist derived from the selected architecture and approved product baseline. All tasks begin Not Started. Hermes does not perform architecture planning.
+**Status:** Execution checklist derived from the selected architecture and approved product baseline. All tasks begin Not Started. Hermes does not perform architecture planning. See REQUIREMENTS_TRACEABILITY.md for feature-to-task coverage.
 
 ## Status definitions
 - [ ] Not Started — no implementation/evidence.
