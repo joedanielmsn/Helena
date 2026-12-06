@@ -58,6 +58,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-050 | SQLx-executed SQLite VACUUM INTO snapshots; age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto validation pending |
 | D-051 | Original Helena character/voice/creative assets with complete provenance; no redistributed game assets or voice cloning | Confirmed release policy; final brand/IP review pending |
 | D-052 | TypeScript UI plugins run as isolated Node.js 26 LTS workers; WASM components remain a separate portable plugin runtime | Selected direction; worker/sandbox/UI conformance pending |
+| D-053 | Weather widget uses local world clock and optional Open-Meteo non-commercial API adapter with manual city selection and CC BY attribution | Selected direction; current terms and offline/cache tests pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -78,6 +79,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-015 | Backup snapshot, encryption and portability | D-026 and D-050 selected direction; implementation/security validation pending |
 | ADR-016 | Original character, voice and creative asset provenance | D-051 confirmed; public-release brand/IP review pending |
 | ADR-017 | TypeScript UI plugin worker and declarative UI contract | D-052 selected; sandbox/ABI validation pending |
+| ADR-018 | Weather/world-clock widget and data provider | D-053 selected; non-commercial eligibility and terms recheck required |
 
 ## ADR template
 ### ADR-NNN: [Title]
@@ -419,3 +421,17 @@ Sources:
 - AssemblyScript limitations: https://www.assemblyscript.org/concepts.html
 - Javy output format: https://bytecodealliance.github.io/javy/using/exports/
 - Node.js releases: https://nodejs.org/en/about/previous-releases
+
+
+## D-053 — Weather and world-clock widget
+| ID | Decision | Status |
+|---|---|---|
+| D-053 | Local IANA world clock plus optional Open-Meteo weather adapter using manual city selection, non-commercial use and CC BY 4.0 attribution | Selected direction; terms/cache/offline validation pending |
+
+### D-053 rationale and boundaries
+World-clock display uses the local IANA timezone database and requires no network. Weather is optional and uses a provider-neutral adapter, with Open-Meteo as the initial non-commercial candidate. The free API requires non-commercial use, has published rate limits and serves CC BY 4.0 data requiring attribution. Use a manually selected city/coarse coordinates only; do not request GPS or precise location. Cache conservatively, display source/update time and uncertainty, and fall back to cached/unavailable state offline. If app distribution or use becomes commercial, terms change, or the provider cannot be used compliantly, disable Open-Meteo and require a separately reviewed provider; no paid route or account creation.
+
+Sources:
+- Terms and rate limits: https://open-meteo.com/en/terms
+- API and attribution summary: https://open-meteo.com/
+- Data licence: https://open-meteo.com/en/license
