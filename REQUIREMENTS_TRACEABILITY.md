@@ -231,7 +231,7 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 
 | Task IDs | Requirement coverage |
 |---|---|
-| P0-01, P0-11..P0-12 | Repository preservation, factual readiness evidence and owner-controlled phase gate; project governance and safe implementation handoff |
+| P0-01, P0-11..P0-12, P6-11 | Repository preservation, factual readiness evidence and owner-controlled phase gates, including the autonomy/plugin adversarial review; project governance and safe implementation handoff |
 | P0-04, P1-03 | Qt/GTK comparison prototype and selected Qt application skeleton; desktop-shell and accessibility requirements |
 | P0-08, P2-04, P2-11, P6-02 | Desktop API/sandbox preflight, capability manifests, Landlock/seccomp and Wasmtime host; permission boundaries and plugin isolation |
 | P0-09, P4-11 | SQLite/FTS5/WAL/backup preflight and embedding pipeline; local memory persistence, search and recovery |
