@@ -1455,3 +1455,76 @@ Helena will use a hybrid execution architecture. Authorised local tools will run
 
 ## Layered Core Application Architecture
 The initial architecture will use ten logical layers: Core Runtime (lifecycle and component coordination); Intelligence (local model and online orchestration); Memory (memory engine, knowledge graph, retrieval and databases); Agent (delegation and collaboration); Tool (tool registry and execution); Interface (hologram, desktop UI, voice and interaction); Integration (APIs, applications, browser and external services); Security (authentication, authorisation, auditing, policy and isolation); Resource Manager (hardware, storage, network and workload scheduling); and Communication Bus (reliable, versioned inter-layer messaging). These are initial logical boundaries, not a premature commitment to ten separate processes or services. Interfaces, dependency direction and versioning should be explicit so layers can be independently tested, replaced and evolved. In particular, the interface must be replaceable independently of the intelligence and memory core, allowing future interfaces and Helena OS to reuse proven capabilities. The final process/service topology should be validated during implementation.
+
+
+## Open-Source Technology Stack Research (Provisional — 2026-12-06)
+
+**Status: Research findings and candidates only. No programming language, GUI framework, renderer, inference runtime, protocol, or project licence is locked by this section.** The purpose is to guide later decisions and avoid accidental vendor lock-in. Re-check versions, module licences, dependencies, platform support and project health before implementation or release.
+
+### Open-source project requirements
+
+- Helena is intended to be an open-source project, developed so independent contributors can inspect, build, modify, fork and extend it.
+- Prefer locally runnable, self-hostable components and documented, replaceable interfaces. Avoid requiring proprietary hosted services for core functionality.
+- Keep the project licence decision separate from third-party dependency licences. Maintain a software bill of materials (SBOM), per-dependency licence inventory, notices and a repeatable licence audit in CI.
+- Treat model-runtime licences, model-weight licences, datasets, voices, artwork, fonts, icons and other assets as separate rights questions. An open-source inference engine does not make every model or asset it can load open source.
+- Keep user memories, credentials, private files, model weights and personal data out of source control. Public source code and private runtime data must remain separate.
+- Design optional integrations so contributors can add or replace providers without forcing users to depend on a single vendor.
+
+### Language candidates
+
+- **Rust — strong candidate for core systems:** runtime lifecycle, orchestration, permission enforcement, component interfaces, resource management, desktop/OS integration and security-sensitive boundaries. The Rust project is dual-licensed MIT/Apache-2.0. Its performance and type system are attractive for long-running desktop infrastructure, though contributor familiarity and build complexity should be considered.
+- **Python — strong candidate for AI and extensibility:** model/provider adapters, research workflows, agent experiments, data processing, rapid prototyping and user-created skills. Python is open source under the PSF licence. Keep untrusted third-party Python extensions out of the trusted core and execute them with constrained permissions.
+- **TypeScript — candidate for a web-based UI and extension ecosystem:** useful if Tauri is selected, and familiar to a broad contributor community. It should not become a requirement for every backend component.
+- **C/C++ — specialised use only:** inference libraries, graphics and hardware-specific integrations where mature native libraries justify it. Prefer stable, narrow FFI boundaries rather than allowing C++ dependencies to spread throughout the core.
+
+### Desktop UI framework candidates
+
+- **Qt 6 / QML:** strongest candidate where a deeply custom, animated desktop interface and mature native UI toolkit are priorities. Qt's open-source terms are module-specific: many modules are LGPL, while some are GPL-only. The current Qt licensing list identifies Qt Quick 3D and Qt Quick 3D Physics as GPLv3-only for open-source use. This may be compatible with a future GPLv3 Helena licence, but it must be checked against the final project licence and exact modules. LGPL use also has distribution and relinking obligations. Do not assume every Qt module is LGPL.
+- **Tauri 2:** strong candidate for a Rust backend with a TypeScript/web frontend. Its architecture uses an operating-system webview and Rust-to-webview message passing; this can make the app relatively lightweight and approachable to web contributors. Validate Linux webview differences, transparent always-on-top windows, multi-monitor behaviour, animation smoothness, accessibility and the 3D hologram before selection.
+- **GTK 4:** mature open-source, LGPL 2.1-or-later toolkit with a natural Linux fit. A serious candidate if prioritising native Linux integration and a conventional GTK interface. Compare its design flexibility, cross-platform experience and contributor fit against Qt and Tauri.
+- **Slint:** Rust-friendly declarative UI with bindings for several languages. Its framework has a special licensing model: GPLv3 for open-source projects, or a separate royalty-free licence for desktop/mobile/web applications subject to attribution and other conditions. This needs deliberate review rather than assuming it is MIT/Apache.
+- **Provisional approach:** prototype the same small Helena shell (transparent floating window, tray, settings panel, animated panel, multi-monitor placement and accessibility) in the leading two candidates before committing. The holographic character is a core requirement, so a static dashboard benchmark is insufficient.
+
+### Holographic 3D rendering candidates
+
+- **Godot Engine:** compelling separate rendering/animation candidate for Helena's astral character. Godot is MIT-licensed and provides a mature 2D/3D engine, animation and asset pipeline. A separate transparent character window/process could communicate with the desktop shell through a narrow local interface. Window transparency, click-through, input routing, GPU/resource use, startup time and compositor behaviour must be proven on CachyOS/KDE and other target desktops before adopting this design.
+- **Bevy:** Rust-native, modular 2D/3D engine under MIT/Apache-2.0. Attractive for a Rust-centric renderer and long-term integration, but its own project documentation warns that it remains early-stage, has missing features and breaking API changes. Treat it as an experimental candidate, not the default production renderer yet.
+- **Qt Quick 3D:** potentially convenient when Qt is chosen, but its GPLv3-only open-source availability is a significant licensing consideration. Compare it against Godot as a separately licensed rendering subsystem.
+- **Vulkan:** a low-level graphics/compute API, not a complete character engine. It may be useful under a renderer, but should not be selected merely because it is powerful. Use a higher-level engine/toolkit unless measured requirements justify custom Vulkan work.
+
+### AI inference and model integration
+
+- **llama.cpp:** strong initial candidate for local GGUF model inference and desktop deployment. It is MIT-licensed and supports multiple backends including CPU, CUDA, HIP, Vulkan, SYCL and OpenVINO. Its backend flexibility suits CachyOS-first development and a replaceable runtime adapter.
+- **vLLM:** strong candidate for high-throughput model serving on capable GPU/server hardware, with an Apache-2.0 licence. It is more naturally a server/workstation inference option than the default lightweight desktop runtime. Keep it as an optional provider/runtime adapter.
+- **ONNX Runtime:** candidate for smaller specialised models and non-LLM inference, with multiple execution providers for different hardware. It should be evaluated for speech, vision, embeddings or other targeted components rather than assumed to replace a general LLM runtime.
+- **Critical distinction:** model weights and datasets have their own licences, redistribution restrictions and acceptable-use terms. Helena must display the actual model licence and source, not label a model open merely because its runtime is open source.
+
+### Memory, data and retrieval
+
+- **SQLite:** strong default for local structured metadata, task state, indexes and application records. It is public domain and widely portable. Keep the canonical human-readable Markdown memory store independent so it can be inspected and migrated.
+- **sqlite-vec:** promising optional local vector-search extension for SQLite; Mozilla Builders describes it as dependency-light and dual-licensed MIT/Apache-2.0. Validate maturity, indexing performance, backup/restore behaviour and compatibility with chosen SQLite builds before relying on it.
+- **Dedicated vector database:** do not introduce one by default. Benchmark SQLite plus a vector extension first; add a separate database only if measured scale or retrieval requirements justify the operational cost.
+- Preserve provenance, source links, timestamps, sensitivity, confidence, supersession and exportability independently of the chosen search index.
+
+### Inter-component communication and extension interoperability
+
+- Prefer typed in-process interfaces for components that share a process; do not create a network service for every logical layer.
+- For separate local processes, evaluate Unix domain sockets on Linux with a transport abstraction for future platforms. Protocol Buffers can provide versioned message schemas; gRPC is a candidate when streaming, generated clients or cross-language communication justify its complexity.
+- Keep the communication contract language-neutral so Rust, Python and future community modules can interoperate.
+- **MCP (Model Context Protocol):** consider an optional adapter for interoperability with external tools and servers, not as Helena's internal permission system or sole plugin architecture. MCP is an open protocol with an MIT-licensed specification repository, but its own security guidance stresses consent, authorisation and caution around tool execution. Helena must enforce her own policy/permission layer before any MCP operation.
+- Version APIs and schemas; document capability discovery, errors, cancellation, resource limits and permission scopes.
+
+### Build, packaging and contributor workflow
+
+- Use Git, reproducible build instructions, automated tests, CI, issue templates, contribution guidelines and signed/reviewable releases.
+- For CachyOS/Linux first, provide a native Arch-compatible package path (PKGBUILD) alongside a portable distribution option where practical. Follow Arch packaging conventions and keep platform-specific packaging separate from core source.
+- Avoid making AUR or any one distribution repository the only installation path.
+- Use containers or other sandboxes selectively for untrusted builds, tests and worker workloads. Containers alone are not a complete security boundary; use OS-level permissions, namespaces, resource limits and explicit filesystem/network access controls as appropriate.
+- Generate an SBOM and automated licence/security reports for release artifacts. Pin dependencies, review transitive dependencies and preserve third-party notices.
+- Keep Windows and other platform adapters modular; do not allow Linux-specific assumptions to leak into core interfaces.
+
+### Provisional research direction (not an approved stack)
+
+The most promising architecture to prototype is a **Rust core + Python AI/skills layer + replaceable desktop shell + separate 3D character renderer + SQLite/Markdown memory**. For local inference, llama.cpp is the leading initial candidate, with vLLM and ONNX Runtime as optional specialised runtimes. Qt/QML, Tauri and GTK remain GUI candidates; Godot is a particularly interesting candidate for the holographic character renderer. This is a research shortlist, not a final technology decision.
+
+Before locking any component, run a small proof of concept on CachyOS that measures startup time, idle and animated CPU/GPU/RAM use, transparency/compositor behaviour, multi-monitor handling, accessibility, crash recovery, update packaging and dependency licensing. Also choose Helena's own open-source licence and contribution policy before accepting external contributions. This document is a technical planning record, not legal advice.
