@@ -346,3 +346,22 @@ Research references:
 - CPAL 0.18 native PipeWire/PulseAudio release notes: https://github.com/RustAudio/cpal/releases
 
 **Status:** CPAL 0.18.x selected; native PipeWire is the preferred CachyOS backend. Validate the actual PipeWire session, microphone/speaker devices, hot-plug, latency, suspend/resume and fallback behaviour on the target laptop.
+## Qt desktop shell implementation — selected direction
+**Prototype target:** Qt 6.12.x, C++17 host, Qt Quick/QML UI, CMake build. Pin the exact tested patch release and toolchain in CI once verified against CachyOS packages. Keep C++ limited to application bootstrap, native window/desktop integration and the QLocalSocket JSON-RPC bridge. QML owns presentation and ephemeral UI state; Rust remains authoritative for application state, permissions, memory, task orchestration and all privileged operations.
+
+**Initial Qt modules:** Qt Core, Gui, Qml, Quick, QuickControls2, QuickLayouts and Network (QLocalSocket). Use Qt Quick Controls with a custom Helena theme and a conservative built-in style baseline. Avoid Qt Quick 3D because Godot owns the 3D hologram. Avoid adding Qt GRPC, Qt HTTP Server, Qt QML Compiler, Qt Lottie Animation, Qt Quick Timeline or other extra modules without a demonstrated requirement; the IPC design already uses QLocalSocket + JSON-RPC and QML animations. Keep dependencies and plugin deployment minimal.
+
+**IPC boundary:** The C++ bridge connects to the Rust core through QLocalSocket and exchanges versioned JSON-RPC 2.0 messages. It validates message framing, size, protocol version and schema, but it is not a permission authority. QML calls only a narrow typed facade exposed by the C++ host; no QML component may open arbitrary local sockets, invoke shell commands or access secrets. All commands are authorised by Rust. UI state is a view of core events and must recover from reconnect by requesting a fresh snapshot.
+
+**UI engineering:** Use `qt_add_qml_module` and CMake; keep QML modules/components feature-oriented and independently testable. Build accessible keyboard navigation, screen-reader labels, scaling, high contrast and reduced motion into the design system. Use virtualised lists for history/activity feeds and bounded rendering for widgets. Avoid expensive JavaScript loops or synchronous file/network work on the UI thread. Keep theme tokens and reusable components centralised.
+
+**Licensing:** Use Qt modules under LGPLv3 where available (compatible with Helena's GPL-3.0-or-later application) and maintain the module-specific licence/notice inventory. Do not assume every Qt module is LGPLv3; some are GPLv3-only and some choices are offered under GPLv2. Do not use GPLv2-only components without a verified compatibility path. Do not use Qt Quick 3D or other unnecessary GPLv3 modules simply because the project is GPL.
+
+Research references:
+- Qt Quick Controls: https://doc.qt.io/qt-6/qtquickcontrols-index.html
+- Qt Quick/QML: https://doc.qt.io/qt-6/qtquick-index.html and https://doc.qt.io/qt-6/qtqml-index.html
+- Qt QLocalSocket: https://doc.qt.io/qt-6/qlocalsocket.html
+- Qt CMake QML modules: https://doc.qt.io/qt-6/qt-add-qml-module.html
+- Qt licensing/module table: https://doc.qt.io/qt-6/licensing.html
+
+**Status:** Qt 6.12.x + C++17 thin host + QML/Quick Controls selected for the prototype. Final shell ADR remains conditional on CachyOS/NVIDIA/compositor tests, module licence audit, UI responsiveness/accessibility and a meaningful alternative comparison.
