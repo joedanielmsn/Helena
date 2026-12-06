@@ -952,3 +952,21 @@ Helena will include a dedicated local model management system:
 10. Storage management for model files, including size reporting, duplicate detection and identification of unused downloads. Deletion of models that may be important to the owner requires confirmation.
 
 Helena may independently research newer models, compare documented capabilities and licences, benchmark candidates in an isolated environment, and recommend upgrades. She must not silently change the active central coordinator model: activation or replacement of that model requires owner approval. Model weights and datasets have licences separate from inference software; verify redistribution and usage terms. No paid downloads, subscriptions or chargeable inference without explicit approval. Do not commit model weights or private model data to the public source repository.
+
+
+## Technical Architecture — Voice and Speech System
+
+Helena's voice and speech capabilities must be modular, replaceable and integrated with her conversational and holographic expression. Include:
+
+1. Local speech-to-text recognition where supported, enabling privacy-conscious and offline speech input.
+2. Natural text-to-speech generation with a consistent, recognisable Helena voice.
+3. A configurable voice identity, with supported voice options and pronunciation settings.
+4. Context-sensitive vocal expression, adapting tone, pacing, emphasis and delivery to conversational context without claiming human biological emotions.
+5. Low-latency, real-time spoken conversation.
+6. Natural turn-taking, including interruption handling and the ability for both user and system to interrupt appropriately.
+7. Voice activity detection to identify speech boundaries and manage conversational timing.
+8. Optional speaker awareness and distinction when explicitly authorised and sufficiently reliable; this remains separate from ordinary speech recognition.
+9. Multilingual speech recognition and synthesis, including natural language switching where supported.
+10. Independently replaceable speech recognition and speech synthesis engines, avoiding dependence on a single provider or runtime.
+
+Voice components must report language and capability limitations honestly, distinguish uncertain recognition from verified speech, and support graceful fallback when local or online engines are unavailable. Prefer local processing for private audio. Microphone access must remain separately permissioned, visibly indicated while active, easy to pause or revoke, and governed by clear retention controls. Do not retain raw audio by default or perform covert recording or speaker identification. External audio processing or disclosure requires appropriate permission and transparency. Voice and speaker awareness do not grant permission for unrelated actions.
