@@ -1098,3 +1098,10 @@ The orchestration layer should allow Helena to initiate and coordinate routine d
 ### Persistent AI Collaborator Network
 
 Provide a persistent, inspectable collaborator registry that records agent identity, available capabilities, task history, demonstrated performance, reliability evidence, limitations, and permitted shared project context. Helena may use this history to select preferred collaborators and resume ongoing work, while periodically reassessing suitability rather than assuming that past success guarantees future reliability. Support recurring collaborations and varied professional, friendly, or constructively competitive interaction styles. Store only necessary collaboration metadata, apply retention and privacy controls, and disclose only task-scoped context under existing permissions. Familiarity must never grant an agent additional access or authority.
+
+
+## Independent Workspace Architecture
+
+Helena Desktop should provide Helena with a persistent, first-class digital workspace for her own research, notes, knowledge, projects, experiments, code, prototypes, creative work, and agent collaborations. The workspace should support file organisation, project structures, version history, provenance, dependency tracking, test evidence, and recoverability. It should provide appropriately isolated execution environments for running code and testing tools, with clear separation between experiments, drafts, and approved production artefacts.
+
+The workspace must have an explicit security boundary distinct from the user's personal files and protected system areas. Access beyond that boundary—including external files, accounts, applications, services, or system resources—continues to require the relevant separately granted permissions. Workspace access must not be treated as blanket authority. Enforce isolation, least privilege, resource limits, auditability, and recovery mechanisms. Installation, consequential system or production changes, external sharing/publication, and chargeable services remain subject to the existing approval and no-spend rules.
