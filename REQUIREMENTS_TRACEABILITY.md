@@ -18,7 +18,7 @@
 | Feature List section / capability | Implementation tasks | Acceptance evidence |
 |---|---|---|
 | §1 Identity and experience | P3-08..P3-09, P4-06, P6-07..P6-08 | Character Bible behaviour and presentation evaluations; consistent identity across text, voice and hologram |
-| §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17..P5-19, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
+| §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17..P5-20, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
 | §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16, D-051 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
 | §4 Listening and interaction | P0-07, P4-15..P4-19, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
 | §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-23, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
@@ -285,3 +285,10 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 |---|---|---|
 | Local player discovery and metadata | D-054, P5-19, media.metadata.read | MPRIS 2.2 only; per-player opt-in; no external metadata disclosure |
 | Basic playback control | D-054, P5-19, media.playback.control | Play/Pause/Next/Previous/optional seek; no OpenUri/Quit/playlist modification |
+
+
+### Quick-notes widget traceability
+| Capability | Decision/task mapping | Acceptance evidence |
+|---|---|---|
+| Local quick-note capture and editing | P5-20, notes.quick.read.write | Local-only storage, explicit expiry/delete, no silent memory promotion |
+| Promote a note into long-term memory | P4-09/P4-13/P5-20 | Explicit user action, provenance and sensitivity metadata |
