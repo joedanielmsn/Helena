@@ -45,7 +45,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 
 - [ ] P2-01 Rust core bootstrap — config, lifecycle, startup/shutdown and structured error handling. Depends: G1. Accept: core starts/stops cleanly.
 - [ ] P2-02 Component supervisor — dependency ordering, health checks, bounded restart, deadlines and cancellation. Depends: P2-01/P1-11. Accept: worker crash does not crash core.
-- [ ] P2-03 Permission engine — principals, capabilities, scopes, purpose, expiry, approvals and revocation. Depends: P2-01. Accept: deny-by-default policy tests pass.
+- [ ] P2-03 Permission engine — implement PERMISSION_CATALOG.md in Rust: principals, capabilities, resource scopes, purpose, data class, expiry, confirmation modes, audit and revocation. Depends: P2-01. Accept: deny-by-default positive/negative tests pass for every capability family; grants are non-transitive and rechecked at execution.
 - [ ] P2-04 Capability manifests — define resource scopes and plugin/tool capability schemas. Depends: P2-03/P1-04. Accept: schema validation and policy tests.
 - [ ] P2-05 Backend IPC — Tonic/Protobuf over private UDS with peer checks, limits and reconnection. Depends: P1-04/P2-01. Accept: Rust/Python contract tests pass.
 - [ ] P2-06 Qt UI gateway — QLocalSocket JSON-RPC bridge, framing, schema validation and snapshots. Depends: P1-03/P2-01. Accept: malformed/oversized messages rejected.
