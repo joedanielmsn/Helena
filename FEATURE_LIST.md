@@ -77,6 +77,7 @@
 - Real-time 3D character with visible depth; not a static flat image.
 - Helena's chosen visual identity is her luminous, astral/Ascended-style form inspired by the supplied ARK Helena reference—not the robotic HLNA form.
 - The visual direction is ethereal and holographic: luminous white and icy/cyan blue, translucent energy-like appearance, flowing luminous hair, astral light and particles. The supplied reference image is the visual anchor; do not substitute a generic human avatar or robot.
+- The ARK Helena reference informs broad private aesthetic direction only. Public releases must use an original character design and original or explicitly licensed models, textures, rigs, animations, writing and voice assets; do not redistribute game assets, dialogue, music or voice recordings, and do not clone or closely imitate the original voice actor.
 - Persistent desktop presence: she stays visible unless the user explicitly asks her to leave.
 - Continuous, subtle idle animation and expressive facial animation.
 - Varied, context-sensitive idle behaviours: curious observation, gentle floating, thoughtful poses, subtle interaction with holographic particles, and attentive turns toward the user.
