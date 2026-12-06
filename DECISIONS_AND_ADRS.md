@@ -66,6 +66,8 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-011 | CI, dependency security and release integrity | D-024, D-036, D-037 selected; CI implementation pending |
 | ADR-012 | Credential storage and encrypted backups | D-026 selected direction; KWallet/restore validation pending |
 | ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
+| ADR-014 | Account connector OAuth/OIDC architecture | D-045 selected; service-specific API/terms reviews pending |
+| ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
 
 ## ADR template
 ### ADR-NNN: [Title]
