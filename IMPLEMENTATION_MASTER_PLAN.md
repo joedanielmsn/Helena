@@ -233,7 +233,7 @@ Deliver:
 - User guide, troubleshooting, developer docs and release notes.
 - Stable and Experimental channel process.
 
-**Gate G7:** Every 1.0 requirement is implemented or has an owner-approved documented exception; import/export and encrypted backup/restore pass; all critical tests pass; no unresolved critical security/privacy/licence issue; install/upgrade/rollback verified; owner signs off.
+**Gate G7:** Every 1.0 requirement is implemented or has an owner-approved documented exception; import/export and encrypted backup/restore pass; all critical tests pass; no unresolved critical security/privacy/licence/IP issue; all shipped character/voice assets have documented rights and provenance; project name/brand and character IP review complete; install/upgrade/rollback verified; owner signs off.
 
 ## 6A. Product-completeness requirements added during traceability review
 
@@ -290,3 +290,7 @@ The owner may pause implementation and ask ChatGPT for research, architecture re
 For Linux camera capture, use XDG Camera portal + PipeWire Rust bindings; do not bypass portal consent through direct V4L2. Use MediaPipe Tasks in CPython 3.14 for local pose/hand/face landmarks and coarse presence/posture/gesture context, with bounded frame rate/resolution and no raw-frame retention by default. No identity recognition or stranger profiling by default. Familiar-person recognition is disabled until a separate explicit consent/privacy gate is approved.
 
 For ambient sound events, benchmark a provenance-verified YAMNet ONNX model through ONNX Runtime CPU. It is separate from speech ASR and has its own opt-in microphone permission. Store only coarse labels/timestamps when environmental memory is enabled; discard raw audio. Treat classifier outputs as uncertain, never as authority for consequential actions. Audit model and class-map licences separately.
+
+
+## Original character and asset release rule
+Helena's broad astral aesthetic may be inspired by the supplied ARK Helena reference, but all public-release art, 3D models, textures, rigs, animation, written material and voice assets must be original or explicitly licensed for redistribution. Do not extract, trace, bundle or closely reproduce game assets, dialogue, music, logos or voice recordings; do not clone/closely imitate the original voice actor. P3-08 and P7-07 record asset provenance; P7-13 completes the public-release IP/brand review. Any unresolved rights issue blocks Stable 1.0.
