@@ -289,3 +289,14 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - No paid fallback, auto-recharge, billing activation or over-quota charge. Unknown charge triggers mean deny.
 - Private memory, personal files, credentials, account content and sensor data are local-only by default; external payloads must be task-scoped, minimised and explicitly authorised.
 - Never send sensitive/confidential/personal data to providers whose unpaid-tier terms allow product-improvement use or human review.
+
+
+## OAuth and account connector standards
+- Use Authorization Code + PKCE S256 through the system browser; never embed provider login pages in a WebView.
+- Bind each callback to a one-time state, expected issuer and exact loopback callback; shut down the callback listener immediately after completion.
+- Do not use implicit/password grants, scrape login forms, collect account passwords or import browser cookies.
+- Store access/refresh tokens only in the OS credential vault; never log, export, expose to QML/plugins or include in model context.
+- Request minimum scopes; keep read, write, send and publish capabilities separate and revocable.
+- Validate each connector's age/audience/region/terms/privacy manifest under D-043 before enabling it.
+- Require owner confirmation at the point of sending messages, publishing, contacting people or other consequential external actions.
+- Do not autonomously create external accounts or social profiles in Desktop 1.0.
