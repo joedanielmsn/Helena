@@ -190,3 +190,10 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - No model, agent, tool or plugin may change spending policy or approve chargeable use.
 - Apply privacy filtering and provider eligibility/age terms before external disclosure.
 - Use strict TLS validation, bounded responses, timeouts, cancellation and redirect restrictions for provider HTTP.
+## Memory embedding standards
+- Generate embeddings locally through the Rust memory service; do not send memory text to external embedding APIs by default.
+- Use the selected E5 query/passage prefixes exactly and normalize consistently.
+- Store model revision/hash, dimension, normalization and chunker version with every embedding set.
+- Treat embeddings as derived data; corrections, supersession and deletion must propagate to vectors and indexes.
+- Never allow semantic retrieval to bypass sensitivity, permissions or provenance checks.
+- Do not silently truncate long records; chunk within the model token limit and version the chunker.
