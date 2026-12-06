@@ -163,3 +163,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Never silently invoke privileged package installation, alter protected OS files or replace running binaries.
 - Preserve user data/configuration during upgrades and provide tested rollback/uninstall procedures.
 - Do not enable systemd user lingering automatically.
+## Licensing and provenance standards
+- Use GPL-3.0-or-later for Helena application source and CC BY-SA 4.0 for project documentation, subject to final repository audit.
+- Never apply Helena's project licence to user-generated/private content or third-party assets/models/voices/datasets by assumption.
+- Every bundled asset and model must have recorded creator/source, version/hash, licence, attribution requirements and redistribution permission.
+- Audit exact Qt module licences; do not combine GPLv3 application code with GPLv2-only components without a verified compatible licence path.
+- Use SPDX identifiers where appropriate and maintain complete third-party notices/SBOM.
+- Contributors retain copyright; no copyright assignment or CLA is required.
+- Do not require DCO sign-offs until a privacy-conscious contribution process is approved; never demand public personal information without a clear, documented need.
+- Reject dependencies/assets with unknown or incompatible licences from release builds.
