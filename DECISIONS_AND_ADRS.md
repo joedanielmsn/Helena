@@ -37,7 +37,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-029 | Zipformer streaming ASR, multilingual Whisper fallback, Silero VAD; Kokoro multilingual TTS primary benchmark and Matcha alternative | Selected direction; exact voice/model licence and pronunciation tests pending |
 | D-030 | fastembed-rs + multilingual-e5-small embeddings | Selected direction; retrieval evaluation pending |
 | D-031 | CPAL 0.18.x audio I/O; PipeWire preferred on Linux | Selected direction; target validation pending |
-| D-032 | Qt 6.12.x + thin C++17 host + Qt Quick/QML | Selected direction; target/GTK4 comparison pending |
+| D-032 | Qt 6.12.x + thin C++17 host + Qt Quick/QML; Qt Widgets only for QSystemTrayIcon/QMenu | Selected direction; target/GTK4 comparison pending |
 | D-033 | Official Rust rmcp MCP client for external tool servers | Selected |
 | D-034 | sysinfo + optional NVML; Rust-owned resource scheduler | Selected direction; target validation pending |
 | D-035 | SQLx 0.9.x + bundled SQLite; Apalis SQLite durable jobs | Selected direction; integration validation pending |
@@ -74,6 +74,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-012 | Credential storage and encrypted backups | D-026 selected direction; KWallet/restore validation pending |
 | ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
 | ADR-014 | Account connector OAuth/OIDC architecture | D-045 selected; service-specific API/terms reviews pending |
+| ADR-015 | Backup snapshot, encryption and portability | D-026 and D-046 selected direction; implementation/security validation pending |
 
 ## ADR template
 ### ADR-NNN: [Title]
