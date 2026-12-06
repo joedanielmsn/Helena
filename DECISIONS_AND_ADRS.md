@@ -378,6 +378,7 @@ Private memory, credentials, files, account content and sensor data remain local
 ## FreeLLMAPI integration evaluation — 2026-12-06
 | ID | Decision | Status |
 |---|---|---|
+| D-044 | Evaluate FreeLLMAPI as an optional local routing backend behind Helena's Rust Model Gateway | Candidate only; no production dependency or provider route approved yet |
 
 ### D-044 evidence and assessment
 The upstream project is MIT-licensed and self-hosted. Its current README reports approximately 87 providers, 1,313 provider/model endpoints and 10.1 billion tokens/month of aggregate listed free-tier capacity. That is the sum of catalogue-listed provider capacities, not a per-user guarantee or quota. Actual access depends on eligible provider keys/keyless routes and each provider's changing limits. The router exposes an OpenAI-compatible API and supports routing, fallback chains, per-key rate tracking, streaming and tool calls.
@@ -470,7 +471,7 @@ Research references:
 |---|---|---|
 | D-050 | Use SQLx-executed SQLite `VACUUM INTO` snapshots initially; keep age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto implementation validation pending |
 
-### D-046 rationale and boundaries
+### D-050 rationale and boundaries
 SQLite documents `VACUUM INTO` as an alternative to the Online Backup API for producing a consistent snapshot of a live database. It produces a compact copy and purges deleted-content remnants, but an interrupted operation may leave an incomplete/corrupt destination. Use a unique temporary destination, never treat it as valid until the command completes, run integrity checks, fsync/atomically promote it, and discard incomplete files. Set an explicit durability policy. Benchmark against the Online Backup API if performance or concurrency is unacceptable.
 
 Keep SQLx as the sole SQLite driver unless measured evidence justifies a separate driver. Backup the memory/runtime databases, canonical Markdown and approved attachments using a manifest. Credentials/keyring secrets and browser profiles are excluded by default. Restore into staging, validate, preview and preserve rollback.
