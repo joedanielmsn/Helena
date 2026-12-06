@@ -325,3 +325,7 @@ Use the reported 16 GB RAM / 4 GB VRAM laptop as the initial constraint, then re
 - Test memory correction/deletion propagation to SQLite metadata, FTS5, embeddings, summaries, cached retrieval and plugin-owned copies.
 - Verify deletion UI explains copies that remain in encrypted backups or external providers and never claims deletion it cannot verify.
 - Verify scheduled backups are opt-in, retention is owner-configured and credentials/raw sensor data are excluded.
+
+
+## Agent orchestration conformance
+Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract. Test coordinator authority, typed task lifecycle, task-scoped context, data-class filtering, D-043 checks before network dispatch, zero-spend fallback, non-transitive grants, bounded parallelism, deadlines, cancellation, idempotency, evidence validation and failure recovery. Verify remote agents cannot invoke local tools, receive secrets, change memory/policy or widen permissions.
