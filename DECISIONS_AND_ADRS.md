@@ -181,3 +181,14 @@ Contributors retain copyright; no assignment or CLA. Keep provenance and licence
 Use the freedesktop Secret Service API on Linux, with KDE KWallet compatibility on the target desktop, accessed through the Rust `keyring` crate after version/licence review. Future Windows/macOS implementations use native credential-store backends. No plaintext fallback if the credential service is missing or locked. Secrets stay in trusted core/provider connectors; plugins and general workers use brokered operations only. Never log secrets or decrypted private content.
 
 Use restrictive XDG data/config/state directory permissions. Do not claim this protects against malicious processes already running as the same user. Use age format for encrypted backup archives with user-controlled passphrase or recipient encryption; never store the only recovery key in the same backup. The Rust age crate is documented as pre-1.0/beta, so its use as a core dependency is not approved without further maturity review; choose a vetted compatible implementation or CLI. Test locked keyrings, provider absence, revocation, encrypted backup integrity and restore.
+## AI provider routing and zero-spend decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-027 | Rust-owned Model Gateway using reqwest; Python workers call it over gRPC; fail-closed zero-spend policy; no separate LiteLLM proxy in 1.0 | Selected architecture |
+
+### D-027 rationale and boundaries
+Keep provider registry, model routing, credentials access, quotas, retries and spending policy in the trusted Rust core. Use Tokio-compatible reqwest for provider HTTPS calls. Python workers request model operations through versioned gRPC; they do not store general provider credentials or independently bypass routing. Use HTTPX for other authorised Python HTTP integrations.
+
+Provider-neutral adapters declare and test each model's capabilities. OpenAI-compatible interfaces are used only where documented and tested. Remote model calls default to blocked. Permit only providers/models whose pricing is explicitly verified as zero for the intended usage. Unknown/ambiguous pricing, changed terms, uncertain billing, quota exhaustion, missing usage data or policy failure blocks the request before transmission. Enforce local quotas and audit usage; never trust provider-reported cost alone. Spending changes require explicit owner approval and cannot be initiated by agents/plugins. Apply privacy filtering and current provider eligibility/age terms before external disclosure.
+
+LiteLLM was evaluated but not selected for 1.0 because a separate proxy duplicates the Rust gateway and adds configuration/operational complexity. Reconsider if provider breadth materially warrants it.
