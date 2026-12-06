@@ -276,3 +276,10 @@ Keep shared .proto files as the single source of truth. Use Buf CLI v1.x for lin
 Use structured, correlated local logs with non-blocking rolling file output. Do not log raw prompts/responses, private memories, credentials, auth headers, raw audio or sensor payloads. Logs are separate from the user activity timeline and security audit events. Diagnostic export is opt-in and sanitised; no telemetry is transmitted by default.
 
 Run cargo-deny for Rust licences/advisories/bans/sources and pip-audit for Python known vulnerabilities. Pin Cargo.lock and uv.lock; use locked installs. Scanners do not prove a dependency is safe, so retain provenance review and sandboxing.
+## Python worker runtime decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-038 | CPython 3.14 GIL-enabled; uv/uv.lock; asyncio + grpc.aio; Pydantic 2.x; no mandatory PydanticAI | Selected baseline |
+
+### D-038 rationale and boundaries
+Use CPython 3.14 GIL-enabled because published Linux x86-64 wheels are available for grpcio and sherpa-onnx, and Pydantic/uv support the baseline. Pin the patch version and lock dependencies with uv. Use asyncio/grpc.aio for internal workers and Pydantic 2.x for payload validation. Protobuf remains the cross-language contract. Do not add FastAPI for internal APIs already served by gRPC. Do not use free-threaded Python by default. Keep worker process count small and isolate native speech/ML workloads where appropriate. PydanticAI is optional experimental tooling only; it cannot own provider routing, permissions or spend policy.
