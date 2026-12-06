@@ -643,7 +643,7 @@ The dashboard and briefing must be honest and auditable: show meaningful activit
 
 ## 12. Architecture guidance
 
-No programming language, UI framework, rendering engine, model runtime, database, or packaging tool has been finalized. The coding agent should research and recommend choices before locking them in.
+This paragraph describes the state at the time this specification was first drafted and is superseded. The selected stack and remaining validation gates are now recorded in TECHNICAL_ARCHITECTURE.md and DECISIONS_AND_ADRS.md (D-001 through D-042). Hermes must implement those selections and must not independently restart technology research or lock replacements.
 
 ### 11.1 Suggested logical subsystems
 
@@ -781,7 +781,7 @@ Treat each major subsystem as independently testable.
 
 ---
 
-## 15. Suggested implementation roadmap
+## 15. Historical implementation roadmap (superseded)
 
 This roadmap is a recommended breakdown; exact milestones and technologies should be proposed by the implementation team.
 
@@ -844,9 +844,9 @@ This roadmap is a recommended breakdown; exact milestones and technologies shoul
 
 ---
 
-## 16. Open decisions — do not silently assume
+## 16. Historical open-decision list (superseded by current ADR index)
 
-The following are not finalized by the product planning captured so far:
+The following list records the earlier planning state. Current technical decisions and validation status are maintained in DECISIONS_AND_ADRS.md; the current execution sequence is IMPLEMENTATION_MASTER_PLAN.md.
 
 - Implementation language and desktop framework.
 - 3D rendering engine and character asset format.
@@ -869,7 +869,7 @@ For each major decision, create a short Architecture Decision Record (ADR) that 
 
 ---
 
-## 17. Instructions to coding agents working in this repository
+## 17. Historical coding-agent guidance (superseded)
 
 1. Read this document and [FEATURE_LIST.md](FEATURE_LIST.md) completely before proposing or changing architecture.
 2. Treat the agreed product direction as requirements, but treat items explicitly labelled open or exploratory as undecided.
@@ -913,7 +913,7 @@ Helena should have a good, distinctive sense of humour that adapts to the user's
 ### Memory capture and continuity
 Helena should proactively identify potentially valuable information from permitted conversations and activities. Candidate memories include meaningful preferences and recurring interests; decisions, commitments, and promises; ongoing projects, progress, and unresolved problems; meaningful conversations and shared experiences; the user's preferred working and communication styles; and Helena's own evolving interests, opinions, and discoveries. She must distinguish temporary context from information worth retaining long term. Importance and sensitivity are separate dimensions: importance must never weaken privacy protections, and particularly sensitive information requires explicit permission before retention. The user must be able to inspect, correct, and delete memories. Where useful, memories should retain provenance and confidence so inferred or uncertain details are not presented as certain facts.
 
-### Preferred memory interface and provisional architecture
+### Memory interface and selected implementation direction
 Obsidian is the preferred human-facing interface for exploring, editing, linking, and organising Helena's long-term memories. This is a strong preference, not yet an irreversible implementation lock. The memory engine should be independent of Obsidian and continue operating when the application is closed or unavailable. A leading architecture to evaluate is a local-first Markdown vault as the human-readable canonical record, accompanied by rebuildable local indexes for fast full-text and semantic retrieval, relationship lookup, and recency-aware search. Derived indexes must be reconstructible and must never be the only copy of a memory. The final design should prioritise local-first privacy, portability, transparent data formats, reliable backups, safe writes, and freedom to change the user interface without migrating the underlying memory system.
 
 ### Hybrid memory retention and review
@@ -1457,7 +1457,7 @@ Helena will use a hybrid execution architecture. Authorised local tools will run
 The initial architecture will use ten logical layers: Core Runtime (lifecycle and component coordination); Intelligence (local model and online orchestration); Memory (memory engine, knowledge graph, retrieval and databases); Agent (delegation and collaboration); Tool (tool registry and execution); Interface (hologram, desktop UI, voice and interaction); Integration (APIs, applications, browser and external services); Security (authentication, authorisation, auditing, policy and isolation); Resource Manager (hardware, storage, network and workload scheduling); and Communication Bus (reliable, versioned inter-layer messaging). These are initial logical boundaries, not a premature commitment to ten separate processes or services. Interfaces, dependency direction and versioning should be explicit so layers can be independently tested, replaced and evolved. In particular, the interface must be replaceable independently of the intelligence and memory core, allowing future interfaces and Helena OS to reuse proven capabilities. The final process/service topology should be validated during implementation.
 
 
-## Open-Source Technology Stack Research (Provisional — 2026-12-06)
+## Historical Open-Source Technology Stack Research (superseded by selected architecture)
 
 **Status: Research findings and candidates only. No programming language, GUI framework, renderer, inference runtime, protocol, or project licence is locked by this section.** The purpose is to guide later decisions and avoid accidental vendor lock-in. Re-check versions, module licences, dependencies, platform support and project health before implementation or release.
 
@@ -1523,7 +1523,7 @@ The initial architecture will use ten logical layers: Core Runtime (lifecycle an
 - Generate an SBOM and automated licence/security reports for release artifacts. Pin dependencies, review transitive dependencies and preserve third-party notices.
 - Keep Windows and other platform adapters modular; do not allow Linux-specific assumptions to leak into core interfaces.
 
-### Provisional research direction (not an approved stack)
+### Historical research direction (not authoritative for implementation)
 
 The most promising architecture to prototype is a **Rust core + Python AI/skills layer + replaceable desktop shell + separate 3D character renderer + SQLite/Markdown memory**. For local inference, llama.cpp is the leading initial candidate, with vLLM and ONNX Runtime as optional specialised runtimes. Qt/QML, Tauri and GTK remain GUI candidates; Godot is a particularly interesting candidate for the holographic character renderer. This is a research shortlist, not a final technology decision.
 
