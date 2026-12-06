@@ -163,3 +163,12 @@ CachyOS is the first supported target, so use native Arch-compatible packaging r
 Use GitHub Actions for clean release builds, SBOM generation and GitHub artifact attestations. Verify expected repository/workflow identity and artifact digests. Attestations prove provenance, not security. Initial install and system package changes require explicit user action. Helena may notify and prepare verified updates but must not silently install packages or modify protected OS files. Use package-manager-managed updates and document rollback.
 
 Launch through user-controlled desktop autostart; supervise background components with systemd user services where appropriate. Do not enable lingering by default; background services should normally follow the desktop session. AppImage/Flatpak and other platforms remain future compatibility work after native 1.0 is stable.
+## Project licence and contribution policy — selected direction
+| ID | Decision | Status |
+|---|---|---|
+| D-025 | GPL-3.0-or-later for application source; CC BY-SA 4.0 for project documentation and eligible original shipped creative assets; no CLA; DCO requirement deferred pending privacy review | Selected direction; final inventory/audit pending |
+
+### D-025 rationale and boundaries
+The owner prefers copyleft. Use GPL-3.0-or-later for Helena application code. This works with Qt modules used under LGPLv3 or GPLv3, but not automatically with GPLv2-only components; audit the exact Qt module and dependency licence choices. Use CC BY-SA 4.0 for project documentation. Original shipped creative assets may use CC BY-SA 4.0 only where the contributor has rights and explicitly agrees. Never apply project licences to user-generated/private content or third-party models/assets by default.
+
+Contributors retain copyright; no assignment or CLA. Keep provenance and licence declarations for all contributions. Do not require DCO sign-offs until a privacy-conscious process is defined, because DCO 1.1 states public contribution records, including submitted personal information, may be retained indefinitely. Use SPDX identifiers and a complete licence inventory/SBOM. Do not ship unclear-provenance assets. Final licence files follow the repository and dependency audit. This is an engineering recommendation, not legal advice.
