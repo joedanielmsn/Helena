@@ -784,113 +784,17 @@ Treat each major subsystem as independently testable.
 
 ---
 
-## 15. Historical implementation roadmap (superseded)
+## 15. Historical implementation roadmap — superseded
 
-This roadmap is a recommended breakdown; exact milestones and technologies should be proposed by the implementation team.
+The original milestone outline is retained only as planning history. It is not an execution instruction. The current, authoritative delivery sequence is IMPLEMENTATION_MASTER_PLAN.md, with task-level dependencies and acceptance criteria in IMPLEMENTATION_CHECKLIST.md and feature coverage in REQUIREMENTS_TRACEABILITY.md. Hermes begins with the authorised Phase 0 execution preflight; it does not research or redesign the architecture.
 
-### Milestone 0 — Repository and technical decision record
-- Inspect the empty/fresh repository.
-- Establish project documentation, contribution conventions, and decision records.
-- Research candidate desktop frameworks and 3D rendering approaches.
-- Compare platform support, packaging, performance, licensing, developer experience, and long-term maintenance.
-- Recommend a stack with explicit trade-offs before committing to it.
+## 16. Current decision authority
 
-### Milestone 1 — Minimal desktop shell
-- Application starts and exits reliably.
-- Tray icon and hide/show behaviour work.
-- Explicit quit confirmation works.
-- Settings skeleton and status model exist.
-- Logging and diagnostics are safe by default.
+The earlier open-decision list is superseded. Current selected decisions D-001 through D-042, their status and validation gates are recorded in DECISIONS_AND_ADRS.md. The selected stack and component boundaries are in TECHNICAL_ARCHITECTURE.md. Hermes must implement selected directions and report failed validation gates with evidence; it may not silently substitute technologies.
 
-### Milestone 2 — Avatar proof of concept
-- Render a real-time 3D character.
-- Establish idle animation and semantic state transitions.
-- Implement positioning, sizing, transparency, and platform feasibility tests for click-through.
-- Measure performance on target hardware.
+## 17. Current coding-agent authority
 
-### Milestone 3 — Text conversation and local model
-- Integrate one local model/runtime behind a clean interface.
-- Provide basic conversation UI and avatar state changes.
-- Handle loading, inference, errors, and shutdown.
-- Keep UI responsive.
-
-### Milestone 4 — Voice
-- Add microphone selection and permissions.
-- Add speech recognition and speech synthesis.
-- Add wake key and wake word as distinct activation paths.
-- Add visible listening status and persistent mute/pause controls.
-
-### Milestone 5 — Memory
-- Implement a local memory abstraction and user controls.
-- Prototype Obsidian vault integration.
-- Add indexing/retrieval and provenance.
-- Test offline use and data safety.
-
-### Milestone 6 — Proactivity and model adaptation
-- Add conservative proactive interaction policies.
-- Add hardware inspection and controlled benchmarking.
-- Add model recommendations and safe rollback.
-- Add resource-pressure handling based on actual runtime capabilities.
-
-### Milestone 7 — Desktop stabilization and packaging
-- Test startup, upgrades, shutdown, recovery, privacy, and performance.
-- Build the intended Windows installer.
-- Validate supported Linux desktop packaging if included in the first release.
-- Document installation, configuration, troubleshooting, and limitations.
-
-### Milestone 8 — Helena OS exploration
-- Study CachyOS architecture, installer, packages, services, update/recovery process.
-- Prototype changes in a VM.
-- Remove or replace components only with dependency analysis and recovery testing.
-- Integrate the proven desktop application.
-- Maintain reproducible build and installation documentation.
-
----
-
-## 16. Historical open-decision list (superseded by current ADR index)
-
-The following list records the earlier planning state. Current technical decisions and validation status are maintained in DECISIONS_AND_ADRS.md; the current execution sequence is IMPLEMENTATION_MASTER_PLAN.md.
-
-- Implementation language and desktop framework.
-- 3D rendering engine and character asset format.
-- Character model, rig, animation library, visual design, and final personality/voice.
-- Exact supported desktop platforms and release order.
-- Windows installer technology and Linux packaging format.
-- Wake-word engine and wake phrase.
-- Speech-to-text and text-to-speech engines.
-- Local model, model format, inference runtime, and model catalogue.
-- Benchmark methodology and automatic-switch policy.
-- Exact hardware/resource thresholds.
-- Obsidian vault architecture and whether it is canonical storage or a view.
-- Memory schema, embedding/indexing technology, and retention policy.
-- Exact scope of proactive sensing and which OS permissions it requires.
-- Click-through implementation on each target platform.
-- Whether Helena OS retains the default CachyOS desktop environment or replaces parts of it.
-- Branding, iconography, installer appearance, and final visual theme.
-
-For each major decision, create a short Architecture Decision Record (ADR) that includes the problem, options considered, trade-offs, chosen approach, and consequences. Ask the project owner only when a product decision is genuinely required; otherwise research and recommend the strongest option with evidence.
-
----
-
-## 17. Historical coding-agent guidance (superseded)
-
-1. Read this document and [FEATURE_LIST.md](FEATURE_LIST.md) completely before proposing or changing architecture.
-2. Treat the agreed product direction as requirements, but treat items explicitly labelled open or exploratory as undecided.
-3. Do not start by building Helena OS. Start with Helena Desktop.
-4. Do not choose technologies solely because they are familiar. Compare credible options against the product's actual requirements.
-5. Do not add heavyweight dependencies without explaining why they are needed.
-6. Keep the application modular, but avoid premature microservices and unnecessary abstraction.
-7. Do not implement always-on audio without visible status, first-run disclosure, and reliable mute/pause controls.
-8. Do not silently transmit user content to cloud services.
-9. Do not execute actions with meaningful consequences without appropriate confirmation.
-10. Do not promise resource migration, click-through reactions, or platform features until proven on the actual target platform.
-11. Keep secrets, model weights, generated user data, vault contents, and private logs out of Git.
-12. Add tests and documentation alongside functionality.
-13. Record significant technical choices as ADRs.
-14. Work in small, reviewable increments. After each milestone, report what works, what is unverified, known limitations, and the next recommended step.
-15. If an implementation detail conflicts with the product intent, explain the conflict and propose alternatives rather than quietly weakening the requirement.
-
----
+HERMES_INSTRUCTIONS.md is the sole current executor guide. IMPLEMENTATION_MASTER_PLAN.md, IMPLEMENTATION_CHECKLIST.md, REQUIREMENTS_TRACEABILITY.md, CODING_STANDARDS.md and TESTING_STRATEGY.md define execution. The historical instructions from this section must not be followed where they conflict with those documents. Planning and architecture selection have already been completed in the Helena planning conversation.
 
 ## 18. Definition of success
 
@@ -917,7 +821,8 @@ Helena should have a good, distinctive sense of humour that adapts to the user's
 Helena should proactively identify potentially valuable information from permitted conversations and activities. Candidate memories include meaningful preferences and recurring interests; decisions, commitments, and promises; ongoing projects, progress, and unresolved problems; meaningful conversations and shared experiences; the user's preferred working and communication styles; and Helena's own evolving interests, opinions, and discoveries. She must distinguish temporary context from information worth retaining long term. Importance and sensitivity are separate dimensions: importance must never weaken privacy protections, and particularly sensitive information requires explicit permission before retention. The user must be able to inspect, correct, and delete memories. Where useful, memories should retain provenance and confidence so inferred or uncertain details are not presented as certain facts.
 
 ### Memory interface and selected implementation direction
-Obsidian is the preferred human-facing interface for exploring, editing, linking, and organising Helena's long-term memories. This is a strong preference, not yet an irreversible implementation lock. The memory engine should be independent of Obsidian and continue operating when the application is closed or unavailable. A leading architecture to evaluate is a local-first Markdown vault as the human-readable canonical record, accompanied by rebuildable local indexes for fast full-text and semantic retrieval, relationship lookup, and recency-aware search. Derived indexes must be reconstructible and must never be the only copy of a memory. The final design should prioritise local-first privacy, portability, transparent data formats, reliable backups, safe writes, and freedom to change the user interface without migrating the underlying memory system.
+
+Obsidian is the preferred optional human-facing interface, not a runtime dependency or canonical database. Markdown records are the canonical, portable memory format. SQLx/SQLite stores rebuildable metadata and FTS5/BM25 indexes; fastembed-rs with multilingual-e5-small supplies local semantic embeddings. The memory service must remain usable without Obsidian. Any Obsidian integration must preserve stable IDs, provenance, safe writes, conflict detection, reversible migrations and rebuildable derived indexes. The detailed selected design is in TECHNICAL_ARCHITECTURE.md and D-005/D-020/D-030.
 
 ### Hybrid memory retention and review
 Helena should use a hybrid retention policy. Clearly useful, ordinary, low-sensitivity memories may be saved automatically, while uncertain candidate memories should be held in a review inbox or presented for confirmation before becoming permanent. Potentially sensitive information requires explicit permission before retention. The user must be able to inspect, correct, and delete saved memories. Helena should be transparent about what she has retained and why, avoid turning trivial or fleeting details into permanent records, and clearly distinguish explicitly stated information from inference or uncertainty.
@@ -1460,78 +1365,9 @@ Helena will use a hybrid execution architecture. Authorised local tools will run
 The initial architecture will use ten logical layers: Core Runtime (lifecycle and component coordination); Intelligence (local model and online orchestration); Memory (memory engine, knowledge graph, retrieval and databases); Agent (delegation and collaboration); Tool (tool registry and execution); Interface (hologram, desktop UI, voice and interaction); Integration (APIs, applications, browser and external services); Security (authentication, authorisation, auditing, policy and isolation); Resource Manager (hardware, storage, network and workload scheduling); and Communication Bus (reliable, versioned inter-layer messaging). These are initial logical boundaries, not a premature commitment to ten separate processes or services. Interfaces, dependency direction and versioning should be explicit so layers can be independently tested, replaced and evolved. In particular, the interface must be replaceable independently of the intelligence and memory core, allowing future interfaces and Helena OS to reuse proven capabilities. The final process/service topology should be validated during implementation.
 
 
-## Historical Open-Source Technology Stack Research (superseded by selected architecture)
+## Historical Open-Source Technology Stack Research — superseded
 
-**Status: Research findings and candidates only. No programming language, GUI framework, renderer, inference runtime, protocol, or project licence is locked by this section.** The purpose is to guide later decisions and avoid accidental vendor lock-in. Re-check versions, module licences, dependencies, platform support and project health before implementation or release.
-
-### Open-source project requirements
-
-- Helena is intended to be an open-source project, developed so independent contributors can inspect, build, modify, fork and extend it.
-- Prefer locally runnable, self-hostable components and documented, replaceable interfaces. Avoid requiring proprietary hosted services for core functionality.
-- Keep the project licence decision separate from third-party dependency licences. Maintain a software bill of materials (SBOM), per-dependency licence inventory, notices and a repeatable licence audit in CI.
-- Treat model-runtime licences, model-weight licences, datasets, voices, artwork, fonts, icons and other assets as separate rights questions. An open-source inference engine does not make every model or asset it can load open source.
-- Keep user memories, credentials, private files, model weights and personal data out of source control. Public source code and private runtime data must remain separate.
-- Design optional integrations so contributors can add or replace providers without forcing users to depend on a single vendor.
-
-### Language candidates
-
-- **Rust — strong candidate for core systems:** runtime lifecycle, orchestration, permission enforcement, component interfaces, resource management, desktop/OS integration and security-sensitive boundaries. The Rust project is dual-licensed MIT/Apache-2.0. Its performance and type system are attractive for long-running desktop infrastructure, though contributor familiarity and build complexity should be considered.
-- **Python — strong candidate for AI and extensibility:** model/provider adapters, research workflows, agent experiments, data processing, rapid prototyping and user-created skills. Python is open source under the PSF licence. Keep untrusted third-party Python extensions out of the trusted core and execute them with constrained permissions.
-- **TypeScript — candidate for a web-based UI and extension ecosystem:** useful if Tauri is selected, and familiar to a broad contributor community. It should not become a requirement for every backend component.
-- **C/C++ — specialised use only:** inference libraries, graphics and hardware-specific integrations where mature native libraries justify it. Prefer stable, narrow FFI boundaries rather than allowing C++ dependencies to spread throughout the core.
-
-### Desktop UI framework candidates
-
-- **Qt 6 / QML:** strongest candidate where a deeply custom, animated desktop interface and mature native UI toolkit are priorities. Qt's open-source terms are module-specific: many modules are LGPL, while some are GPL-only. The current Qt licensing list identifies Qt Quick 3D and Qt Quick 3D Physics as GPLv3-only for open-source use. This may be compatible with a future GPLv3 Helena licence, but it must be checked against the final project licence and exact modules. LGPL use also has distribution and relinking obligations. Do not assume every Qt module is LGPL.
-- **Tauri 2:** strong candidate for a Rust backend with a TypeScript/web frontend. Its architecture uses an operating-system webview and Rust-to-webview message passing; this can make the app relatively lightweight and approachable to web contributors. Validate Linux webview differences, transparent always-on-top windows, multi-monitor behaviour, animation smoothness, accessibility and the 3D hologram before selection.
-- **GTK 4:** mature open-source, LGPL 2.1-or-later toolkit with a natural Linux fit. A serious candidate if prioritising native Linux integration and a conventional GTK interface. Compare its design flexibility, cross-platform experience and contributor fit against Qt and Tauri.
-- **Slint:** Rust-friendly declarative UI with bindings for several languages. Its framework has a special licensing model: GPLv3 for open-source projects, or a separate royalty-free licence for desktop/mobile/web applications subject to attribution and other conditions. This needs deliberate review rather than assuming it is MIT/Apache.
-- **Provisional approach:** prototype the same small Helena shell (transparent floating window, tray, settings panel, animated panel, multi-monitor placement and accessibility) in the leading two candidates before committing. The holographic character is a core requirement, so a static dashboard benchmark is insufficient.
-
-### Holographic 3D rendering candidates
-
-- **Godot Engine:** compelling separate rendering/animation candidate for Helena's astral character. Godot is MIT-licensed and provides a mature 2D/3D engine, animation and asset pipeline. A separate transparent character window/process could communicate with the desktop shell through a narrow local interface. Window transparency, click-through, input routing, GPU/resource use, startup time and compositor behaviour must be proven on CachyOS/KDE and other target desktops before adopting this design.
-- **Bevy:** Rust-native, modular 2D/3D engine under MIT/Apache-2.0. Attractive for a Rust-centric renderer and long-term integration, but its own project documentation warns that it remains early-stage, has missing features and breaking API changes. Treat it as an experimental candidate, not the default production renderer yet.
-- **Qt Quick 3D:** potentially convenient when Qt is chosen, but its GPLv3-only open-source availability is a significant licensing consideration. Compare it against Godot as a separately licensed rendering subsystem.
-- **Vulkan:** a low-level graphics/compute API, not a complete character engine. It may be useful under a renderer, but should not be selected merely because it is powerful. Use a higher-level engine/toolkit unless measured requirements justify custom Vulkan work.
-
-### AI inference and model integration
-
-- **llama.cpp:** strong initial candidate for local GGUF model inference and desktop deployment. It is MIT-licensed and supports multiple backends including CPU, CUDA, HIP, Vulkan, SYCL and OpenVINO. Its backend flexibility suits CachyOS-first development and a replaceable runtime adapter.
-- **vLLM:** strong candidate for high-throughput model serving on capable GPU/server hardware, with an Apache-2.0 licence. It is more naturally a server/workstation inference option than the default lightweight desktop runtime. Keep it as an optional provider/runtime adapter.
-- **ONNX Runtime:** candidate for smaller specialised models and non-LLM inference, with multiple execution providers for different hardware. It should be evaluated for speech, vision, embeddings or other targeted components rather than assumed to replace a general LLM runtime.
-- **Critical distinction:** model weights and datasets have their own licences, redistribution restrictions and acceptable-use terms. Helena must display the actual model licence and source, not label a model open merely because its runtime is open source.
-
-### Memory, data and retrieval
-
-- **SQLite:** strong default for local structured metadata, task state, indexes and application records. It is public domain and widely portable. Keep the canonical human-readable Markdown memory store independent so it can be inspected and migrated.
-- **sqlite-vec:** promising optional local vector-search extension for SQLite; Mozilla Builders describes it as dependency-light and dual-licensed MIT/Apache-2.0. Validate maturity, indexing performance, backup/restore behaviour and compatibility with chosen SQLite builds before relying on it.
-- **Dedicated vector database:** do not introduce one by default. Benchmark SQLite plus a vector extension first; add a separate database only if measured scale or retrieval requirements justify the operational cost.
-- Preserve provenance, source links, timestamps, sensitivity, confidence, supersession and exportability independently of the chosen search index.
-
-### Inter-component communication and extension interoperability
-
-- Prefer typed in-process interfaces for components that share a process; do not create a network service for every logical layer.
-- For separate local processes, evaluate Unix domain sockets on Linux with a transport abstraction for future platforms. Protocol Buffers can provide versioned message schemas; gRPC is a candidate when streaming, generated clients or cross-language communication justify its complexity.
-- Keep the communication contract language-neutral so Rust, Python and future community modules can interoperate.
-- **MCP (Model Context Protocol):** consider an optional adapter for interoperability with external tools and servers, not as Helena's internal permission system or sole plugin architecture. MCP is an open protocol with an MIT-licensed specification repository, but its own security guidance stresses consent, authorisation and caution around tool execution. Helena must enforce her own policy/permission layer before any MCP operation.
-- Version APIs and schemas; document capability discovery, errors, cancellation, resource limits and permission scopes.
-
-### Build, packaging and contributor workflow
-
-- Use Git, reproducible build instructions, automated tests, CI, issue templates, contribution guidelines and signed/reviewable releases.
-- For CachyOS/Linux first, provide a native Arch-compatible package path (PKGBUILD) alongside a portable distribution option where practical. Follow Arch packaging conventions and keep platform-specific packaging separate from core source.
-- Avoid making AUR or any one distribution repository the only installation path.
-- Use containers or other sandboxes selectively for untrusted builds, tests and worker workloads. Containers alone are not a complete security boundary; use OS-level permissions, namespaces, resource limits and explicit filesystem/network access controls as appropriate.
-- Generate an SBOM and automated licence/security reports for release artifacts. Pin dependencies, review transitive dependencies and preserve third-party notices.
-- Keep Windows and other platform adapters modular; do not allow Linux-specific assumptions to leak into core interfaces.
-
-### Historical research direction (not authoritative for implementation)
-
-The most promising architecture to prototype is a **Rust core + Python AI/skills layer + replaceable desktop shell + separate 3D character renderer + SQLite/Markdown memory**. For local inference, llama.cpp is the leading initial candidate, with vLLM and ONNX Runtime as optional specialised runtimes. Qt/QML, Tauri and GTK remain GUI candidates; Godot is a particularly interesting candidate for the holographic character renderer. This is a research shortlist, not a final technology decision.
-
-Before locking any component, run a small proof of concept on CachyOS that measures startup time, idle and animated CPU/GPU/RAM use, transparency/compositor behaviour, multi-monitor handling, accessibility, crash recovery, update packaging and dependency licensing. Also choose Helena's own open-source licence and contribution policy before accepting external contributions. This document is a technical planning record, not legal advice.
-
+The technology comparisons in the original research appendix are retained for historical context only. They are not a candidate list for Hermes to reopen. The selected stack, component boundaries and remaining target-machine validation gates are maintained in TECHNICAL_ARCHITECTURE.md and DECISIONS_AND_ADRS.md D-001 through D-042. The current execution tasks are in IMPLEMENTATION_CHECKLIST.md.
 
 ## Open-Source Licensing Philosophy — Copyleft Direction (Confirmed)
 
@@ -1786,7 +1622,7 @@ The designated coding implementer is Hermes. The owner confirms Hermes currently
 - Development dependency installation.
 - Running applications, builds and tests.
 
-These are owner-reported capabilities and must be verified during the initial environment audit before the implementation plan relies on any specific command, permission, integration or workflow. The implementation blueprint must define safe workspace boundaries, approval gates for consequential system changes, repository/branch practices, backups, test evidence and recovery procedures. Access to the machine or GitHub is not blanket authorisation for spending money, exposing private data, weakening security, or making irreversible system changes.
+These are owner-reported capabilities and must be verified during Phase 0 execution preflight before a task relies on a specific command, permission, integration or workflow. The safe workspace boundaries, approval gates, repository practices, backup requirements, test evidence and recovery procedures are already defined in IMPLEMENTATION_MASTER_PLAN.md, IMPLEMENTATION_CHECKLIST.md and HERMES_INSTRUCTIONS.md. This preflight verifies feasibility; it is not a request for Hermes to plan or redesign the architecture. Access to the machine or GitHub is not blanket authorisation for spending money, exposing private data, weakening security, or making irreversible system changes.
 
 
 ## Implementation Planning — Hermes Execution Workflow
