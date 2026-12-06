@@ -122,3 +122,15 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Enforce model-specific context, parallelism, GPU offload and memory limits. Avoid loading multiple large models concurrently on the 4 GB VRAM target unless benchmarks demonstrate safe headroom.
 - Treat model files, templates, metadata and outputs as untrusted inputs; verify provenance and record model name, revision, quantisation and licence.
 - Do not assume a model's licence follows the inference engine's licence.
+
+## Memory storage and retrieval standards
+- Markdown memory records are canonical user data; never store them in the Git repository or package them into releases.
+- Use stable record IDs and explicit metadata for type, timestamps, provenance, confidence, importance, sensitivity, retention/status, tags and supersession.
+- Treat SQLite indexes as derived and rebuildable. Keep the Rust memory service as the controlled writer and enforce transactional index updates.
+- Use FTS5 for lexical retrieval; parameterise all SQL and validate FTS query syntax.
+- Use SQLite WAL only on local filesystems; do not place the database on network filesystems. Keep transactions short and checkpoint deliberately.
+- Store embeddings with the embedding model identifier/version and dimensions. Never compare vectors produced by incompatible embedding spaces.
+- Keep vector search behind an interface; do not add a separate database or extension until benchmark thresholds justify it.
+- Deletion/correction must remove or update Markdown records, FTS entries, vectors, caches and derived summaries; provide integrity checks.
+- Importance never overrides sensitivity or consent. Preserve provenance, confidence and revision history. Do not retain full transcripts by default.
+- Backups must capture a consistent SQLite state and the complete Markdown memory tree; test restore and index rebuild.
