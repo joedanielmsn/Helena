@@ -1,0 +1,75 @@
+# Helena Implementation Master Plan
+
+**Status:** Initial baseline; audit and validation required.  
+**Target:** Feature-rich Helena Desktop 1.0 on CachyOS/Linux. Helena OS is a later project.
+
+## Authority
+Read this with PROJECT_SPECIFICATION.md, FEATURE_LIST.md and CHARACTER_BIBLE.md. Those are the approved product requirements. This plan sequences delivery; it does not override them. Resolve conflicts with the owner. Unapproved technical choices remain proposals.
+
+## Delivery principles
+- Build a coherent, integrated, tested 1.0, not disconnected demos or UI placeholders.
+- Deliver incrementally with a continuously buildable application where practical.
+- Keep the local central coordinator as orchestration authority; online agents are specialist workers.
+- Enforce permissions, privacy and security outside model authority.
+- Local-first; task-specific, minimised, authorised external disclosure only.
+- Zero spending/chargeable use without explicit owner approval.
+- Owner approves major architecture, consequential system changes, destructive actions, protected production integration and spending.
+- Preserve existing work; no silent overwrites, deletions, scope reduction or architecture changes.
+- No secrets, personal memories, private vault data, user files or model weights in Git.
+- Prioritise owner activity and system responsiveness over background work.
+- Preserve the agreed astral/Ascended Helena identity.
+
+## Task contract
+Every task must state: ID, objective, requirement links, dependencies, allowed files, steps, outputs, tests, acceptance criteria, evidence, non-goals, approval needs and recovery procedure. Statuses: Not Started, In Progress, Blocked, In Review, Verified. A task is Verified only after its criteria and evidence are checked.
+
+## Phase 0 — Discovery (first authorised work; audit only)
+1. Inventory repository, branches, commits, source, docs, assets, licences and working-tree changes.
+2. Verify Hermes' actual terminal/Git/GitHub/internet/file/build/test capabilities and limits.
+3. Audit CachyOS/kernel/desktop environment/compositor, exact CPU/GPU, drivers, CUDA/Vulkan, RAM/VRAM, storage/free space, thermals and power constraints.
+4. Determine whether code exists and what must be preserved; do not assume a fresh start from the spec alone.
+5. Identify requirements gaps, contradictions, risks and open decisions.
+6. Produce AUDIT_REPORT.md, HARDWARE_ENVIRONMENT_REPORT.md, REPOSITORY_INVENTORY.md and RISK_REGISTER.md.
+7. Use read-only inspection by default. No system-wide installs, security changes, destructive edits, spending or external disclosure.
+**Gate 0:** evidence-backed reports, verified access, preservation plan and unresolved-question list; no unapproved modifications.
+
+## Phase 1 — Requirements and architecture validation
+- Trace every requirement in the three foundational documents to a component, milestone, task, test and acceptance criterion.
+- Preserve the approved 1.0 scope; classify later/experimental items only with transparent rationale and owner approval for scope reductions.
+- Define component contracts, trust boundaries, data flows, permission taxonomy, threat model, failure modes and resource budgets.
+- Research current official docs, licences, maintenance and security posture.
+- Prototype high-risk options on actual CachyOS hardware: desktop shell/transparency/multi-monitor/accessibility, 3D renderer, local inference, voice, memory retrieval, IPC and sandboxing.
+- Record evidence and trade-offs in ADRs; seek owner approval for foundational choices.
+**Gate 1:** traceability complete, prototypes measured, licences/security reviewed, foundational ADRs approved.
+
+## Phase 2 — Engineering foundation
+Repository/build conventions; reproducible dev setup; pinned dependencies; core lifecycle/configuration; structured logging/diagnostics; versioned component interfaces; communication bus; central permission engine/audit; resource-aware scheduler; CI; isolated test environment; developer docs.
+**Gate 2:** clean documented build, lifecycle/integration tests, permission tests, CI and recovery procedure pass.
+
+## Phase 3 — First usable companion
+Desktop launch/tray/presence controls; basic renderer interface and identity; local coordinator and local text conversation; replaceable model backend interface; offline/degraded behaviour; honest error states; initial permission surfaces.
+**Gate 3:** owner can launch and converse locally with visible companion; restart and permission denial are verified.
+
+## Phase 4 — Intelligence, memory and voice
+Model registry/routing/context/fallback; online specialist adapters with privacy and zero-spend enforcement; hybrid memory, retention, retrieval, provenance, supersession and review inbox; Obsidian-facing integration; speech recognition/synthesis, turn-taking and wake controls; searchable history under retention rules.
+**Gate 4:** model/memory evaluations meet published criteria; no unauthorised disclosure; voice quality/latency measured.
+
+## Phase 5 — Daily desktop experience
+Navigation/home/conversation/workspaces/widgets/accessibility; character rig, expressions, gaze, gestures, lip sync and idle states; notifications/DND; browser/terminal/file tools with scoped permissions and isolation; Projects Dashboard; independent workspace; Astral Studio; resource/storage views; backup/restore; updates/rollback; import/export and documentation.
+**Gate 5:** end-to-end workflows, accessibility review, backup restoration and target-hardware resource budgets pass.
+
+## Phase 6 — Awareness, autonomy and extensions
+Permission-controlled desktop/screen context and optional camera/microphone; visible sensor state, pause/revoke and retention; agent task graph/delegation/result verification; proactive scheduling and independent projects; plugin manifests/scopes/compatibility/isolation/integrity/lifecycle; SDK and community documentation.
+**Gate 6:** adversarial permission, sensor, agent and plugin tests pass.
+
+## Phase 7 — Helena Desktop 1.0 release
+Full regression, long-run, crash/restart, update/rollback, backup/restore and platform tests; performance/thermal profiling; clean installer/uninstaller; security review; SBOM and code/model/voice/font/artwork licence audit; offline/degraded validation; docs, known limitations and release notes.
+**Gate 7:** all 1.0 criteria met or explicitly waived by owner; no unresolved critical security/data-loss defects; reproducible install/build, verified restore/rollback and owner sign-off.
+
+## Helena OS
+Do not fork or deeply customise the OS before Desktop 1.0 is stable. Later, assess reusable CachyOS components, installer, services, update model, hardware support and maintenance burden as a separately approved project.
+
+## Reporting
+Each batch reports task IDs/status, branch/commits/files, exact commands/actions, tests and results, acceptance evidence, resource measurements, deviations, blockers, risks, owner decisions and rollback point. No unsupported completion percentages.
+
+## Open audit/ADR items
+Actual repo state; hardware/desktop/compositor/storage; GUI and renderer; local model/backend; voice stack; memory/Obsidian semantics; IPC; sandbox/plugin model; packaging/update; formal licence and asset/model rights; realistic hardware targets. Gather evidence; do not invent answers.
