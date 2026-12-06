@@ -143,3 +143,14 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Do not enable speaker identification/verification by default; require explicit informed consent and provide immediate pause/revocation.
 - Track model, voice, dataset provenance and licence separately from the engine licence. Preserve required model cards and attribution notices.
 - Do not bundle a speech model or voice until its licence and training-data provenance have been reviewed.
+## Plugin and tool security requirements
+- Never load third-party/native plugin code into the Rust core process.
+- Every tool/plugin operation must be authorised by the Rust policy engine at execution time with exact capability and resource scope.
+- Default-deny filesystem, network, process, credential, session-bus, display, microphone, camera and device access.
+- Prefer the versioned Wasmtime/WASM capability API for new community plugins.
+- Run native/Python workers out-of-process with verified Bubblewrap isolation; add Landlock and reviewed seccomp filters where supported.
+- Never silently fall back to unsandboxed execution when kernel features or sandbox setup fail.
+- Keep secrets in trusted connectors/vault; never pass general credentials to plugin workers.
+- Treat signatures as provenance/integrity evidence, not proof of safety.
+- Separate plugin installation, activation, permission grants and updates; support revocation and quarantine.
+- Bound CPU, memory, process count, file descriptors, disk, output, concurrency and wall-clock time.
