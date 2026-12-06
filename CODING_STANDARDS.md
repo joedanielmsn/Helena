@@ -72,3 +72,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Every language boundary must have documented schemas/contracts, ownership, error handling, versioning and tests.
 - Keep hot-path interfaces efficient and minimise unnecessary serialization/process hops.
 - Maintain consistent formatting, linting, dependency pinning, security scanning and CI coverage for every language.
+
+
+## Rust core requirements
+- Rust owns trusted core responsibilities and the authoritative permission boundary.
+- Keep unsafe code exceptional; isolate it, document the invariant/safety argument and require review.
+- Use Rustfmt and Clippy in CI; deny or explicitly justify important lint exceptions.
+- Pin and audit dependencies; review licences and security advisories.
+- Use typed errors and explicit cancellation/timeouts; avoid panics as routine control flow in production paths.
+- Test permission decisions, state transitions, concurrency, recovery and resource limits.
