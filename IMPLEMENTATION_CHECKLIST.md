@@ -16,7 +16,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P0-01 Repository baseline — inventory branches, commits, working tree, existing code/assets/docs; preserve all work. Depends: none. Accept: inventory report and clean/dirty state recorded; no files overwritten.
 - [ ] P0-02 Hardware/environment report — capture exact CPU/GPU/VRAM/RAM/storage, CachyOS/kernel, driver, CUDA/Vulkan, desktop/compositor, Wayland/X11, PipeWire, portals, AT-SPI and Secret Service. Depends: P0-01. Accept: reproducible environment report with exact versions.
 - [ ] P0-03 Toolchain preflight — verify Rust, Cargo, CPython 3.14, uv, CMake/Ninja, Qt, Godot, Buf, Protobuf, gRPC, SQLx and build dependencies. Depends: P0-02. Accept: pinned version matrix and missing-dependency report; no system-wide installs without approval.
-- [ ] P0-04 Qt/GTK prototype — run Qt 6.12.x transparent shell prototype and minimal GTK4 challenger on target compositor. Depends: P0-02/P0-03. Accept: alpha, focus, always-on-top, click-through, multi-monitor, DPI, accessibility, GPU/RAM and crash evidence; report pass/fail, do not change stack.
+- [ ] P0-04 Qt/GTK prototype — run Qt 6.12.x transparent shell prototype and minimal GTK4 challenger on target compositor. Include QSystemTrayIcon/QMenu through Qt Widgets. Depends: P0-02/P0-03. Accept: alpha, focus, always-on-top, click-through, tray availability/activation, multi-monitor, DPI, accessibility, GPU/RAM and crash evidence; report pass/fail, do not change stack.
 - [ ] P0-05 Godot prototype — validate transparent overlay, input regions, always-on-top, animation, multi-monitor, resource use and restart. Depends: P0-02/P0-03. Accept: test project, logs and measured results.
 - [ ] P0-06 Local inference preflight — benchmark Granite 4.2 3B Q4_K_M and Qwen3.5 2B only after owner-approved model downloads. Depends: P0-02/P0-03. Accept: exact model hashes/licences and latency/RAM/VRAM/thermal results; otherwise mark Blocked pending approval.
 - [ ] P0-07 Voice preflight — test CPAL/PipeWire and sherpa-onnx ASR/VAD/TTS shortlist only with approved model packs. Depends: P0-02/P0-03. Accept: device/latency/quality/licence report; no raw audio retention.
@@ -30,7 +30,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 
 - [ ] P1-01 Rust workspace — create Cargo workspace and crate boundaries for core, policy, IPC, memory, tools, resource manager and shared types. Depends: G0. Accept: clean build and crate dependency rules.
 - [ ] P1-02 Python workspace — create uv workspace, CPython 3.14 pin, pyproject files and committed uv.lock. Depends: G0. Accept: frozen install and worker smoke test.
-- [ ] P1-03 Qt project skeleton — create CMake/C++17 host, QML module and selected Qt module set. Depends: G0. Accept: clean build and minimal window.
+- [ ] P1-03 Qt project skeleton — create CMake/C++17 host, QML module and selected Qt module set including Widgets only for QSystemTrayIcon/QMenu. Use QApplication; main UI remains Qt Quick/QML. Depends: G0. Accept: clean build, minimal QML window and tray smoke test.
 - [ ] P1-04 Shared Protobuf contracts — create versioned proto packages and ownership rules. Depends: P1-01. Accept: schemas compile and have stable package names.
 - [ ] P1-05 Buf/code generation — configure Buf lint/format/breaking checks, tonic-prost-build and grpcio-tools. Depends: P1-02/P1-04. Accept: generated Rust/Python bindings match CI output.
 - [ ] P1-06 CI pipeline — add Rust/Python/Qt build, lint, tests, Buf checks, generated-code freshness and artifact retention. Depends: P1-01..P1-05. Accept: green clean-checkout pipeline.
@@ -58,7 +58,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P2-13 Audit/event log — permission decisions, important operations, task state transitions and retention. Depends: P2-03/P2-07. Accept: traceable events without secrets.
 - [ ] P2-14 Resource manager — sysinfo, optional NVML, priority lanes, budgets, pause/resume. Depends: P2-01. Accept: load tests preserve core responsiveness.
 - [ ] P2-15 Emergency pause — stop tools/workers/sensors and revoke active sessions safely. Depends: P2-03/P2-10/P2-13. Accept: verified emergency-stop tests.
-- [ ] P2-17 Backup/restore engine — consistent SQLite snapshots, age-encrypted backup archives, integrity manifests, backup scheduling, granular restore preview and rollback. Depends: P2-07/P2-09/P2-13. Accept: backup/restore tested during active and interrupted sessions; secrets excluded; corrupted archives fail closed.
+- [ ] P2-17 Backup/restore engine — SQLx-executed SQLite VACUUM INTO snapshots, manifest/integrity checks, age-format encrypted archives through a reviewed crypto adapter, backup scheduling, granular restore preview and rollback. Depends: P2-07/P2-09/P2-13. Accept: WAL/active-write/interruption tests pass; incomplete snapshots are discarded; secrets excluded; archive implementation passes age interoperability and key-recovery review; corrupted archives fail closed.
 - [ ] P2-16 Gate G2 — core/security review. Depends: P2-01..P2-17. Accept: permissions, isolation, persistence, backup and recovery pass.
 
 ## Phase 3 — Desktop shell and hologram
