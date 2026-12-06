@@ -46,7 +46,7 @@ If a selected technology fails a prescribed validation gate, do not silently sub
 
 ## 3. First authorised work: Phase 0 preflight
 
-Follow P0-01 through P0-12 in IMPLEMENTATION_CHECKLIST.md exactly. This is environment and implementation feasibility verification, not architecture planning. Capture exact machine and software versions, run the predetermined Qt/GTK, Godot, sandbox, database and approved model/voice tests, and produce the preflight report.
+Execute P0-01 through P0-11 in IMPLEMENTATION_CHECKLIST.md exactly. P0-12 is the owner-controlled G0 gate, not a task Hermes may approve itself. This is environment and implementation feasibility verification, not architecture planning. Capture exact machine and software versions, run the predetermined Qt/GTK, Godot, sandbox, database and approved model/voice tests, and produce the preflight report. Do not begin Phase 1 or implementation until the owner explicitly records G0 approval.
 
 Do not:
 - Redesign the architecture.
@@ -55,7 +55,7 @@ Do not:
 - Install system-wide dependencies without approval.
 - Modify existing user data or overwrite existing repository work.
 
-After P0-11, stop for the G0 decision. Do not proceed past a failed material gate without owner/ChatGPT review.
+After P0-11, stop and submit the evidence package for owner/ChatGPT G0 review. Do not execute P0-12 as self-approval, begin Phase 1 or proceed past a failed material gate without explicit owner authorisation.
 
 ## 4. Mandatory execution rules
 
@@ -167,7 +167,7 @@ Report the evidence and wait for direction. Do not improvise a replacement.
 - Recovery point/rollback:
 - Next bounded task IDs:
 
-## 6. Owner and ChatGPT collaboration
+## 11. Owner and ChatGPT collaboration
 
 The owner may pause a task and ask ChatGPT to help with design review, debugging, code review, research or a bounded implementation contribution. When requested:
 - Provide the exact task ID, relevant files, current branch/commit, expected behaviour, failing command/output and constraints.
