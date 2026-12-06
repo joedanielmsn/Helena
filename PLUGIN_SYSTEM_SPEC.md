@@ -24,11 +24,11 @@ Plugins are not allowed to:
 | Portable logic/tool plugin | WebAssembly Component Model hosted by Wasmtime | Preferred community plugin format |
 | Rust native plugin | Separate executable/process, never in-process dynamic library | Supported only through verified Bubblewrap/Landlock/seccomp isolation |
 | Python skill/plugin | Separate CPython worker process | Supported only through verified sandbox and declared capability broker |
-| TypeScript UI plugin | TypeScript compiled to a sandboxed WebAssembly component; returns a validated declarative UI tree | UI-only; no arbitrary DOM, QML loading, filesystem or network |
+| TypeScript UI plugin | TypeScript compiled to JavaScript and run in a separate Node.js 26 LTS worker under Bubblewrap; returns a validated declarative UI tree over bounded stdio JSON-RPC | UI-only; no arbitrary DOM, QML loading, filesystem or network |
 | External service connector | Rust-owned connector/broker or approved MCP server | Official API only; OAuth/provider eligibility and permission review |
 | MCP server | Out-of-process MCP client integration | External tool protocol, not the plugin sandbox or policy authority |
 
-The main Helena UI remains Qt Quick/QML. TypeScript UI plugins do not inject QML modules or load arbitrary Qt code. The host renders only an allowlisted declarative component vocabulary and validates tree depth, node count, properties, asset sizes and event bindings. Plugin logic runs in the sandbox and receives only declared inputs/events.
+The main Helena UI remains Qt Quick/QML. TypeScript UI plugins do not inject QML modules or load arbitrary Qt code. Do not claim that arbitrary TypeScript compiles to WASM: AssemblyScript supports a TypeScript-like subset, not all TypeScript, and Javy currently emits a core WASM module rather than a Component Model component. Compile TypeScript to JavaScript using the SDK toolchain and run it in a separate Node.js 26 LTS process under Bubblewrap. Communicate only through bounded JSON-RPC over stdio; no network listener. The host renders an allowlisted declarative component vocabulary and validates tree depth, node count, properties, asset sizes and event bindings. Plugin logic receives only declared inputs/events.
 
 ## 3. Manifest contract
 
@@ -85,11 +85,13 @@ Every operation is re-authorised at execution time. Capability grants do not tra
 - Use systemd user services/transient units only for lifecycle/restart/resource management, not as the sole security boundary.
 
 ### TypeScript UI
-- Compile logic to WASM; return only a schema-validated declarative UI tree.
-- The renderer exposes an allowlisted set of controls, layout primitives and read-only view models.
-- No arbitrary HTML/DOM, script injection, QML import, local file access, network access or credential access.
-- Bound node count, nesting depth, event rate, text size and image/asset size.
-- Plugin UI is visually identified as third-party and can be disabled independently.
+- Compile TypeScript to JavaScript in the SDK/build pipeline and run it in a separate Node.js 26 LTS worker process; do not run plugin JavaScript inside the trusted core or QML engine.
+- Launch with Bubblewrap, a sanitized environment, read-only plugin package, per-plugin scratch directory only, no home/session-bus/display/keyring access and network disabled.
+- Use bounded JSON-RPC 2.0 over stdio with strict schema, message-size, event-rate and deadline limits. The worker cannot open inbound listeners.
+- The worker returns only a schema-validated declarative UI tree and emits typed action requests. Rust re-authorises every action; QML renders only an allowlisted component vocabulary.
+- Do not provide arbitrary HTML/DOM, script injection, QML imports, local file access, network access or credentials.
+- Node's runtime permission options may be used as defence in depth but are not the security boundary; Bubblewrap and the Rust broker are.
+- Bound node count, nesting depth, event rate, text size and image/asset size. Plugin UI is visually identified as third-party and can be disabled independently.
 
 ## 6. Discovery, trust and installation lifecycle
 
@@ -128,7 +130,7 @@ No silent install, auto-activation, auto-update with new permissions or automati
 
 ## 9. SDK and compatibility
 
-- Publish versioned Rust/WASM host interfaces and generated language bindings.
+- Publish versioned Rust/WASM host interfaces and generated language bindings. Publish a separate Node.js 26 LTS TypeScript UI worker SDK with a strict manifest, JSON-RPC schema and declarative UI component types.
 - Provide a manifest schema, capability reference, test harness, sample plugins and local sandbox conformance suite.
 - Maintain semantic compatibility rules and deprecation windows.
 - Plugins declare minimum/maximum Helena API versions and runtime ABI.
@@ -142,6 +144,9 @@ P6-02 through P6-05 implement this specification. P6-11 and P7-03 verify adversa
 Research references:
 - Wasmtime security model: https://docs.wasmtime.dev/security.html
 - Wasmtime Component Model: https://docs.wasmtime.dev/introduction.html
+- AssemblyScript language limitations: https://www.assemblyscript.org/concepts.html
+- Javy output format and exports: https://bytecodealliance.github.io/javy/using/exports/
+- Node.js LTS releases: https://nodejs.org/en/about/previous-releases
 - WASI filesystem capability design: https://docs.wasmtime.dev/api/wasmtime_wasi/p2/filesystem/index.html
 - Bubblewrap project: https://github.com/containers/bubblewrap
 - MCP specification: https://modelcontextprotocol.io/specification/2026-07-28
