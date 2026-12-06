@@ -168,3 +168,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify active conversation and permission enforcement retain priority under load.
 - Measure telemetry overhead and ensure polling does not materially affect responsiveness or battery life.
 - Verify no system/process telemetry leaves the device without explicit permission.
+## Database and durable job tests
+- Verify SQLx bundled SQLite version, FTS5 creation/query, WAL mode and configured busy timeout.
+- Test migrations from every supported schema version, interrupted migration recovery and rollback/backup restore.
+- Test concurrent readers, serialized writes, lock contention and foreground latency.
+- Test Apalis SQLite job persistence across process restart, retries/backoff, timeouts, cancellation, scheduling, priority and orphan recovery.
+- Test idempotency under duplicate delivery and crash after external side effect but before job acknowledgement.
+- Verify task payloads contain no credentials and that permission policy is checked again at execution time.
+- Test consistent backup/restore of memory Markdown, memory SQLite and runtime SQLite with WAL active.
