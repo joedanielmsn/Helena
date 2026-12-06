@@ -400,3 +400,21 @@ Research references:
 - AMD SMI (future backend): https://rocmdocs.amd.com/projects/amdsmi/en/latest/
 
 **Status:** sysinfo + optional NVML selected for 1.0; exact thermal/battery source availability and telemetry overhead must be verified on CachyOS. Resource scheduling policy remains Rust-owned and is validated under load.
+## SQLite driver, migrations and durable jobs — selected implementation
+**Database access:** Use SQLx 0.9.x with its Tokio + bundled SQLite driver for all Rust application SQLite access. This avoids mixing rusqlite and SQLx/libsqlite3-sys in one dependency graph and gives asynchronous database operations without blocking Tokio workers. Keep pools small and bounded. Use separate files for (a) memory indexes/metadata and (b) runtime tasks/events/audit/queue state, while Markdown remains the canonical memory record store. Use WAL mode, a bounded busy timeout, short transactions and controlled write concurrency. Never hold a write transaction across model/network/tool calls.
+
+**FTS5:** The memory database requires SQLite FTS5. Verify at build/test/startup by creating and querying an FTS5 virtual table; do not assume a platform's system SQLite has the feature. With bundled SQLite, pin the SQLx/libsqlite3-sys version and verify its compile options. CI must fail if FTS5 is absent.
+
+**Migrations:** Use SQLx's embedded, versioned SQL migrations for Helena-owned schemas. Commit SQLx offline query metadata if compile-time query macros are used; keep schema migrations and generated metadata in sync. Apalis owns its documented queue schema setup/migrations. Backups use SQLite's consistent backup/checkpoint facilities and include Markdown canonical records plus both databases; never copy only the main SQLite file while WAL state is active.
+
+**Durable jobs:** Use Apalis 1.3.x with apalis-sqlite 1.2.x for persistent background job execution, backed by the runtime SQLite pool. It supplies retry, timeout, idempotency, scheduling/delay, priority and orphan recovery primitives. Keep Helena's task graph, user-facing project state, permission policy, agent planning and final-result validation in Helena's Rust orchestration layer; Apalis is only the execution queue/worker substrate. Use typed, versioned job payloads that contain references/IDs, not credentials or unnecessary private data. Enforce bounded worker concurrency and queue priorities. External side effects require stable idempotency keys and an outbox/confirmation pattern; a retried job must not repeat an irreversible action. Do not add Redis or another external broker for 1.0. Avoid Apalis workflow/DAG abstractions until a measured need exists.
+
+Research references:
+- SQLx async database toolkit and SQLite driver: https://docs.rs/sqlx/latest/sqlx/ and https://docs.rs/sqlx/latest/sqlx/sqlite/
+- SQLx bundled SQLite: https://docs.rs/sqlx/latest/sqlx/sqlite/
+- Apalis 1.3: https://docs.rs/apalis/latest/apalis/
+- Apalis SQLite 1.2: https://docs.rs/apalis-sqlite/latest/apalis_sqlite/
+- SQLite FTS5 compile requirements: https://www.sqlite.org/fts5.html
+- SQLite WAL: https://www.sqlite.org/wal.html
+
+**Status:** SQLx + bundled SQLite for app DB access and Apalis SQLite for durable jobs selected. Validate dependency compatibility, FTS5 availability, migrations, WAL backup/restore, crash recovery and duplicate-side-effect prevention before release.
