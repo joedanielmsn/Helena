@@ -574,6 +574,9 @@ Research references:
 - PipeWire Rust bindings: https://pipewire.pages.freedesktop.org/pipewire-rs/pipewire/
 - MediaPipe Python setup and supported Python versions: https://developers.google.com/edge/mediapipe/solutions/setup_python
 - MediaPipe Holistic Landmarker: https://developers.google.com/edge/mediapipe/solutions/vision/holistic_landmarker
+- MediaPipe Python support matrix: https://developers.google.com/edge/mediapipe/solutions/setup_python
+- grpcio CPython 3.14 wheels: https://pypi.org/project/grpcio/1.86.0/
+- grpcio-tools CPython 3.14 wheels: https://pypi.org/project/grpcio-tools/
 - YAMNet model and 521 classes: https://www.tensorflow.org/hub/tutorials/yamnet and https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
 - ONNX Runtime Python: https://onnxruntime.ai/docs/get-started/with-python
 
