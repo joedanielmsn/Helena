@@ -653,3 +653,18 @@ The home screen should be configurable and avoid overwhelming the user with low-
 ## Single-user desktop model
 
 Helena Desktop is designed as a single-user application for its owner. It will not provide multi-user profiles, shared personal environments or a guest mode as part of the planned product. Personal memories, accounts, settings, permissions and workspace data belong to the single owner and should remain protected. If another person is present, Helena follows the established social-awareness rule and waits for the owner to introduce her; this does not create a separate guest account or grant access to the owner's private information.
+
+## Accessibility and usability
+
+Helena Desktop should include:
+- Adjustable text sizes and interface scaling.
+- Keyboard-only navigation and configurable shortcuts.
+- Screen-reader compatibility and accessible labels/focus order.
+- High-contrast options.
+- Reduced-motion settings that adapt holographic animation and transitions without removing essential status information.
+- Colour-vision-accessible presentation that does not rely on colour alone to convey meaning.
+- Customisable sound and visual alerts.
+- Clear, actionable error messages and helpful explanations.
+- Undo and recovery mechanisms for supported accidental or reversible actions.
+
+Accessibility settings should be easy to find, consistently applied across the application and respected by Helena-created widgets and interface customisations. Essential controls and status information should remain available in accessible modes. Provide sensible defaults while allowing the user to adjust preferences.
