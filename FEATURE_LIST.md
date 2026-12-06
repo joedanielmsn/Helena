@@ -575,3 +575,15 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Support recoverability, backups, and clear records of changes.
 - Keep user files, protected system areas, accounts, and external services outside the workspace boundary unless separately authorised.
 - Workspace autonomy does not permit spending, paid services, consequential system changes, software installation, or external publication without the relevant approval.
+
+
+### Integrated Workspace Terminal
+
+- Provide Helena with a terminal integrated into her independent digital workspace.
+- Run scripts, programs, development servers, tests, and build tools within isolated environments.
+- Debug code and inspect execution output and logs.
+- Manage Git repositories, branches, commits, and project history within authorised workspace locations.
+- Manage project dependencies within isolated environments, subject to security and provenance checks.
+- Enforce workspace boundaries, least privilege, resource limits, and auditable command history.
+- Do not grant unrestricted access to the user's system shell, personal files, protected system areas, or production environments.
+- Require relevant approval for protected/system changes, external actions, production deployment, or chargeable operations. No spending without explicit approval.
