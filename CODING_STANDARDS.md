@@ -91,3 +91,16 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Design for backpressure and graceful shutdown; avoid detached tasks with unclear ownership.
 - Prefer structured task ownership and explicit error propagation over panics or silent task failure.
 - Test cancellation, overload, timeout, shutdown and recovery behaviour.
+
+## IPC and API contract standards
+- Define backend service contracts in shared proto3 .proto files; never hand-maintain separate Rust and Python message definitions.
+- Generate and validate bindings as part of CI; enforce Protobuf compatibility checks and never reuse deleted field numbers.
+- Use gRPC for backend service calls. Every call must have a deadline, bounded message sizes, explicit cancellation behaviour and typed error mapping.
+- Use streaming only when justified; respect flow control and implement bounded queues/backpressure.
+- Use JSON-RPC 2.0 only for the narrow Qt/renderer presentation bridge over QLocalSocket. Validate every method and payload against versioned schemas; include request IDs and protocol version.
+- The UI gateway is not trusted to authorise privileged actions. Re-check every command in the Rust policy engine.
+- Linux sockets must be filesystem-backed under a private per-user runtime directory with restrictive permissions; validate peer credentials where available. Do not use abstract UDS for privileged APIs.
+- Do not expose internal gRPC endpoints to public networks. External services use outbound HTTPS provider adapters.
+- Never log credentials, tokens, private prompts, raw sensor data or sensitive payloads. Log safe metadata and security-relevant decisions.
+- Persist durable jobs and state in the database; RPC delivery is not durable storage.
+- Keep transport behind interfaces so Windows named pipes and future platform transports can be added without changing business logic.
