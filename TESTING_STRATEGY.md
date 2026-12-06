@@ -98,3 +98,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Check every shipped model, voice, dataset, font, icon, texture, 3D model and animation for provenance and redistribution rights.
 - Ensure user-generated/private content is excluded from distributable packages and project licence defaults.
 - Fail release validation for unknown, incompatible or unapproved licences/provenance.
+## Credential vault and backup tests
+- Test Secret Service detection, KWallet compatibility, locked/unlocked stores, missing providers, D-Bus failure and credential revocation.
+- Confirm no plaintext credential fallback occurs under any failure condition.
+- Scan logs, diagnostics, crash reports and exported bundles for secret leakage.
+- Verify plugin/worker processes cannot read credential stores or obtain general-purpose tokens.
+- Test XDG directory ownership and restrictive permissions.
+- Test age-format encrypted backup creation, wrong-passphrase handling, tamper/integrity detection, recovery-key separation and full restore to a clean profile.
+- Test backup restore preserves memory metadata/provenance while respecting deletion and retention rules.
