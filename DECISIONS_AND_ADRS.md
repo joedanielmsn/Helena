@@ -242,3 +242,12 @@ Prefer Qt modules under LGPLv3, but audit each exact module/version; some Qt mod
 Use MCP as the external integration protocol only. Internal component communication remains Protobuf/gRPC, QLocalSocket JSON-RPC and renderer WebSocket JSON-RPC. Use the official Rust `rmcp` SDK with a reviewed stable release and negotiated protocol versions. Support local stdio and remote Streamable HTTP transports. MCP server metadata, tool descriptions/annotations and outputs are untrusted; validate schemas, arguments, response sizes, timeouts and cancellation. Every tool call passes the Rust permission engine at execution time.
 
 Local MCP servers run inside the selected Wasmtime/Bubblewrap sandbox with sanitized environment, no general credentials, no home/session/display access and no network by default. Remote servers connect only through approved Rust network policy; use current MCP authorization/OAuth requirements where applicable and store scoped credentials in the OS keyring. Connection, installation and capability grants are separate actions. Existing grants can cover routine tasks; sensitive/high-impact actions still require confirmation. Disable server-initiated sampling by default. Exposing Helena as an MCP server is deferred beyond 1.0 pending separate security review.
+## Hardware telemetry and resource manager decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-034 | sysinfo 0.40.x for general telemetry; optional nvml-wrapper 0.13.x for NVIDIA; vendor-neutral GPU adapter and Rust-owned priority scheduler | Selected direction; target-hardware validation pending |
+
+### D-034 rationale and boundaries
+Use sysinfo for CPU/RAM/process/disk/network/component metrics and keep one long-lived instance with targeted refreshes. Use nvml-wrapper for optional NVIDIA VRAM/utilisation/temperature/power/clock telemetry; it loads NVML at runtime and does not require CUDA Toolkit. Use read-only queries only. Missing driver/sensor information must degrade gracefully and be shown as unavailable. Add AMD SMI as a future adapter, not a 1.0 dependency.
+
+Rust owns resource policy. Prioritise core/active conversation and permission checks, owner foreground work, active voice/hologram, background agents, then maintenance. Bound concurrency and memory/VRAM use; start with one local generation; pause/throttle background work under pressure; checkpoint before unload/reload. Telemetry remains local and is not sent externally by default.
