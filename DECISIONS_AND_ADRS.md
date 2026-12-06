@@ -270,6 +270,9 @@ Use tokio::process::Command with executable + argv, never model-built shell stri
 ### D-041 rationale and boundaries
 Use the XDG Camera portal to request camera access and consume the authorised PipeWire remote through the Rust PipeWire bindings. Do not bypass portal consent with direct V4L2 access. Use MediaPipe Tasks in the Python 3.14 worker for local holistic landmarks and coarse presence/posture/gesture/head orientation. No raw frame/video retention by default; bounded frame rate/resolution and visible, revocable camera indicator. Landmark results are uncertain and must not be presented as factual emotion/health/intent. No stranger profiling. Familiar-person recognition remains disabled by default and requires a separate explicit decision, informed consent from enrolled people, local-only processing and privacy review.
 
+**Compatibility research:** PyPI currently publishes CPython 3.14 Linux x86_64 wheels for grpcio 1.86.0 and grpcio-tools 1.86.0. MediaPipe Tasks' official setup guide lists Python 3.9–3.14 and Linux x86_64 with glibc >=2.28. This supports the selected Python 3.14 direction, subject to a clean uv install and import/worker smoke test on the actual CachyOS machine. Sources: https://pypi.org/project/grpcio/1.86.0/ ; https://pypi.org/project/grpcio-tools/ ; https://developers.google.com/edge/mediapipe/solutions/setup_python
+
+
 ## Environmental sound recognition decision — 2026-12-06
 
 ### D-042 rationale and boundaries
