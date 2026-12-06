@@ -303,3 +303,12 @@ These exploratory ideas should be researched and validated before becoming hard 
 - Expire full conversation history from short-term working memory after that window while retaining useful summaries and separately approved information in long-term memory.
 - Distinguish explicit decisions from inferred summaries; link newer decisions to older ones and clearly mark when a decision supersedes an earlier one.
 - Govern any separate full-transcript archive or backup through explicit retention and privacy settings.
+
+### Multi-method memory retrieval
+- Combine semantic retrieval, exact keyword search, contextual/project-aware retrieval, temporal retrieval, and associative retrieval.
+- Rank results primarily by relevance to the current request, using recency, importance, confidence/provenance, and supersession status as additional signals.
+- Retrieve conceptually related memories even when wording differs, while preserving exact lookup for names, dates, phrases, and technical details.
+- Understand memories in relation to their projects, people, events, and originating conversations.
+- Account for time, changed circumstances, and newer decisions that supersede older ones.
+- Surface useful related memories where appropriate without overwhelming the user with irrelevant results.
+- Distinguish remembered information from inference and communicate uncertainty.
