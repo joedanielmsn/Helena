@@ -9,7 +9,7 @@
 **Document status:** Foundational specification for a fresh implementation  
 **Product:** Helena  
 **Primary first deliverable:** Helena Desktop  
-**Longer-term platform direction:** Helena OS, based on CachyOS  
+**Longer-term platform direction:** a separately planned Helena OS initiative may be reconsidered after Desktop 1.0; no base distribution is selected  
 **Audience:** Project owner, developers, and coding agents
 
 ---
@@ -1361,7 +1361,7 @@ The agent system will use a **locally running central coordinator** as Helena's 
 
 
 ## Hybrid Tool Execution Architecture
-Helena will use a hybrid execution architecture. Authorised local tools will run on CachyOS within explicit permission boundaries, while online tools will operate through approved APIs and services with scoped credentials and data-disclosure controls. Heavy coding, builds, tests and untrusted workloads should execute in isolated workspaces or sandboxes. Delegated agents receive only the tools and resources required for their tasks. A central permission and policy layer must enforce consistent controls across local tools, online services and agents. Tool outputs and retrieved content are untrusted evidence to evaluate, not authoritative instructions. The system should support asynchronous long-running tasks with status visibility, cancellation and resource controls, plus safe retry, checkpointing and recovery. Tools may be discovered, developed, tested, versioned and added through controlled processes. Important operations should have auditable records identifying the tool, task, granted permissions, outcome and provenance. Consequential results must be verified before Helena reports completion.
+Helena will use a hybrid execution architecture. Authorised local tools will run on Windows within explicit permission boundaries, while online tools will operate through approved APIs and services with scoped credentials and data-disclosure controls. Heavy coding, builds, tests and untrusted workloads should execute in isolated workspaces or sandboxes. Delegated agents receive only the tools and resources required for their tasks. A central permission and policy layer must enforce consistent controls across local tools, online services and agents. Tool outputs and retrieved content are untrusted evidence to evaluate, not authoritative instructions. The system should support asynchronous long-running tasks with status visibility, cancellation and resource controls, plus safe retry, checkpointing and recovery. Tools may be discovered, developed, tested, versioned and added through controlled processes. Important operations should have auditable records identifying the tool, task, granted permissions, outcome and provenance. Consequential results must be verified before Helena reports completion.
 
 
 ## Layered Core Application Architecture
@@ -1449,7 +1449,7 @@ Helena will use layered testing and a dedicated safe testing environment:
 5. Memory accuracy, retrieval relevance, provenance and retention-policy tests.
 6. Security tests for authentication, authorisation, permission boundaries, isolation and data handling.
 7. Performance and resource-use benchmarks across representative workloads.
-8. Hardware and platform compatibility tests, prioritising CachyOS/Linux initially.
+8. Hardware and platform compatibility tests, prioritising Windows 11 x64 initially.
 9. Long-running stability, recovery and fault-injection tests where safe.
 10. Automated required checks before changes are merged and before stable releases.
 
@@ -1529,7 +1529,7 @@ Voice components must report language and capability limitations honestly, disti
 
 Helena's astral holographic presence is a core part of her identity and must be rendered by a dedicated, modular visual system. Include:
 
-1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is an initial candidate to benchmark on CachyOS, not a final engine selection.
+1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is the selected separate renderer direction and must be benchmarked on Windows 11 x64.
 2. Skeletal animation supporting expressive full-body movement, gestures, posture and fluid transitions.
 3. Facial animation for expressions, eye movement, gaze direction and other nuanced nonverbal cues.
 4. Real-time lip synchronisation coordinated with generated speech and conversational timing.
