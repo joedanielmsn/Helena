@@ -1126,3 +1126,10 @@ Maintain clear separation between Helena's browser identity/profile and the user
 Helena should be able to independently create and maintain databases within her authorised workspace. Support structured research repositories, project/experiment tracking, skill and collaborator registries, searchable indexes, linked records, and knowledge graphs. Allow Helena to design and evolve schemas as her needs change, while preserving data relationships, provenance, timestamps, version history, and source context.
 
 Provide integrity checks, backup and restore, migration tooling, and recovery testing. Prefer reversible migrations and preserve prior versions until changes are verified. Apply safeguards to destructive or bulk modifications. Workspace database authority does not grant access to user-owned databases, personal files, or external services; those remain separately permissioned. Important destructive changes require the relevant approval.
+
+
+### API and Integration Architecture
+
+Build a modular integration layer that allows Helena to discover, evaluate, develop, test, and maintain connectors for authorised APIs, applications, services, tools, and AI agents. Support versioned reusable connectors, documented capability scopes, health/status checks, error handling, rate-limit awareness, and controlled interfaces for approved external tools and agents to interact with Helena.
+
+Security is foundational: use secure credential storage and handling, scoped tokens/permissions, least privilege, revocation, auditability, and data minimisation. Never expose credentials in logs, prompts, or delegated agent context. Make data flows and external disclosures visible and permissioned. Treat API responses and external content as untrusted input. Respect service terms, platform restrictions, rate limits, privacy, age requirements, and access controls. Paid API usage, subscriptions, purchases, or other costs require explicit user approval; default to free options and enforce a zero-spend policy until approved.
