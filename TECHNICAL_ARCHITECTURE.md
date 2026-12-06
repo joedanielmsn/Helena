@@ -328,6 +328,17 @@ Research references:
 - LiteLLM budgets/rate limits (evaluated alternative): https://docs.litellm.ai/docs/proxy/budgets and https://docs.litellm.ai/docs/proxy/organization_budgets
 
 **Status:** Rust-owned Model Gateway and fail-closed zero-spend policy selected. Exact provider allowlist, model catalogue and eligibility/pricing review are maintained as changeable data and must be revalidated before activation.
+## Local inference engine boundary — selected direction
+Use upstream `llama.cpp` with `llama-server` and GGUF as the initial local inference runtime. Rust owns process lifecycle, model selection, resource limits, request validation, health checks, cancellation and restart policy. The inference server is an untrusted model-execution subprocess: it has no credentials, filesystem authority, tool permissions, memory-write authority or provider-routing authority.
+
+Bind the inference server to loopback only and do not expose its web UI in production. The Rust gateway sends only bounded, task-required context and validates structured output against versioned schemas. Tool calls emitted by a model are proposals; Rust independently checks tool existence, arguments, permissions and user-approval requirements.
+
+Use CUDA when detected and stable; support partial layer offload, CPU-only fallback and controlled model unload. The scheduler reserves resources for the desktop shell, renderer, audio and OS. Begin with a 4K context, one active generation, bounded prompt/batch sizes and conservative GPU offload. A model's advertised maximum context is not the target laptop's usable context. Never silently download, hot-swap or change the active model; require owner approval. Record exact repository, revision, file SHA-256, quantisation, licence, provenance and evaluation result.
+
+llama.cpp provides OpenAI-compatible endpoints, schema-constrained JSON, tool-use support and CPU/GPU inference. Its CUDA build is documented upstream. These capabilities do not replace Helena's Rust policy gateway.
+- Server/API documentation: https://github.com/ggml-org/llama.cpp/tree/master/tools/server
+- CUDA/backend build documentation: https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
+
 ## Initial local coordinator model profile — benchmark shortlist
 **Primary benchmark candidate:** IBM Granite 4.2 3B, official GGUF distribution, Q4_K_M quantisation. The official model card describes reasoning, tool calling, agentic workflows and multilingual dialogue; the GGUF repository provides a llama.cpp path. The Q4_K_M file is approximately 2.24 GB. Start evaluation with a 4,096-token context budget, one active generation and adaptive CPU/GPU layer offload. This is a starting profile, not a claim that the model will fit entirely in 4 GB VRAM or meet latency targets.
 
