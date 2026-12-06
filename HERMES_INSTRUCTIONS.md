@@ -55,3 +55,7 @@ Give each worker bounded scope, exact inputs/outputs, allowed files, privacy/no-
 
 ## Stop conditions
 Stop if requirements conflict; existing work may be overwritten; protected state or important data may change; permission is unclear; private data would leave device; cost may occur; security/privacy/licence risk is material; migration lacks tested rollback; or a failure forces architecture/scope changes.
+
+
+## Language decisions
+The owner permits a deliberate multi-language architecture because AI agents will do much of the coding. Do not interpret this as approval of any particular language or framework. Research and prototype candidate languages per subsystem, document interop and maintenance costs, and present an evidence-backed recommendation for owner approval before locking the stack. Do not introduce additional languages casually.
