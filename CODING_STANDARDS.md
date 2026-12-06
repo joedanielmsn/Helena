@@ -104,3 +104,21 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Never log credentials, tokens, private prompts, raw sensor data or sensitive payloads. Log safe metadata and security-relevant decisions.
 - Persist durable jobs and state in the database; RPC delivery is not durable storage.
 - Keep transport behind interfaces so Windows named pipes and future platform transports can be added without changing business logic.
+
+## Python worker standards
+- Python workers are untrusted, replaceable workers; Rust owns central planning, permissions, memory policy, spending limits and final task authority.
+- Use CPython asyncio and grpc.aio for internal service communication; pin compatible dependencies and generate Protobuf bindings from shared schemas.
+- Never block the asyncio event loop with CPU-heavy or blocking work. Use bounded process pools or separately supervised workers.
+- Bound worker concurrency, queues, memory, execution time and external API calls. Propagate cancellation and deadlines.
+- Use uv, pyproject.toml and committed uv.lock; use isolated environments and never mutate the CachyOS system Python environment.
+- Do not introduce a general-purpose agent framework as an authority for orchestration, permissions or memory. Prefer small explicit adapters.
+- Validate untrusted JSON/configuration at ingress; use Protobuf as the canonical internal service contract.
+- Test worker crash/restart, cancellation, overload, dependency failure and graceful shutdown.
+
+## Local inference service standards
+- Run llama.cpp inference as a separately supervised llama-server process; do not embed model inference in the Rust core or Python worker event loops.
+- Bind only to a local interface/private local transport; never expose the inference endpoint to the LAN or public internet by default.
+- The Rust core owns process lifecycle, health checks, resource budgets, model selection and access policy.
+- Enforce model-specific context, parallelism, GPU offload and memory limits. Avoid loading multiple large models concurrently on the 4 GB VRAM target unless benchmarks demonstrate safe headroom.
+- Treat model files, templates, metadata and outputs as untrusted inputs; verify provenance and record model name, revision, quantisation and licence.
+- Do not assume a model's licence follows the inference engine's licence.
