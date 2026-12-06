@@ -849,14 +849,14 @@ A new user can install, launch, configure, use, update, and uninstall Helena wit
 
 ---
 
-## 13. Milestone 9 — CachyOS-based Helena OS exploration
+## 13. Deferred milestone — future Helena OS exploration
 
 **Prerequisite:** Helena Desktop is independently useful, stable, and has a documented release/build process.
 
 ### 13.1 Research before changing the base system
 
-- Study CachyOS architecture, editions, installer, package management, desktop environment, services, update process, boot flow, security model, and recovery tools.
-- Identify which parts are upstream CachyOS and which are Helena-specific.
+- Do not begin OS or distribution research during Desktop 1.0 implementation. If the owner later approves a separate OS project, create a fresh platform evaluation covering candidate foundations, installer, update, security and recovery.
+- No CachyOS-specific changes or base-distribution assumptions are part of the Windows Desktop 1.0 deliverable.
 - Determine which components are essential, optional, or replaceable.
 - Understand dependencies before removing packages or services.
 - Prefer configuration and reproducible package sets over maintaining a large private fork.
