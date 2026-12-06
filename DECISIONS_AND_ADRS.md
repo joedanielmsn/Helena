@@ -217,3 +217,10 @@ Kokoro weights/voicepacks are Apache-2.0, but eSpeak NG phonemisation/data has a
 
 ### D-030 rationale and boundaries
 Use fastembed-rs (Apache-2.0) to run ONNX embeddings inside the Rust-owned memory service. Use intfloat/multilingual-e5-small (MIT), 384 dimensions, 512-token maximum and support for about 100 languages (with low-resource language quality caveats). Prefix stored chunks with `passage: ` and queries with `query: `; normalize consistently. Keep SQLite FTS5/BM25 as the lexical retrieval path and store vectors/version metadata in SQLite. Start with bounded exact similarity ranking; no separate vector DB or vector extension until benchmarks justify it. Embeddings are derived data and must follow canonical-record correction/deletion. Test chunking, multilingual retrieval, CPU/RAM, stale-vector invalidation and rebuild.
+## Audio device I/O decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-031 | CPAL 0.18.x for Rust audio I/O; PipeWire preferred on Linux, PulseAudio/ALSA fallback; WASAPI on Windows later | Selected direction; target-device validation pending |
+
+### D-031 rationale and boundaries
+Use CPAL as the cross-platform audio input/output abstraction. On CachyOS enable its native PipeWire backend and prefer PipeWire, then PulseAudio, then ALSA fallback. CPAL 0.18 adds native PipeWire and PulseAudio backends. Keep audio callbacks real-time safe and minimal; transfer samples through bounded preallocated buffers to worker threads. Never run inference, blocking I/O, network requests or heavy processing in the callback. Device availability is not microphone permission; Rust's permission/audio state machine owns consent and visible indicators. Test device changes, suspend/resume, formats, latency and fallbacks.
