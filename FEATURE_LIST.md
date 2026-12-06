@@ -1060,3 +1060,18 @@ Help should be discoverable and understandable without requiring the owner to se
 - **Memory evolution:** Allow Helena to improve categories, links, indexes and retrieval structures while preserving history, provenance and recoverability.
 - Maintain the proposed local-first approach: human-readable Markdown knowledge store, rebuildable structured/search indexes such as SQLite, and Helena's own independent memory engine.
 - Keep importance and sensitivity separate; privacy permissions govern capture, retention, retrieval and external disclosure.
+
+
+## Hierarchical Agent Architecture
+- **Local central coordinator:** Helena's primary coordinator runs locally and manages goals, planning, task decomposition, delegation, shared context, policy enforcement and final synthesis.
+- **Online specialist workers:** Use stronger online models and agents as delegated specialists for research, coding, analysis, writing, creative work and other tasks.
+- **Temporary workers:** Create task-scoped worker sessions for individual assignments and retire them when no longer needed.
+- **Persistent collaborators:** Maintain records of recurring online collaborators, their demonstrated strengths, limitations, reliability and collaboration history.
+- **Parallel execution:** Delegate independent subtasks concurrently when useful, while coordinating dependencies and shared outputs.
+- **Agent communication:** Allow workers to exchange task-relevant findings through controlled channels.
+- **Peer review:** Have workers critique or verify one another's outputs when it adds value.
+- **Capability evaluation:** Track demonstrated performance, evidence, limitations and reliability for each model/agent.
+- **Failure recovery:** Detect unavailable, failed or unreliable workers; retry, reassign or fall back safely.
+- **Agent sandboxing:** Give each worker only task-required tools, data and permissions, with isolated execution where feasible.
+- The local coordinator remains the final evaluator and decision-maker; online workers do not control Helena's identity, core memory or permission policy.
+- Apply strict zero-spend rules, free-tier quota limits, privacy restrictions and explicit approval for external disclosure of private information.
