@@ -1070,7 +1070,7 @@ Do not treat these as already decided:
 - Exact scope of proactive context sources.
 - Click-through implementation and platform limitations.
 - Windows installer and Linux packaging technology.
-- Exact CachyOS desktop/base changes.
+- Any future OS foundation decisions, if separately approved.
 
 For technical choices, the agent should research and recommend. Ask the project owner when the choice changes the intended user experience, privacy, cost, platform support, or irreversible project direction.
 
