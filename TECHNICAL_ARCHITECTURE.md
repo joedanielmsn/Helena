@@ -39,7 +39,8 @@ Operations should carry principal, task, requested capability, resource scope, p
 ## Communication
 - Rust ↔ Python/backend workers: proto3 Protobuf + gRPC (Tonic on Tokio; grpc.aio in Python) over private per-user UDS on Linux.
 - Qt/QML ↔ Rust: JSON-RPC 2.0 over QLocalSocket through a narrow Rust-owned gateway.
-- Godot ↔ Rust: JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint.\n- TypeScript UI plugin ↔ Rust: bounded JSON-RPC 2.0 over child-process stdio; no network listener.
+- Godot ↔ Rust: JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint.
+- TypeScript UI plugin ↔ Rust: bounded JSON-RPC 2.0 over child-process stdio; no network listener.
 - External tool servers: MCP through the Rust integration layer; MCP is not internal IPC or a permission authority.
 - External model APIs: Rust-owned Model Gateway using reqwest/Tokio; Python workers cannot bypass it.
 - Durable jobs: Apalis SQLite backed by SQLx/SQLite. Important state is persisted; transient RPC streams are not durable queues.
@@ -70,7 +71,8 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
 | Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |
 | Browser | Playwright Python + dedicated Chromium profile |
-| Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |\n| TypeScript UI plugins | Optional Node.js 26 LTS worker, Bubblewrap-isolated, stdio JSON-RPC and declarative UI tree |
+| Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
+| TypeScript UI plugins | Optional Node.js 26 LTS worker, Bubblewrap-isolated, stdio JSON-RPC and declarative UI tree |
 | Credentials | Secret Service via Rust keyring abstraction |
 | Encrypted backups | age-format archives, implementation subject to maturity review |
 | Packaging | CachyOS/Arch PKGBUILD; systemd user services |
