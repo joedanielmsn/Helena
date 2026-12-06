@@ -73,3 +73,12 @@ Official research links:
 
 ## Owner decision — 2026-12-06
 The owner approved Qt 6 with Qt Quick/QML as the leading desktop-shell implementation candidate. This approval authorises prototype work and detailed implementation planning around Qt; it does not waive the required CachyOS/NVIDIA/compositor acceptance tests or exact Qt-module/dependency licence audit. Keep ADR-003 open until those checks are evidenced. Retain at least one alternative for comparative prototype testing.
+
+
+## Confirmed owner decisions
+| ID | Decision | Status |
+|---|---|---|
+| D-015 | Rust is the core runtime language | Confirmed |
+
+### D-015 rationale and boundaries
+Owner selected Rust for Helena's core runtime. It will own lifecycle, central orchestration authority, permission/policy enforcement, resource management, trusted tool boundaries, typed contracts and platform integration. This does not mean all components must use Rust. Python remains the AI/intelligence candidate, Qt/QML is the approved leading desktop-shell candidate, and the holographic renderer remains separate and replaceable. Async runtime, IPC, FFI/bindings and crate choices remain open ADR-level decisions. Keep unsafe code exceptional, minimal, isolated, documented and reviewed.
