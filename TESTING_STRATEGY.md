@@ -281,3 +281,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 
 ## Threat-model verification
 Use THREAT_MODEL.md as the authoritative threat inventory. Every T-01..T-20 scenario must have at least one executable test, recorded manual verification or explicitly documented residual-risk acceptance. P7-03 must collect evidence per threat ID; do not treat a generic security review as coverage.
+
+
+## Permission catalogue coverage
+Use PERMISSION_CATALOG.md as the authoritative capability inventory. Build positive, negative, expiry, revocation, non-transitive delegation and emergency-pause tests for every capability family. Verify that unlisted capabilities are denied and that models, UI code, workers and plugins cannot grant or widen permissions.
