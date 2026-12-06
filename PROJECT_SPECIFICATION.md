@@ -18,10 +18,10 @@
 
 Helena is intended to be a persistent, personality-led AI companion integrated into the desktop environment. She is not simply a chatbot in a window. The intended experience is a 3D character present on the desktop, able to communicate through voice and conventional controls, maintain useful long-term context, and proactively offer assistance when appropriate.
 
-The project has two related but distinct deliverables:
+The project has two possible deliverables:
 
-1. **Helena Desktop** — the first product to build. It contains the companion experience and the services required to make it work.
-2. **Helena OS** — a possible later Helena-oriented operating-system experience. It is deferred until Desktop 1.0 is stable and requires separate planning; no base distribution or installer is selected.
+1. **Helena Desktop** — the first product to build. It contains the companion experience and the services required to make it work, with Windows 11 x64 as the initial target.
+2. **Helena OS** — a deferred possibility only. It is not part of Desktop 1.0 and requires separate owner approval and fresh platform research; no base distribution or installer is selected.
 
 The desktop application must come first. It should become coherent, useful, testable, and reliable before deep operating-system customization begins.
 
