@@ -202,3 +202,10 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Never perform inference, file/network I/O, blocking locks, unbounded allocation or blocking logs inside callbacks.
 - Transfer audio through bounded preallocated/ring buffers to worker threads.
 - Device availability does not grant microphone permission; permission and visible capture state remain in Rust policy.
+## Qt/QML shell standards
+- Keep C++ as a thin host/adapter; business logic and permissions remain in Rust.
+- Keep QML declarative and presentation-focused; do not perform blocking I/O or expensive loops on the UI thread.
+- QML accesses core only through the narrow typed facade; never open arbitrary sockets, execute shell commands or access secrets.
+- Use CMake and qt_add_qml_module; centralise theme tokens and reusable accessible components.
+- Avoid Qt Quick 3D; Godot owns the hologram renderer.
+- Audit and record the exact licence for every Qt module/version; do not assume a uniform Qt licence.
