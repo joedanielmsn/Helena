@@ -96,3 +96,7 @@ Record measured results, exact OS/desktop/compositor/driver versions, test code 
 
 ## Core runtime language — owner-approved
 **Rust is selected for Helena's core runtime.** Responsibilities include application lifecycle, central orchestration authority, permission/policy enforcement, resource management, trusted tool execution boundaries, typed contracts and platform integration. Rust is not a requirement to rewrite every subsystem in Rust: Python remains the candidate for AI/model adapters and intelligence workflows; Qt/QML remains the desktop UI; the holographic renderer remains independently replaceable. Choose async runtime, IPC, bindings and crate ecosystem in separate evidence-backed decisions. Avoid unsafe Rust except where strictly necessary, isolated, documented and reviewed. Enforce formatting, linting, dependency audits and tests in CI.
+
+
+## Rust asynchronous runtime — owner-approved direction
+**Tokio is selected as the asynchronous runtime for the Rust core.** Use it for asynchronous task scheduling, timers, I/O and network services where async execution is appropriate. Keep CPU-heavy work off Tokio's async worker threads using bounded blocking pools or dedicated worker processes. Apply explicit concurrency limits, cancellation, deadlines, backpressure and graceful shutdown. Do not make every operation asynchronous by default; use straightforward synchronous code for simple bounded work.
