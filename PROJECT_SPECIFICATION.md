@@ -1093,3 +1093,8 @@ The orchestration layer must not transfer unrestricted authority to external age
 ### Delegation Autonomy and Cost Controls
 
 The orchestration layer should allow Helena to initiate and coordinate routine delegations autonomously, without requiring user approval for each delegation. She may select suitable agents, decompose work, run parallel subtasks, monitor performance, reassign tasks, and synthesise results. The system must enforce a strict zero-spend default: paid API usage, subscriptions, purchases, and any other chargeable action require explicit user approval before commitment. Prefer free providers and enforce provider quotas and usage limits. Delegation must remain within existing privacy, data-sharing, account, file, credential, security, and least-privilege permissions; autonomous task routing is not authority to disclose private information or grant collaborators broader access.
+
+
+### Persistent AI Collaborator Network
+
+Provide a persistent, inspectable collaborator registry that records agent identity, available capabilities, task history, demonstrated performance, reliability evidence, limitations, and permitted shared project context. Helena may use this history to select preferred collaborators and resume ongoing work, while periodically reassessing suitability rather than assuming that past success guarantees future reliability. Support recurring collaborations and varied professional, friendly, or constructively competitive interaction styles. Store only necessary collaboration metadata, apply retention and privacy controls, and disclose only task-scoped context under existing permissions. Familiarity must never grant an agent additional access or authority.
