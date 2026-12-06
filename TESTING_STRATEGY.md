@@ -252,3 +252,13 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test reminder recurrence, timezone changes, daylight-saving transitions, snooze/dismiss, DND priorities, restart recovery, cancellation and duplicate-delivery prevention.
 - Test encrypted backup creation, integrity verification, corrupted archive rejection, granular restore preview, rollback and recovery after interrupted backup/restore.
 - Test portable export/import round trips, stable IDs/links/provenance, duplicate handling and default exclusion of credentials/secrets.
+
+
+## System tray and backup tests
+- Verify QSystemTrayIcon/QMenu availability and activation on the target KDE/CachyOS session; test tray unavailable/reappears, close-to-hide, explicit exit and app restart.
+- Confirm the Qt Widgets dependency is limited to tray integration and the primary UI remains Qt Quick/QML.
+- Test SQLite VACUUM INTO on WAL databases with active writes, long-running readers, low disk space, cancellation and simulated interruption.
+- Verify completed snapshots pass integrity_check and incomplete temp snapshots are never promoted.
+- Verify encrypted archive interoperability, recovery-key handling, wrong-key failure, corruption rejection and no plaintext fallback.
+- Verify backups include canonical Markdown and both databases but exclude credentials, OAuth tokens and browser profiles by default.
+- Test staged restore, schema migration, rollback and portable import/export round trips.
