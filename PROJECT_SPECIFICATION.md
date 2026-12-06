@@ -1831,3 +1831,14 @@ The owner approves the proposed feature-rich Helena Desktop 1.0 baseline. The fi
 - Plugin and extension foundations.
 
 The implementation plan must decompose this scope into dependency-ordered milestones and define measurable acceptance criteria for each capability and for cross-component integration. Experimental or highly speculative capabilities may be staged for later releases, but scope reductions to this approved baseline require explicit owner approval. A complete, integrated and tested first release is the target; individual capabilities must not be treated as complete merely because a UI placeholder or disconnected prototype exists.
+
+
+## Implementation Planning — Owner-Reported Development Hardware
+
+The owner reports the primary development/target machine is an ASUS TUF A15 laptop with:
+- CPU: AMD Ryzen 7 170 (exact model string as reported; verify the precise CPU model during the hardware audit).
+- System memory: 16 GB RAM.
+- GPU: NVIDIA GeForce RTX 3050 laptop GPU, reported with 4 GB VRAM.
+- Operating system target: CachyOS/Linux.
+
+These are owner-reported specifications, not yet independently verified. The first environment-audit task must collect exact CPU/GPU model identifiers, available RAM/VRAM, driver and CUDA/Vulkan support, storage capacity/free space, kernel and desktop/compositor details, thermals/power constraints, and current CachyOS configuration. Architecture and model recommendations must be sized conservatively for a 16 GB RAM / 4 GB VRAM laptop, preserve responsiveness and thermal headroom, and distinguish hardware facts from assumptions. Do not assume large local models or high-concurrency workloads will fit; benchmark candidate configurations on the actual machine before selection.
