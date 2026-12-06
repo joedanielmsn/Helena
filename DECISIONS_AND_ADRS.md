@@ -63,8 +63,8 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-001 | Project licensing and contribution provenance | D-025 selected direction; complete exact dependency/asset audit before shipping |
 | ADR-002 | Core/runtime/language/toolchain | D-015, D-016, D-018, D-038 selected |
 | ADR-003 | Qt desktop shell | D-032 selected direction; Qt/GTK4 target prototype pending |
-| ADR-004 | Holographic renderer | D-022 selected direction; Godot target prototype pending |
-| ADR-005 | Local inference and coordinator model | D-019 selected; D-028 model benchmark pending |
+| ADR-004 | Holographic renderer | D-022 and D-047 selected directions; Godot Mobile/Compatibility target prototype pending |
+| ADR-005 | Local inference and coordinator model | D-019 and D-046 selected; D-028 model benchmark pending |
 | ADR-006 | Speech and audio | D-021, D-029, D-031, D-042, D-049 selected; exact voice assets and target tests pending |
 | ADR-007 | Memory and Obsidian integration | D-020, D-030, D-048 selected; recall/rebuild evaluation pending; Obsidian optional |
 | ADR-008 | IPC and schema governance | D-017, D-036 selected |
