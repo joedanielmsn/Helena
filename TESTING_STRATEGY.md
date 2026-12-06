@@ -345,3 +345,10 @@ Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract.
 - Verify only Play/Pause/Next/Previous/optional seek are exposed; OpenUri, Quit and playlist modification are unavailable.
 - Verify player disappearance, malformed metadata, unsupported methods and D-Bus errors fail gracefully.
 - Verify listening metadata is not persisted or disclosed to remote models by default.
+
+
+## Quick-notes widget tests
+- Verify quick notes are local-only, searchable, editable and deletable.
+- Verify expiry and recovery behaviour; no hidden copies remain in indexes/caches after deletion.
+- Verify quick notes are not automatically promoted to semantic memory or sent to external models.
+- Verify explicit promotion records provenance and sensitivity and becomes subject to memory correction/deletion propagation.
