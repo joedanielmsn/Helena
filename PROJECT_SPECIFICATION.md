@@ -1810,3 +1810,24 @@ The owner may bring implementation reports, diffs, issues, logs and test results
 ## Implementation Planning — First Release Scope
 
 The owner prefers a fairly complete, feature-rich first release rather than a minimal proof-of-concept or narrowly scoped MVP. The implementation roadmap should therefore plan for a broad, coherent first release covering the major agreed Helena Desktop capabilities. However, delivery must remain staged internally: build a stable foundation first, then integrate capabilities in dependency order, with continuous working builds and test gates. Do not defer architecture, security, privacy, memory, voice, holographic presence or core desktop interaction until after the first release if they are part of the agreed first-release scope. Distinguish first-release essentials from later expansions and experimental capabilities; do not promise every aspirational future feature in the initial release. Any scope trade-offs must be explicit, justified and owner-approved rather than silently dropping requirements.
+
+
+## Implementation Planning — Helena Desktop 1.0 Baseline Scope
+
+The owner approves the proposed feature-rich Helena Desktop 1.0 baseline. The first release should target a coherent, integrated implementation of:
+- Holographic desktop presence.
+- Text and voice conversations.
+- Local central coordinator with online model orchestration.
+- Persistent hybrid memory and Obsidian integration.
+- Tool and skill system.
+- Browser, terminal and file interaction.
+- AI-agent delegation.
+- Personal Projects Dashboard.
+- Astral Studio.
+- Desktop awareness and configurable, permission-controlled sensors.
+- Security Centre and granular permissions.
+- Settings, notifications and customisation.
+- Backup, recovery and update systems.
+- Plugin and extension foundations.
+
+The implementation plan must decompose this scope into dependency-ordered milestones and define measurable acceptance criteria for each capability and for cross-component integration. Experimental or highly speculative capabilities may be staged for later releases, but scope reductions to this approved baseline require explicit owner approval. A complete, integrated and tested first release is the target; individual capabilities must not be treated as complete merely because a UI placeholder or disconnected prototype exists.
