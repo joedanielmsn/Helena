@@ -141,3 +141,14 @@ Select Godot 4 as the leading renderer for Helena's separate 3D hologram process
 Use JSON-RPC 2.0 over an authenticated loopback WebSocket endpoint for Godot-to-Rust gateway communication. Bind only to loopback, use an ephemeral port and per-launch random capability token, validate every message, enforce payload/concurrency limits, and expose no remotely reachable listener. Qt continues to use QLocalSocket. Renderer restart must not interrupt core conversation; on reconnect, request a fresh presentation snapshot.
 
 Godot is MIT-licensed, but its bundled third-party components and all character assets, models, animations, textures, fonts and audio require separate notices/licence review. Bevy remains a possible future replacement; custom Vulkan is rejected as unnecessary for 1.0. ADR-004 remains conditional on transparent overlay, compositor, click-through, multi-monitor, performance, recovery, IPC and accessibility tests on the actual CachyOS/NVIDIA setup.
+## Plugin and tool sandbox decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-023 | Layered plugin isolation: Wasmtime/WASM preferred; Bubblewrap + Landlock (+ reviewed seccomp) for native/Python workers; systemd for lifecycle/resources, not sole sandbox | Selected architecture; implementation validation pending |
+
+### D-023 rationale and boundaries
+The Rust permission engine remains the sole authority. Prefer Wasmtime and a small versioned capability-based host API for new third-party plugins. Do not expose ambient filesystem, network, process, credential, desktop-session or sensor access. Apply bounded execution/memory/output/concurrency budgets.
+
+Native/Python plugins run out-of-process in Bubblewrap namespaces with minimal read-only runtime, task-scoped writable workspace, no home/session-bus/display access by default, and network disabled by default. Add Landlock where supported and reviewed seccomp filters where available. Probe and verify effective restrictions; if required isolation cannot be established, refuse untrusted execution rather than silently running unsandboxed. systemd user services may manage lifecycle/restarts/cgroups, but systemd documentation notes limitations for some sandbox features in user services; it is not the sole security boundary.
+
+All network use is brokered and destination-scoped; credentials remain in trusted connectors. File access is narrowly scoped and path-validated. Plugin signatures prove provenance/integrity, not safety. Install, enable, permission grant and update are separate operations. Plugins cannot load into the Rust core process. Prototype exact runtime/ABI, kernel support and sandbox profiles on CachyOS before release.
