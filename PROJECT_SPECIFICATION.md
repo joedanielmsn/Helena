@@ -1287,3 +1287,7 @@ The Helena Desktop home screen should provide a personalised overview featuring:
 - A concise activity timeline showing meaningful changes since the user's last visit.
 
 The home screen should be configurable and avoid overwhelming the user with low-priority information. Helena may propose and make low-risk, reversible improvements to its organisation and presentation over time, while respecting user preferences and saved layouts. It should distinguish completed work from ongoing activity and clearly identify information that depends on external integrations or permissions.
+
+## Single-user desktop model
+
+Helena Desktop is designed as a single-user application for its owner. It will not provide multi-user profiles, shared personal environments or a guest mode as part of the planned product. Personal memories, accounts, settings, permissions and workspace data belong to the single owner and should remain protected. If another person is present, Helena follows the established social-awareness rule and waits for the owner to introduce her; this does not create a separate guest account or grant access to the owner's private information.
