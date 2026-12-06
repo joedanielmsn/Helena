@@ -20,9 +20,9 @@
 | §1 Identity and experience | P3-08..P3-09, P4-06, P6-07..P6-08 | Character Bible behaviour and presentation evaluations; consistent identity across text, voice and hologram |
 | §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
 | §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
-| §4 Listening and interaction | P0-07, P4-15..P4-19, P4-22, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
-| §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-22, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
-| §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22, P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
+| §4 Listening and interaction | P0-07, P4-15..P4-19, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
+| §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-23, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
+| §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
 | §7 Privacy, memory and local-first operation | P2-03, P2-09, P2-13, P2-15, P2-17, P4-09..P4-14, P5-10, P7-04, P7-12 | Permission, retention, deletion, external-disclosure, export, backup and restore evidence |
 | §8 Operating-system direction | Helena OS is post-1.0; Desktop OS integration: P5-08, P7-06 | Desktop uses standard integration and remains independently installable; no OS respin before separate approval |
 | §9 Engineering principles | P1-01..P1-12, P2-01..P2-16, P7-01..P7-10 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
@@ -34,7 +34,7 @@
 |---|---|
 | Independent judgement, disagreement and honest uncertainty | P4-06..P4-08 |
 | Curiosity, sharing discoveries and evolving interests | P4-06, P6-05, P6-07 |
-| Humour, contextual tone and emotional continuity | P3-09, P4-06, P4-16, P4-22 |
+| Humour, contextual tone and emotional continuity | P3-09, P4-06, P4-16, P4-23 |
 | Memory capture, retention, review and evolving categories | P4-09..P4-14 |
 | Memory retrieval, temporal/associative links and supersession | P4-10..P4-13 |
 | Independent learning, knowledge map and learning verification | P6-05, P6-07, P6-09 |
@@ -166,16 +166,16 @@
 
 | Character Bible section | Implementation mapping |
 |---|---|
-| §1 Core identity | P4-06, P6-07..P6-08 |
+| §1 Core identity | P4-06, P4-23, P6-07..P6-08 |
 | §2 Visual identity and astral form | P3-08 |
 | §3 Desktop presence and physicality | P3-04, P3-07..P3-09 |
 | §4 Interaction reactions | P3-09, P4-16 |
-| §5 Temperament and conversational style | P4-06, P3-09 |
+| §5 Temperament and conversational style | P4-06, P4-23, P3-09 |
 | §5.1 Speaking animation and gesture | P3-09, P4-16 |
 | §5.2 Contextual idle behaviour | P3-09 |
 | §5.3 Voice identity and delivery | P4-16 |
 | §6 Evolving interests, preferences and goals | P6-07..P6-08 |
-| §7 Emotional expression and continuity | P3-09, P4-06, P4-16 |
+| §7 Emotional expression and continuity | P3-09, P4-06, P4-16, P4-23 |
 | §8 Humour, playfulness and spontaneity | P4-06 |
 | §9 Opinions and disagreement | P4-06..P4-08 |
 | §10 Relationship with user's world | P4-09..P4-14, P6-07 |
@@ -223,5 +223,5 @@ The following items remain in the exploratory portion of FEATURE_LIST.md and are
 - D-045 / P6-13..P6-14: OAuth/OIDC account connector lifecycle with separate capability grants.
 - P2-17 / P7-12: encrypted backup/restore and portable import/export.
 - P3-13..P3-14: system tray lifecycle and extensible widget host.
-- P4-22: personality/behaviour runtime and Character Bible evaluation.
+- P4-22: local coordinator model benchmark; P4-23: personality/behaviour runtime and Character Bible evaluation.
 - P5-17: time-zone-aware local scheduling and reminders.
