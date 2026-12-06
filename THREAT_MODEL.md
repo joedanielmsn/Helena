@@ -9,7 +9,7 @@
 
 ## 1. Purpose and scope
 
-This threat model defines the security and privacy boundaries for Helena Desktop 1.0 on CachyOS/Linux. Helena can observe selected desktop/sensor context, retain local memory, use local and remote AI models, operate tools, run plugins and communicate with external services. These capabilities create meaningful risks if trust boundaries are unclear.
+This threat model defines the security and privacy boundaries for Helena Desktop 1.0 on Windows 11 x64. Helena can observe selected desktop/sensor context, retain local memory, use local and remote AI models, operate tools, run plugins and communicate with external services. These capabilities create meaningful risks if trust boundaries are unclear.
 
 This is a design contract, not a claim that the application is already secure. Every control must be implemented and tested before release. Helena OS, room-scale mapping, continuous physical-activity recognition, familiar-person identification and autonomous public social activity are outside the default 1.0 scope or separately gated.
 
@@ -102,7 +102,7 @@ Importance never overrides sensitivity. Redaction does not automatically make a 
 - An external provider may retain or process data according to its current terms. Helena cannot guarantee provider-side deletion unless the provider offers and confirms it.
 - A model can produce incorrect or misleading output. Model confidence or agreement between models is not proof.
 - Sensor-derived presence, gesture, sound and environmental labels are estimates, not certainty about a person's identity, feelings, health or intent.
-- OS portals, compositor behaviour, GPU drivers and sandbox features vary by CachyOS/kernel/desktop version and must be validated on the target system.
+- Windows capture consent, UIA provider coverage, DWM behavior, GPU drivers and worker sandbox profiles vary by Windows build and must be validated on the target system.
 - Loss of backup decryption material may make encrypted backups unrecoverable; key recovery and user education are required.
 - Signatures, scans and community reputation reduce supply-chain risk but do not guarantee safety.
 
