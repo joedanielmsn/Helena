@@ -160,6 +160,8 @@ Deliver:
 - Godot renderer process, scene, rig, animation-state API and Rust supervision.
 - Renderer-to-Rust authenticated loopback bridge and reconnect.
 - Reduced-motion, keyboard navigation, scaling, contrast and screen-reader support.
+- Localisation framework, locale selection and translation extraction.
+- Keyboard-first command palette and persisted custom panel/workspace layouts.
 
 **Gate G3:** Main shell and renderer run independently; renderer crash does not crash core/conversation; reconnect and window behaviour pass; UI has no placeholder-only critical flows.
 
@@ -176,6 +178,8 @@ Deliver:
 - Memory review, correction, supersession, retention, export and delete.
 - CPAL audio input/output, sherpa-onnx VAD/ASR/TTS workers, turn-taking, interruption and playback cancellation.
 - User-selectable voice profile and lip-sync/animation state integration.
+- Separate opt-in ambient sound classification using YAMNet ONNX/ONNX Runtime CPU.
+- Configurable wake-key and optional local wake-word activation with visible listening state.
 
 **Gate G4:** Coordinator cannot override permissions or spending policy; memory retrieval meets the curated evaluation set; memory deletion propagates to derived indexes; voice meets measured latency/quality targets; no raw audio retained by default.
 
@@ -183,6 +187,9 @@ Deliver:
 
 Deliver:
 - XDG ScreenCast/PipeWire capture with visible session state and revocation.
+- XDG Camera portal + PipeWire camera capture with separate permission and visible indicator.
+- MediaPipe Holistic local landmarks for coarse person presence, posture and gestures; no identity inference by default.
+- Social introduction flow: wait for owner introduction; no autonomous guest identification or greeting.
 - AT-SPI semantic UI access and XDG RemoteDesktop/EIS input control.
 - Separate clipboard capability.
 - Scoped file operations using cap-std.
@@ -207,6 +214,7 @@ Deliver:
 - Astral Studio for original creative work with provenance/versioning and private-by-default storage.
 - Controlled autonomous learning/experiments in isolated workspaces with tests and rollback.
 - Approved account/service connectors and communication integrations with scoped credentials and explicit send/publish approval.
+- Optional familiar-person recognition remains disabled until a separate ADR, informed consent and privacy review are approved.
 
 **Gate G6:** Plugin and agent isolation passes adversarial tests; no plugin can grant itself permissions, access secrets or change spend policy; autonomous changes remain isolated and reversible; external communication is transparent and approved.
 
@@ -220,7 +228,8 @@ Deliver:
 - PKGBUILD, clean install/uninstall, upgrade/downgrade/rollback.
 - SBOM, licence notices, model/asset provenance and GitHub artifact attestations.
 - Offline/degraded-mode verification.
-- User guide, setup wizard, troubleshooting, developer docs and release notes.
+- First-run installer/setup wizard for compatibility, components, model/voice selection, permissions and self-test.
+- User guide, troubleshooting, developer docs and release notes.
 - Stable and Experimental channel process.
 
 **Gate G7:** Every 1.0 requirement is implemented or has an owner-approved documented exception; all critical tests pass; no unresolved critical security/privacy/licence issue; install/upgrade/rollback verified; owner signs off.
