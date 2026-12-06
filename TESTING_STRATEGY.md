@@ -222,3 +222,13 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Compare YAMNet ONNX outputs with the reference model on a curated audio set; verify conversion provenance and class-map licence.
 - Test ambient sound permission independently from speech permission; verify raw audio is discarded and classifier uncertainty is surfaced.
 - Verify sound labels cannot independently trigger consequential actions.
+
+
+## Online provider eligibility and zero-spend tests
+- Test provider manifests for missing, stale, contradictory and changed terms; every such case must deny before network transmission.
+- Test minimum account age, application-audience restrictions, geographic restrictions and model-specific terms independently.
+- Verify the current blocked provider set cannot be configured or called in this project configuration.
+- Verify an adult-owned credential, proxy, alternate endpoint or model alias cannot bypass an application-audience restriction.
+- Test free-tier expiry, quota exhaustion, hidden metered tools, search/grounding charges, billing-linked projects, auto-recharge and paid fallback; all must fail closed.
+- Verify provider data-use labels are surfaced before disclosure and sensitive/confidential/personal data is blocked where training/review terms permit use.
+- Confirm all remote requests pass through the Rust Model Gateway and that Python workers/plugins cannot call unregistered providers directly.
