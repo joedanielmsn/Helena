@@ -1030,3 +1030,18 @@ Help should be discoverable and understandable without requiring the owner to se
 - Use fault isolation so a failing optional component does not unnecessarily bring down core functionality.
 - Make dependencies, data flows, resource use and permissions explicit.
 - Support modular expansion toward Helena OS without coupling the core application to one desktop environment.
+
+
+## AI Model Orchestration Engine
+- Use one primary local model as Helena's central/default intelligence, with online models available through a replaceable provider ecosystem.
+- Select models automatically according to task requirements, capabilities, reliability, latency, availability and privacy constraints.
+- Track model capabilities, performance, reliability, limitations, provider status and supported context sizes.
+- Decompose complex tasks and use parallel reasoning or specialist models when it materially improves results.
+- Support independent critique, comparison and synthesis of model outputs.
+- Fall back to suitable alternatives when a model or provider is unavailable or unreliable.
+- Prefer local processing for private or sensitive information; external disclosure requires appropriate permission.
+- Manage context across providers while respecting context limits and minimising unnecessary disclosure.
+- Evaluate model responses against evidence, task requirements and known limitations; do not use majority vote as a substitute for reasoning.
+- Track usage, free quotas, rate limits, latency, resource use and provider availability.
+- Maintain an evolving, replaceable registry of available models and providers.
+- Enforce the zero-spend rule: no paid API calls, subscriptions, purchases or chargeable usage without explicit owner approval; respect free-tier terms and quotas.
