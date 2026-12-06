@@ -273,3 +273,10 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Spawn processes with explicit executable + argv; do not interpolate model output into shell strings.
 - Run commands in Bubblewrap task sandboxes with cap-std file capabilities, sanitised environment, bounded output/time/resources and cancellation.
 - Never invoke sudo automatically or modify system packages/protected files without explicit approval.
+## Camera and ambient-audio standards
+- Acquire Linux camera access through the XDG Camera portal and authorised PipeWire remote; never bypass consent with direct V4L2 access.
+- Camera and ambient-sound recognition are separate opt-in capabilities with visible indicators and immediate revocation.
+- Process bounded/downsampled frames locally; do not retain raw frames/video by default.
+- Treat face/pose/hand landmarks as uncertain observations; do not infer identity, health, emotion or intent as facts.
+- Do not profile strangers. Familiar-person recognition stays disabled until a separate consent/privacy approval.
+- Ambient sound event classification must not be used as the sole basis for consequential actions; discard raw audio by default.
