@@ -50,6 +50,9 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-042 | YAMNet ONNX + ONNX Runtime CPU for opt-in ambient sound classification | Selected direction; model/provenance validation pending |
 | D-043 | Dated provider eligibility/data-use manifests; fail-closed age, audience, region, pricing and privacy policy | Confirmed; compliant provider allowlist pending review |
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
+| D-045 | OAuth Authorization Code + PKCE S256 via system browser; scoped/revocable connector grants | Selected architecture; connector-specific reviews pending |
+| D-046 | llama.cpp/llama-server as supervised local inference runtime; Rust retains all policy authority | Selected; target performance and security validation pending |
+| D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -413,3 +416,15 @@ Research references:
 - OpenID Connect Core 1.0: https://openid.net/specs/openid-connect-core-1_0.html
 - Rust oauth2: https://docs.rs/oauth2/latest/oauth2/
 - Rust openidconnect: https://docs.rs/openidconnect/latest/openidconnect/
+
+
+## D-046: Local inference runtime and model boundary
+- Status: Accepted direction; target-machine validation pending
+- Date: 2026-12-06
+- Decision: Use upstream llama.cpp/llama-server with GGUF as the initial local inference engine. Rust owns lifecycle, model selection, resource limits, cancellation, health and the sole Model Gateway.
+- Rationale: llama.cpp supports quantised GGUF, CPU/GPU inference, an OpenAI-compatible server API, schema-constrained JSON and tool use.
+- Security boundary: Treat llama-server and model outputs as untrusted. Bind loopback only; do not expose its web UI or API to the LAN. The inference subprocess receives no credentials or direct tool permissions. Rust validates every output and independently authorises every proposed tool call. The model cannot write memory, change permissions, select remote providers or spend money.
+- Resource profile: Begin at 4K context, one generation at a time, bounded prompt/batch sizes and adaptive partial GPU offload. Reserve capacity for Qt, Godot, audio and the OS. CPU fallback must work. No automatic model download, hot-swap or active-model change without owner approval.
+- Initial model benchmark: IBM Granite 4.2 3B GGUF Q4_K_M (published file approximately 2.24 GB) is the primary candidate; Qwen3.5 2B remains a smaller comparison candidate. Neither is a production selection. Evaluate tool-call accuracy, structured output, task planning, permission compliance, multilingual performance, latency, RAM/VRAM, thermal behaviour and long-run stability on the actual laptop.
+- Reversal: Keep the Model Gateway API stable and replace llama.cpp only through a new ADR backed by target-hardware and compatibility evidence.
+- Sources: https://github.com/ggml-org/llama.cpp/tree/master/tools/server ; https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md ; https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF ; https://huggingface.co/ibm-granite/granite-4.2-3b
