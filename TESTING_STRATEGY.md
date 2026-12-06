@@ -232,3 +232,14 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test free-tier expiry, quota exhaustion, hidden metered tools, search/grounding charges, billing-linked projects, auto-recharge and paid fallback; all must fail closed.
 - Verify provider data-use labels are surfaced before disclosure and sensitive/confidential/personal data is blocked where training/review terms permit use.
 - Confirm all remote requests pass through the Rust Model Gateway and that Python workers/plugins cannot call unregistered providers directly.
+
+
+## OAuth and account connector tests
+- Verify authorization uses the system browser and never an embedded WebView.
+- Test PKCE S256, single-use state, issuer binding, callback path/port validation, replay rejection and immediate loopback listener shutdown.
+- Test malformed callbacks, mix-up attempts, open redirects, unexpected issuers, invalid ID-token signatures/issuer/audience/nonce/expiry and TLS failures.
+- Verify token and refresh-token data never appears in logs, QML state, plugin environments, crash reports or model context.
+- Test minimal-scope enforcement, refresh-token rotation, provider revocation, local disconnect and cancellation of refresh jobs.
+- Verify unknown or age/audience-incompatible connectors remain disabled under D-043.
+- Verify read-only grants cannot invoke write/send/publish actions; consequential external actions pause for point-of-action confirmation.
+- Verify no connector can create external accounts or social profiles autonomously in Desktop 1.0.
