@@ -55,7 +55,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 | D-045 | OAuth Authorization Code + PKCE S256 via system browser; scoped/revocable connector grants | Selected architecture; connector-specific reviews pending |
 | D-046 | llama.cpp/llama-server as supervised local inference runtime; Rust retains all policy authority | Selected; target performance and security validation pending |
-| D-047 | Godot Mobile renderer initial hologram profile; Compatibility fallback; Forward+ only if justified | Selected starting profile; CachyOS/compositor and resource prototype pending |
+| D-047 | Godot Mobile renderer initial hologram profile; Compatibility fallback; Forward+ only if justified | Selected starting profile; Windows 11 overlay/compositor and resource prototype pending |
 | D-048 | Markdown canonical memory + SQLite FTS5/BM25 and exact local vector ranking; RRF hybrid retrieval; no vector DB/extension by default | Selected direction; recall/rebuild evaluation pending |
 | D-049 | sherpa-onnx audio stack; Kokoro multilingual TTS primary benchmark, English Kokoro comparison, Matcha alternative; voice assets individually licensed | Selected direction; pronunciation/voice and target tests pending |
 | D-050 | SQLx-executed SQLite VACUUM INTO snapshots; age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto validation pending |
@@ -111,7 +111,7 @@ The selected directions are recorded in D-015 through D-050. A validation-pendin
 
 Qt licensing is module-specific. GPLv3-only Qt modules may fit the intended copyleft direction, but the exact module set and all transitive dependencies must be audited. Do not assume all Qt modules share one licence.
 
-Before accepting ADR-003, run a small prototype on the actual CachyOS session/compositor and NVIDIA driver. Validate transparent alpha windows, always-on-top, click-through/input regions, multi-monitor/scaling, animation/GPU use, accessibility, packaging, startup/recovery and exact dependency licences. Compare Qt with at least one alternative. Capture measurements and reproducible evidence.
+Before accepting ADR-003 for Desktop 1.0, run the Windows 11 prototype on the actual target machine and NVIDIA driver. Validate transparent alpha windows, always-on-top, click-through/input regions, multi-monitor/scaling, animation/GPU use, accessibility, packaging, startup/recovery and exact dependency licences. Compare Qt with at least one alternative. Capture measurements and reproducible evidence.
 
 Official research links:
 - Qt Quick/QML: https://doc.qt.io/qt-6/qtquick-index.html
@@ -122,7 +122,7 @@ Official research links:
 
 
 ## Owner decision — 2026-12-06
-The owner approved Qt 6 with Qt Quick/QML as the leading desktop-shell implementation candidate. This approval authorises prototype work and detailed implementation planning around Qt; it does not waive the required CachyOS/NVIDIA/compositor acceptance tests or exact Qt-module/dependency licence audit. Keep ADR-003 open until those checks are evidenced. Retain at least one alternative for comparative prototype testing.
+The owner approved Qt 6 with Qt Quick/QML as the desktop-shell direction. For Windows Desktop 1.0, validate the Windows 11/NVIDIA/window-manager acceptance tests in PLATFORM_WINDOWS.md; the older CachyOS prototype notes apply only to a possible future Linux port or exact Qt-module/dependency licence audit. Keep ADR-003 open until those checks are evidenced. Retain at least one alternative for comparative prototype testing.
 
 
 ## Confirmed owner decisions
@@ -180,7 +180,7 @@ All network use is brokered and destination-scoped; credentials remain in truste
 ## Deployment and release-integrity decision — 2026-12-06
 
 ### D-024 rationale and boundaries
-CachyOS is the first supported target, so use native Arch-compatible packaging rather than making Flatpak or AppImage the primary route. Follow Arch packaging conventions for dependencies, filesystem layout, checksums and source signature verification where available. Keep model weights and voice/assets out of the base package and manage their licences/provenance separately.
+Windows 11 is the first supported target, so use a native Windows installer for Desktop 1.0. Linux packaging is deferred. Follow Arch packaging conventions for dependencies, filesystem layout, checksums and source signature verification where available. Keep model weights and voice/assets out of the base package and manage their licences/provenance separately.
 
 Use GitHub Actions for clean release builds, SBOM generation and GitHub artifact attestations. Verify expected repository/workflow identity and artifact digests. Attestations prove provenance, not security. Initial install and system package changes require explicit user action. Helena may notify and prepare verified updates but must not silently install packages or modify protected OS files. Use package-manager-managed updates and document rollback.
 
@@ -224,7 +224,7 @@ Use fastembed-rs (Apache-2.0) to run ONNX embeddings inside the Rust-owned memor
 ## Audio device I/O decision — 2026-12-06
 
 ### D-031 rationale and boundaries
-Use CPAL as the cross-platform audio input/output abstraction. On CachyOS enable its native PipeWire backend and prefer PipeWire, then PulseAudio, then ALSA fallback. CPAL 0.18 adds native PipeWire and PulseAudio backends. Keep audio callbacks real-time safe and minimal; transfer samples through bounded preallocated buffers to worker threads. Never run inference, blocking I/O, network requests or heavy processing in the callback. Device availability is not microphone permission; Rust's permission/audio state machine owns consent and visible indicators. Test device changes, suspend/resume, formats, latency and fallbacks.
+Use CPAL as the cross-platform audio input/output abstraction. On Windows validate CPAL's WASAPI backend and device lifecycle; Linux audio backends are future-port concerns. CPAL 0.18 adds native PipeWire and PulseAudio backends. Keep audio callbacks real-time safe and minimal; transfer samples through bounded preallocated buffers to worker threads. Never run inference, blocking I/O, network requests or heavy processing in the callback. Device availability is not microphone permission; Rust's permission/audio state machine owns consent and visible indicators. Test device changes, suspend/resume, formats, latency and fallbacks.
 ## Qt desktop shell implementation direction — 2026-12-06
 
 ### D-032 rationale and boundaries
@@ -262,8 +262,8 @@ Run cargo-deny for Rust licences/advisories/bans/sources and pip-audit for Pytho
 ## Python worker runtime decision — 2026-12-06
 
 ### D-038 rationale and boundaries
-Use CPython 3.14 GIL-enabled because published Linux x86-64 wheels are available for grpcio and sherpa-onnx, and Pydantic/uv support the baseline. Pin the patch version and lock dependencies with uv. Use asyncio/grpc.aio for internal workers and Pydantic 2.x for payload validation. Protobuf remains the cross-language contract. Do not add FastAPI for internal APIs already served by gRPC. Do not use free-threaded Python by default. Keep worker process count small and isolate native speech/ML workloads where appropriate. PydanticAI is optional experimental tooling only; it cannot own provider routing, permissions or spend policy.
-## Linux desktop awareness and control decision — 2026-12-06
+Use CPython 3.14 GIL-enabled because published Windows x86-64 wheels are available for grpcio and sherpa-onnx, and Pydantic/uv support the baseline. Pin the patch version and lock dependencies with uv. Use asyncio/grpc.aio for internal workers and Pydantic 2.x for payload validation. Protobuf remains the cross-language contract. Do not add FastAPI for internal APIs already served by gRPC. Do not use free-threaded Python by default. Keep worker process count small and isolate native speech/ML workloads where appropriate. PydanticAI is optional experimental tooling only; it cannot own provider routing, permissions or spend policy.
+## Historical Linux desktop awareness and control research — future port only
 
 ### D-039 rationale and boundaries
 Prefer standard desktop permission/accessibility systems. Screen capture uses XDG ScreenCast and PipeWire with a user-authorised session, visible indicator, selected sources, opt-in persistence and immediate revocation. Semantic UI access uses AT-SPI via Rust `atspi`; prefer accessible names/roles/actions over screenshots. Input uses XDG RemoteDesktop and EIS, with user authorisation; viewing and input control are separate capabilities. Clipboard is separately authorised.
