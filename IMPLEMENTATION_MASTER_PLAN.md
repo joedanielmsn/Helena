@@ -18,9 +18,10 @@ Read and follow these files in order:
 9. PLUGIN_SYSTEM_SPEC.md — plugin runtimes, manifest, lifecycle, sandbox, trust and SDK requirements.
 10. DATA_RETENTION_POLICY.md — defaults for conversation history, memory, sensors, logs, backups and deletion propagation.
 11. AGENT_ORCHESTRATION_SPEC.md — coordinator authority, worker routing, privacy, evidence, delegation and recovery.
-12. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
-13. CODING_STANDARDS.md — mandatory engineering rules.
-14. TESTING_STRATEGY.md — required verification.
+12. LICENSING_POLICY.md — code, documentation, dependency, model, asset and contributor licensing rules.
+13. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
+14. CODING_STANDARDS.md — mandatory engineering rules.
+15. TESTING_STRATEGY.md — required verification.
 
 Product requirements are not optional suggestions. Do not reduce the approved feature baseline, replace features with placeholders, or reinterpret Helena as a generic chatbot. If documents conflict, stop the affected task and report the exact conflict; do not guess.
 
