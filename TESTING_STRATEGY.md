@@ -129,3 +129,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test voice selection persistence, audio chunking, prosody, barge-in, cancellation, echo handling and playback queue recovery.
 - Audit model/voice archive file lists, hashes, licence texts and eSpeak NG dependency/data notices before downloading or distributing.
 - Verify visible microphone indicators, permission revocation, short-lived buffers, no raw-audio retention by default, and speaker identification disabled by default.
+## Memory embedding and hybrid retrieval tests
+- Validate multilingual-e5-small query/passage prefixes, normalization, 384-dimension output and 512-token truncation boundaries.
+- Build a curated retrieval set covering paraphrases, exact names, dates, temporal references, multilingual queries and ambiguous memories.
+- Compare lexical FTS5/BM25, semantic similarity and hybrid retrieval; track recall@k, precision@k and ranking quality.
+- Test chunking/overlap, model-version changes, re-embedding, stale-vector detection and full index rebuild from Markdown.
+- Verify corrections, supersession and deletion remove all derived embeddings and cached results.
+- Measure batch embedding CPU/RAM/latency and ensure background embedding does not block foreground interactions.
