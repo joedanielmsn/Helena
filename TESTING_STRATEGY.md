@@ -204,3 +204,12 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify vision fallback only runs during an approved ScreenCast session and marks uncertainty.
 - Test cap-std directory boundaries, path traversal, symlink escapes, revoked capabilities and file-type changes.
 - Validate on CachyOS KDE Wayland and X11 fallback; verify graceful degradation on unsupported compositors.
+## Browser and terminal isolation tests
+- Verify Playwright always uses Helena's dedicated profile and cannot access the user's default browser profile/cookies.
+- Verify unauthenticated contexts are ephemeral and authenticated persistence is disabled if OS keyring encryption is unavailable.
+- Test browser redirects, local/private IP blocking, file URL blocking, DNS rebinding/SSRF protections and untrusted prompt-injection content.
+- Verify downloads stay in task workspaces and are never executed automatically.
+- Verify consequential browser submissions are paused for point-of-action confirmation.
+- Test process argv handling against shell injection, path traversal, environment leakage and oversized output.
+- Verify Bubblewrap filesystem/network isolation, task workspace scoping, timeout/cancellation, process/resource limits and refusal when sandbox setup fails.
+- Verify no automatic sudo, package-manager or protected-system modifications.
