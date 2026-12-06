@@ -244,6 +244,7 @@ The following explicit tasks close gaps found between the feature inventory and 
 - P4-23: coherent personality/behaviour runtime evaluated against CHARACTER_BIBLE.md.
 - P5-17: local time-zone-aware scheduling and reminders, independent of calendar sync.
 - P7-12: documented portable import/export with secrets excluded by default.
+- P7-13: public-release IP/brand review and complete character/voice asset provenance.
 
 These are part of the Desktop 1.0 scope. Physical-room mapping, continuous activity recognition, familiar-person/speaker identification and public social identity remain separately gated or deferred as recorded in REQUIREMENTS_TRACEABILITY.md.
 
