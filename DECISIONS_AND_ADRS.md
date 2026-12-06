@@ -172,3 +172,12 @@ Launch through user-controlled desktop autostart; supervise background component
 The owner prefers copyleft. Use GPL-3.0-or-later for Helena application code. This works with Qt modules used under LGPLv3 or GPLv3, but not automatically with GPLv2-only components; audit the exact Qt module and dependency licence choices. Use CC BY-SA 4.0 for project documentation. Original shipped creative assets may use CC BY-SA 4.0 only where the contributor has rights and explicitly agrees. Never apply project licences to user-generated/private content or third-party models/assets by default.
 
 Contributors retain copyright; no assignment or CLA. Keep provenance and licence declarations for all contributions. Do not require DCO sign-offs until a privacy-conscious process is defined, because DCO 1.1 states public contribution records, including submitted personal information, may be retained indefinitely. Use SPDX identifiers and a complete licence inventory/SBOM. Do not ship unclear-provenance assets. Final licence files follow the repository and dependency audit. This is an engineering recommendation, not legal advice.
+## Credential vault and backup encryption decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-026 | Linux credentials via freedesktop Secret Service (KWallet-compatible), Rust keyring abstraction; encrypted backups use age format | Selected direction; CachyOS validation pending |
+
+### D-026 rationale and boundaries
+Use the freedesktop Secret Service API on Linux, with KDE KWallet compatibility on the target desktop, accessed through the Rust `keyring` crate after version/licence review. Future Windows/macOS implementations use native credential-store backends. No plaintext fallback if the credential service is missing or locked. Secrets stay in trusted core/provider connectors; plugins and general workers use brokered operations only. Never log secrets or decrypted private content.
+
+Use restrictive XDG data/config/state directory permissions. Do not claim this protects against malicious processes already running as the same user. Use age format for encrypted backup archives with user-controlled passphrase or recipient encryption; never store the only recovery key in the same backup. The Rust age crate is documented as pre-1.0/beta, so its use as a core dependency is not approved without further maturity review; choose a vetted compatible implementation or CLI. Test locked keyrings, provider absence, revocation, encrypted backup integrity and restore.
