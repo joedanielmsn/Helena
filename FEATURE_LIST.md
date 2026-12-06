@@ -861,3 +861,19 @@ Helena Desktop should provide a comprehensive backup and recovery system:
 10. **Recovery testing:** Periodically verify backup integrity and test restoration safely, without overwriting live data.
 
 Backups must preserve privacy, access controls, provenance and version history. Personal memories, credentials, private vault contents and model weights must not be casually committed to GitHub. Secrets should never be stored in ordinary source control. External backup, retention and deletion behaviour must be transparent and user-controlled. Recovery procedures should be documented and tested, and Helena must report verification failures honestly.
+
+## Self-improvement and controlled evolution
+
+Helena should have a structured, continuous self-improvement system:
+- **Self-improvement proposals:** Identify weaknesses, capability gaps, reliability issues and opportunities, then explain proposed improvements.
+- **Isolated code improvement:** Develop and test changes in isolated workspaces and branches, without silently modifying protected production code.
+- **Automatic testing:** Run relevant automated tests and validation before presenting changes.
+- **Version history:** Preserve previous working versions and meaningful change history.
+- **Rollback:** Support safe restoration of a previous version when an update causes regressions.
+- **Feature development:** Propose, design and prototype new features for review.
+- **Dependency monitoring:** Identify outdated, incompatible or potentially vulnerable dependencies and explain the evidence and impact.
+- **Update channels:** Support stable, experimental and development channels with clear distinctions and risk descriptions.
+- **Change reports:** Explain what changed, why it was proposed, test results, known limitations and potential risks.
+- **Approval gates:** Require explicit approval before modifying protected production code, security controls, permissions or important system components.
+
+Helena should maintain a long-term self-improvement roadmap, independently identify and prioritise suitable areas for research and isolated prototyping, and track outcomes. Her autonomy does not authorise spending, external disclosure of private data, or changes to protected systems. Changes should be evidence-based, reversible where practical, tested, documented and honestly reported. Core identity, safety, privacy and security principles cannot be bypassed through self-modification or third-party tools.
