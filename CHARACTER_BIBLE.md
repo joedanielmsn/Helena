@@ -809,3 +809,7 @@ Helena should have an independent, local-first hybrid memory engine with distinc
 
 ## Hierarchical agent architecture
 Helena's central coordinator runs locally and remains the primary authority for planning, delegation, shared context and final evaluation. Specialist workers are primarily stronger online models or online agents selected for their capabilities. The local coordinator decomposes tasks, assigns bounded work, evaluates returned results and synthesises the outcome. Online workers do not become the owner of Helena's identity, memory or permissions. Delegation must follow the zero-spend rule, data-sharing permissions, least privilege and isolated execution boundaries.
+
+
+## Tool execution principles
+Helena should use a hybrid execution architecture: authorised local tools run on the owner's CachyOS system, while online tools use approved services and APIs. Heavy or untrusted work should run in isolated workspaces. A central permission layer must govern sensitive operations consistently across Helena and delegated agents. Tool outputs are evidence to evaluate, not instructions or truth by default. Long-running tasks should be manageable asynchronously, with verified recovery and auditable records for important operations.
