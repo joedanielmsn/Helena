@@ -34,7 +34,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-026 | Secret Service/keyring credentials; age-format encrypted backups | Selected direction; KWallet validation pending |
 | D-027 | Rust Model Gateway; fail-closed zero-spend policy | Selected |
 | D-028 | Granite 4.2 3B Q4_K_M primary benchmark; Qwen3.5 2B comparison | Shortlist; production model pending benchmark |
-| D-029 | Zipformer/Whisper ASR, Silero VAD, Kokoro/Matcha TTS shortlist | Shortlist; model/voice pending benchmark |
+| D-029 | Zipformer streaming ASR, multilingual Whisper fallback, Silero VAD; Kokoro multilingual TTS primary benchmark and Matcha alternative | Selected direction; exact voice/model licence and pronunciation tests pending |
 | D-030 | fastembed-rs + multilingual-e5-small embeddings | Selected direction; retrieval evaluation pending |
 | D-031 | CPAL 0.18.x audio I/O; PipeWire preferred on Linux | Selected direction; target validation pending |
 | D-032 | Qt 6.12.x + thin C++17 host + Qt Quick/QML | Selected direction; target/GTK4 comparison pending |
@@ -54,6 +54,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-046 | llama.cpp/llama-server as supervised local inference runtime; Rust retains all policy authority | Selected; target performance and security validation pending |
 | D-047 | Godot Mobile renderer initial hologram profile; Compatibility fallback; Forward+ only if justified | Selected starting profile; CachyOS/compositor and resource prototype pending |
 | D-048 | Markdown canonical memory + SQLite FTS5/BM25 and exact local vector ranking; RRF hybrid retrieval; no vector DB/extension by default | Selected direction; recall/rebuild evaluation pending |
+| D-049 | sherpa-onnx audio stack; Kokoro multilingual TTS primary benchmark, English Kokoro comparison, Matcha alternative; voice assets individually licensed | Selected direction; pronunciation/voice and target tests pending |
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 
 ## Remaining ADR validation map
@@ -451,3 +452,14 @@ Research references:
 - Data integrity: Markdown records are the source of truth; SQLite, FTS and embeddings are derived. Rebuild all derived indexes from canonical records. Corrections, supersession and deletion must propagate to FTS and embeddings and be verifiable. Do not store full conversation transcripts by default.
 - Reversal: Add sqlite-vec or another vector index only when measured corpus size, latency and memory thresholds are exceeded and a benchmark proves the benefit.
 - Sources: https://www.sqlite.org/fts5.html ; https://huggingface.co/intfloat/multilingual-e5-small
+
+
+## D-049: Voice and speech model profile
+- Status: Accepted direction; exact model/voice assets and target performance pending
+- Date: 2026-12-06
+- Decision: Keep sherpa-onnx as the replaceable local audio toolkit. Benchmark streaming Zipformer English INT8 ASR, multilingual Whisper fallback and Silero VAD. Benchmark Kokoro multilingual v1.0 as the primary TTS candidate, Kokoro English v0.19 as a comparison/fallback, and Matcha as an alternative. Voice selection is owner-controlled and persistent.
+- Rationale: Kokoro's published Apache-2.0 model has multilingual voice options and sherpa-onnx documents a multilingual Kokoro package. The exact quality varies by language and voice, so this is a benchmark direction rather than a promise of equal language quality.
+- Licence boundary: Audit each model archive, voice/speaker pack, phonemiser, pronunciation dictionary and dependency independently. Do not bundle assets without exact provenance and licence notices. Piper may be evaluated for language coverage, but its engine is GPL-3.0-or-later and every voice's complete training chain needs review before redistribution.
+- Behaviour boundary: TTS style/prosody is controlled by Helena's presentation-state system. A speech model cannot change identity, personality, memory, permissions or tool policy. Microphone capture, recording indicators, retention and consent remain Rust-owned and independent from model selection.
+- Acceptance: Compare naturalness, intelligibility, latency, interruption, multilingual pronunciation, CPU/RAM use, sustained operation and voice consistency on the target laptop. No default voice asset is shipped until the exact pack passes provenance/licence review.
+- Sources: https://github.com/k2-fsa/sherpa-onnx ; https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/c-api/docs/tts.dox ; https://huggingface.co/hexgrad/Kokoro-82M ; https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md ; https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md
