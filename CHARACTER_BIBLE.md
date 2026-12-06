@@ -817,3 +817,10 @@ Helena should use a hybrid execution architecture: authorised local tools run on
 
 ## Layered core application architecture
 Helena should be organised into clearly separated technical layers so components can evolve and be replaced without destabilising unrelated capabilities. The interface must remain replaceable independently of the intelligence and memory core, supporting future interfaces and Helena OS while preserving one coherent identity and shared policy boundaries.
+
+
+## Open-Source Licensing Philosophy — Copyleft Direction (Confirmed)
+
+The owner has chosen a **copyleft** philosophy for Helena's own source code. The goal is to allow people to inspect, study, modify, fork and redistribute Helena while requiring distributed derivative works to remain open under the same or a compatible copyleft licence, subject to the actual licence terms. This is intended to protect the openness of the community-developed project rather than permit proprietary closed-source derivatives of the covered code.
+
+**GPL-3.0-or-later is the leading candidate to evaluate, not yet the formally selected project licence.** Before adoption, review compatibility with the selected GUI framework and every dependency/module, linking and plugin architecture, distribution method, contributions, assets and model-related materials. Keep the application licence distinct from licences for dependencies, plugins, model weights, datasets, voices, artwork and other assets. Publish clear contribution and third-party notice policies. Do not claim that all content or runtime models are covered by Helena's source-code licence.
