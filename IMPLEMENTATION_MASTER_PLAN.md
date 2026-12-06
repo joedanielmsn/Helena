@@ -16,9 +16,10 @@ Read and follow these files in order:
 7. THREAT_MODEL.md — security/privacy assets, trust boundaries, threat scenarios and required controls.
 8. PERMISSION_CATALOG.md — exact capabilities, scopes, risk levels, defaults and confirmation rules.
 9. PLUGIN_SYSTEM_SPEC.md — plugin runtimes, manifest, lifecycle, sandbox, trust and SDK requirements.
-10. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
-11. CODING_STANDARDS.md — mandatory engineering rules.
-12. TESTING_STRATEGY.md — required verification.
+10. DATA_RETENTION_POLICY.md — defaults for conversation history, memory, sensors, logs, backups and deletion propagation.
+11. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
+12. CODING_STANDARDS.md — mandatory engineering rules.
+13. TESTING_STRATEGY.md — required verification.
 
 Product requirements are not optional suggestions. Do not reduce the approved feature baseline, replace features with placeholders, or reinterpret Helena as a generic chatbot. If documents conflict, stop the affected task and report the exact conflict; do not guess.
 
