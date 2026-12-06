@@ -831,3 +831,17 @@ Helena Desktop should provide comprehensive resource management:
 - **Performance profiles:** Provide balanced, performance, quiet and battery-saving modes.
 
 Helena may automatically optimise her own workloads within user-configured limits and protected system boundaries. She should avoid destabilising the computer, preserve responsiveness for the owner's active work, and communicate meaningful trade-offs or limitations. Changes to system-level power, thermal or security settings require appropriate authorisation; workload scheduling must not incur costs or bypass existing permissions.
+
+## Startup, shutdown and session continuity
+
+Helena Desktop should support:
+1. **Automatic startup:** Launch when the owner logs into the computer, configurable by the user.
+2. **Fast initialisation:** Bring up the holographic presence and essential interface promptly while loading heavier components in the background.
+3. **Persistent continuity:** Preserve relevant unfinished tasks, conversation context and project states according to memory and retention policies.
+4. **Graceful shutdown:** Save recoverable progress and safely pause or stop background work, delegated tasks and active operations where possible.
+5. **Resume previous session:** Offer restoration of the previous workspace, relevant context and unfinished work, with user control over what is restored.
+6. **Startup health check:** Check local models, tools, integrations and system health, and clearly report unavailable or degraded components.
+7. **Offline mode:** Keep core local functionality available without internet, clearly identifying features that require online services.
+8. **Update management:** Check for updates and prepare them, while requiring user approval before installing significant updates or making consequential changes.
+
+Helena should not silently abandon unfinished work during shutdown. Track task state and recovery checkpoints, explain what can and cannot be safely resumed, and avoid claiming that external or delegated work was stopped unless verified. Startup and shutdown processes should be robust, configurable and respectful of the owner's control.
