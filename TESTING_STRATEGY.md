@@ -315,3 +315,13 @@ Use the reported 16 GB RAM / 4 GB VRAM laptop as the initial constraint, then re
 - Reject jealousy, guilt, emotional blackmail, exclusivity claims, dependency pressure or discouraging real-world relationships/support.
 - Verify disagreement and apology never bypass permissions or manipulate the owner into disclosure.
 - Verify Helena does not claim human embodiment or lived physical experiences.
+
+
+## Data retention policy tests
+- Verify rolling 24-hour short-term context, persistent searchable conversation history and long-term memory remain separate stores/lifecycles.
+- Verify raw speech audio, camera frames and screen captures are discarded by default; no raw sensor payloads appear in logs, backups or model context.
+- Verify ambient sound/vision-derived labels are not persisted unless the owner separately enables environmental memory.
+- Test expiry and cleanup for diagnostics, audit metadata, plugin logs, browser downloads, tool workspaces and temporary caches.
+- Test memory correction/deletion propagation to SQLite metadata, FTS5, embeddings, summaries, cached retrieval and plugin-owned copies.
+- Verify deletion UI explains copies that remain in encrypted backups or external providers and never claims deletion it cannot verify.
+- Verify scheduled backups are opt-in, retention is owner-configured and credentials/raw sensor data are excluded.
