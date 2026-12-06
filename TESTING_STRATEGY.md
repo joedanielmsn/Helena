@@ -196,3 +196,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test gRPC async cancellation, deadlines, worker restart and malformed Protobuf/Pydantic payloads.
 - Verify CPU-heavy work does not block event loops and process-worker concurrency is bounded.
 - Verify workers cannot bypass the Rust Model Gateway or retain provider credentials.
+## Linux desktop awareness/control tests
+- Test XDG ScreenCast permission prompts, source selection, PipeWire stream startup, pause/revoke, session end and optional persistence.
+- Test RemoteDesktop device grants and EIS input events; verify no input control exists without explicit grant.
+- Verify screen viewing does not imply input/clipboard/microphone/camera permission.
+- Test AT-SPI enumeration, accessible actions, event updates and applications with missing/incomplete accessibility trees.
+- Verify vision fallback only runs during an approved ScreenCast session and marks uncertainty.
+- Test cap-std directory boundaries, path traversal, symlink escapes, revoked capabilities and file-type changes.
+- Validate on CachyOS KDE Wayland and X11 fallback; verify graceful degradation on unsupported compositors.
