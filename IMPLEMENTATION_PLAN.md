@@ -66,7 +66,7 @@ The first complete product is a desktop application that:
 
 ### 1.2 Later product: Helena OS
 
-After Helena Desktop is stable and independently useful, investigate a CachyOS-based Helena OS. Reuse CachyOS installation and system infrastructure where it makes engineering sense. Do not rebuild an installer or distribution infrastructure without evidence that reuse is unsuitable.
+After Helena Desktop 1.0 is stable and independently useful, any separate Helena OS initiative requires fresh owner approval and platform research. No Linux distribution, OS foundation or installer is preselected.
 
 ### 1.3 Recommended development strategy
 
@@ -1086,7 +1086,7 @@ The application must remain responsive and recoverable when individual subsystem
 
 ### OS success
 
-Helena OS is successful when it provides a coherent Helena-oriented experience on a carefully customized CachyOS foundation, reuses reliable upstream infrastructure where practical, installs and updates reproducibly, supports recovery, and remains a usable operating system even if Helena is disabled or unavailable.
+No Helena OS success criteria are set for Desktop 1.0. If the owner later approves a separate OS project, define its platform, usability, update, security and recovery criteria in a new specification.
 
 ### Final engineering principle
 
