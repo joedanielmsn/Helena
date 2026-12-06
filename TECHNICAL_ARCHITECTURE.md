@@ -87,7 +87,7 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 
 ## Remaining implementation validation gates
 These gates validate the selected architecture; they do not authorise Hermes to independently redesign it:
-1. Qt 6.12.x transparency, window behaviour, accessibility, multi-monitor/DPI and performance on CachyOS/NVIDIA; compare a minimal GTK4 challenger.
+1. Qt 6.12.x transparency, window behavior, accessibility, multi-monitor/DPI and performance on Windows 11/NVIDIA; GTK4 is not a Desktop 1.0 dependency.
 2. Godot 4 overlay, compositor, input passthrough, recovery, multi-monitor and resource use on the same target.
 3. Granite 4.2 3B Q4_K_M and Qwen3.5 2B model quality/resource benchmarks after model-download approval.
 4. sherpa-onnx ASR/VAD/TTS quality, latency, audio device integration and exact asset licence audit.
@@ -233,7 +233,7 @@ References: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers
 
 **Alternatives considered:** Bevy offers a Rust-native engine and animation capabilities, but would couple the renderer more tightly to the Rust ecosystem and require more custom work for desktop-overlay behaviour and authoring workflows. A custom Vulkan renderer would create unnecessary engineering and maintenance burden. Godot is therefore the stronger initial productivity and feature-completeness choice; Bevy remains a future alternative if Godot proves incompatible or too resource-intensive.
 
-**Prototype gate before final ADR-004 acceptance:** On the actual CachyOS desktop session and NVIDIA driver, test per-pixel transparency/alpha edges, always-on-top and workspace behaviour, click-through and interactive hit regions, dragging/positioning, multi-monitor/DPI/hot-plug, animation smoothness, idle and active GPU/CPU/RAM usage, frame pacing, startup/shutdown/crash recovery, IPC reconnection, reduced-motion/accessibility, packaging and licence notices. Compare at least one simple Bevy or native-window challenger only if Godot fails a material requirement. Record exact versions, test project, measurements and logs. Keep renderer failure isolated from conversation and core operation.
+**Prototype gate before final ADR-004 acceptance:** On the actual Windows 11 desktop session and NVIDIA driver, test per-pixel transparency/alpha edges, always-on-top, click-through and interactive hit regions, dragging/positioning, multi-monitor/DPI/hot-plug, animation smoothness, idle and active GPU/CPU/RAM usage, frame pacing, startup/shutdown/crash recovery, IPC reconnection, reduced-motion/accessibility, packaging and licence notices. Compare at least one simple Bevy or native-window challenger only if Godot fails a material requirement. Record exact versions, test project, measurements and logs. Keep renderer failure isolated from conversation and core operation.
 
 Research references:
 - Godot feature list (transparent overlays, polygon mouse passthrough, always-on-top, screen readers): https://docs.godotengine.org/en/stable/about/list_of_features.html
@@ -247,7 +247,7 @@ Research references:
 
 **Preferred community-plugin runtime:** Wasmtime with a deliberately small, versioned WASI/component host API. New portable community plugins should target WebAssembly components rather than load native code into the core process. The host grants explicit capabilities through imported interfaces; do not expose ambient filesystem, network, process, credential, desktop-session or sensor access. Apply execution time/fuel, memory, output-size and concurrency budgets. Pin and update the runtime deliberately; validate component ABI compatibility and licence notices.
 
-**Native/Python worker isolation on CachyOS/Linux:** Execute untrusted native or Python plugins out-of-process. Use Bubblewrap user/mount/PID/IPC/network namespaces where supported, a minimal read-only runtime filesystem, a per-task writable workspace, no home-directory mount, no host session-bus or display socket by default, and network namespace disabled by default. Add Landlock restrictions when supported and seccomp syscall filtering where a reviewed profile is available. Grant only specific read/write paths and device access needed for the declared task. Do not assume a sandbox is effective merely because its launcher succeeded: probe kernel/user-namespace/Landlock/seccomp support and verify the effective restrictions. If the required isolation cannot be established, refuse untrusted plugin execution or offer an explicitly limited safe mode; never silently run it unsandboxed.
+**Historical Linux-port worker isolation design (not the Windows 1.0 implementation):** Execute untrusted native or Python plugins out-of-process. Use Bubblewrap user/mount/PID/IPC/network namespaces where supported, a minimal read-only runtime filesystem, a per-task writable workspace, no home-directory mount, no host session-bus or display socket by default, and network namespace disabled by default. Add Landlock restrictions when supported and seccomp syscall filtering where a reviewed profile is available. Grant only specific read/write paths and device access needed for the declared task. Do not assume a sandbox is effective merely because its launcher succeeded: probe kernel/user-namespace/Landlock/seccomp support and verify the effective restrictions. If the required isolation cannot be established, refuse untrusted plugin execution or offer an explicitly limited safe mode; never silently run it unsandboxed.
 
 **Service lifecycle and resource controls:** Use systemd user services/transient units where appropriate for lifecycle, restart policy and cgroup resource controls, but do not treat systemd user-unit sandbox directives as the sole isolation boundary. systemd documents limitations for some filesystem-namespacing options in per-user services. Bubblewrap/Landlock/WASM remain the relevant execution boundaries. Apply per-plugin CPU, memory, process, file-descriptor, disk, output and wall-clock budgets; terminate runaway workers and preserve diagnostic evidence without capturing secrets.
 
@@ -262,8 +262,8 @@ Research references:
 - Linux Landlock unprivileged restrictions: https://www.kernel.org/doc/html/latest/userspace-api/landlock.html
 - systemd service sandboxing and user-service limitations: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
 
-**Status:** Selected security architecture for 1.0. Exact Wasmtime component ABI, Bubblewrap profiles, Landlock/seccomp availability and CachyOS behaviour must be prototyped and tested before release.
-## CachyOS deployment and release integrity — selected 1.0 direction
+**Status:** Selected security architecture for 1.0. Exact Wasmtime component ABI and Windows AppContainer/restricted-token/Job Object profiles must be prototyped and tested before release.
+## Historical Linux packaging direction — future port only
 **Primary packaging:** Native Arch-compatible PKGBUILD for CachyOS/Linux. Use standard package filesystem locations, explicit runtime/build dependencies, source checksums and upstream signature verification where available. Build in a clean, reproducible environment; pin toolchains and dependencies; generate an SBOM; retain build logs and artifact hashes. Do not bundle model weights, datasets or voice assets into the base package; their size, update cadence and independent licences require separate model/asset management.
 
 **Release provenance:** Use GitHub Actions for CI and release builds. Generate GitHub artifact attestations for distributable binaries/packages and SBOMs, using Sigstore-backed provenance. Consumers and Helena's updater must verify the expected repository/workflow identity and artifact digest before accepting a release. Attestations establish provenance, not absence of vulnerabilities. Do not execute downloaded update payloads before verification.
@@ -272,7 +272,7 @@ Research references:
 
 **Startup/services:** Launch the desktop application through a freedesktop desktop entry/autostart integration controlled by the user. Use systemd user units for supervised background components where useful, scoped to the logged-in desktop session by default. Do not enable user lingering automatically; persistent post-logout services are not needed for the desktop companion. Core and workers shut down cleanly with the session and persist task checkpoints as required.
 
-**Distribution scope:** CachyOS/Arch-compatible native package is the supported 1.0 route. Keep the application architecture portable and document future Windows/macOS adapters, but do not promise untested platforms. Consider AppImage or Flatpak only after the native 1.0 is stable and desktop integration, Qt/Godot runtime, sandbox requirements and update semantics are validated.
+**Distribution scope:** Windows installer is the supported 1.0 route; Linux package formats are deferred. Keep the application architecture portable and document future Windows/macOS adapters, but do not promise untested platforms. Consider AppImage or Flatpak only after the native 1.0 is stable and desktop integration, Qt/Godot runtime, sandbox requirements and update semantics are validated.
 
 Research references:
 - Arch package guidelines: https://wiki.archlinux.org/title/Arch_package_guidelines
