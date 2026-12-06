@@ -1042,3 +1042,21 @@ Helena must use privacy-preserving, local-first data handling with transparent, 
 10. Data portability through documented, interoperable export formats, with sensitive credentials excluded by default and migration integrity verified.
 
 Implement a privacy firewall between Helena's local memory and online models, agents and external services. External workers receive only task-specific, minimised context explicitly authorised for disclosure; they must never receive unrestricted memory or filesystem access. Redact or omit sensitive details where possible, track what was disclosed, and treat returned content as untrusted. Local processing is preferred for private information. Privacy controls cannot be silently weakened by Helena, plugins or agents.
+
+
+## Technical Architecture — Reliability and Fault Tolerance
+
+Helena must remain useful and recoverable when individual components, providers or integrations fail. Include:
+
+1. Fault isolation so a component failure does not unnecessarily crash the core runtime or unrelated capabilities.
+2. Safe automatic recovery and restart of failed components, with bounded retries and safeguards against restart loops or repeated harmful actions.
+3. Health monitoring for component availability, responsiveness, resource use and dependency status.
+4. Graceful degradation so local and unaffected capabilities continue when optional services or online providers are unavailable.
+5. Fallback providers or tools where suitable, selected according to task requirements, privacy permissions, reliability and the strict no-spending rule.
+6. Checkpoints and recoverable task state for long-running operations, with clear handling of non-repeatable or externally consequential actions.
+7. Data integrity checks for databases, memory stores, configuration and important workspace state, with recovery from verified backups.
+8. Watchdog mechanisms to detect frozen, stalled or unresponsive components and safely contain or recover them.
+9. Regular, controlled recovery tests covering backup integrity, restoration, crash recovery and interrupted workflows without risking live user data.
+10. Reliability reporting that shows component health, failures, degraded capabilities, recovery attempts and unresolved problems.
+
+Helena must distinguish attempted, completed, failed and unverified work. She must never claim success when an operation failed or its result could not be verified. Recovery must preserve user data, respect permissions, avoid duplicate external actions, and report honestly when a task cannot safely resume.
