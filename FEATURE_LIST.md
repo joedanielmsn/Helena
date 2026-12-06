@@ -1164,3 +1164,12 @@ Helena's extension ecosystem will support multiple discovery and distribution ch
 10. Warnings for abandoned, vulnerable, unverified, incompatible or suspicious extensions.
 
 Helena may independently discover extensions, research their purpose and provenance, compare alternatives, inspect source and permissions, run permitted static checks, and test them in isolated environments. She may recommend findings and explain evidence, uncertainty, licence, requested permissions and limitations. Discovery, download, testing and recommendation do not authorise installation or activation in the live environment; those require owner approval. No paid extension or chargeable service may be used without explicit approval. Signatures and automated scans reduce risk but do not guarantee that an extension is safe. Community reviews and reputation must never replace permission checks, source/provenance review or isolation.
+
+
+## Release Channels (Confirmed)
+
+Helena will have exactly two user-facing release channels:
+- **Stable:** The default channel for normal use. Releases should pass the project's required build, automated, regression, compatibility and security checks, with documented changes and known limitations.
+- **Experimental:** An opt-in channel for newer, less mature features and builds. Experimental components should be clearly labelled, tested separately where feasible, and kept isolated from stable operation when practical. Users must be able to understand the additional risk and return to a stable release.
+
+There will be no separate Alpha, Beta or Nightly channels. Internal development builds and CI artifacts may still be used by contributors, but they are not additional supported user-facing release channels. Maintain release notes, compatibility checks, backups where appropriate and a tested rollback/recovery path for significant updates.
