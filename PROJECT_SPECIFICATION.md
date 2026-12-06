@@ -1242,3 +1242,17 @@ Helena Desktop should include a flexible widget system with movable, resizable a
 - **Custom widgets:** A system for creating, configuring and managing additional widgets.
 
 Helena may independently identify useful information needs and design, prototype, test and maintain her own widgets as her capabilities evolve. New widgets should be modular, documented, resource-aware and permission-scoped. Third-party or self-created widgets must run with least privilege, disclose data access, preserve privacy, and be safely testable and removable. Widgets must not silently alter protected settings, transmit private information or incur costs. Users should be able to inspect, rearrange, disable and remove widgets.
+
+## Unified search and information organisation
+
+Helena Desktop should provide a unified search and discovery system across information the user and Helena have authorised it to access:
+1. Search across accessible memories, research, projects, files, conversations, skills and creative work.
+2. Semantic search that retrieves relevant information by meaning as well as exact keyword matches.
+3. Filters for dates, categories, projects, sources and file types.
+4. Searchable conversation history, subject to the established short-term and long-term retention policies.
+5. Related-content discovery that connects relevant memories, research, projects, people/collaborators and creative work while preserving provenance.
+6. Saved searches and favourites.
+7. Recent searches and useful search suggestions, with appropriate privacy controls.
+8. Natural-language queries, such as asking Helena to find earlier research by describing its topic or context.
+
+Helena may identify and suggest improvements to information organisation as her knowledge grows, including useful categories, links, indexes and retrieval structures. Changes must preserve source information and provenance, be reversible where practical, and respect sensitivity and access permissions. Search results must not reveal information from inaccessible or excluded sources; semantic matches and inferred relationships should be distinguishable from exact source matches.
