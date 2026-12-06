@@ -1,6 +1,6 @@
 # Helena Technical Architecture
 
-**Status:** Provisional architecture framework. Qt 6 with Qt Quick/QML is the owner-approved leading desktop-shell candidate; final lock-in remains subject to the CachyOS prototype and licence audit.
+**Status:** Selected implementation architecture for Helena Desktop 1.0. Qt/Godot/model/voice choices have explicit target-machine prototype or benchmark gates; these are validation tasks, not open-ended architecture planning. Hermes must not redesign the stack without reporting evidence and obtaining owner approval.
 
 ## Principles
 Modular, replaceable components; explicit versioned contracts; one local central coordinator; online models/agents as untrusted specialists; independent permission enforcement; local-first privacy; fault isolation without premature microservices; resource-aware operation on the reported 16 GB RAM / 4 GB VRAM laptop; CachyOS first; open-source and licence compliance.
@@ -26,7 +26,7 @@ Operations should carry principal, task, requested capability, resource scope, p
 ## Component boundaries
 - **Runtime:** startup/shutdown, dependency ordering, health, configuration, crash containment.
 - **Intelligence:** model catalogue, capability metadata, context budgets, routing, fallback and result evaluation. Paid/chargeable use blocked without explicit approval.
-- **Memory:** canonical records, classification, retention, consolidation, retrieval, supersession, review, export/delete. Markdown + SQLite indexes and Obsidian integration are candidates pending conflict/backup tests.
+- **Memory:** Markdown canonical records, SQLx/SQLite FTS5 and metadata indexes, fastembed-rs with multilingual-e5-small, hybrid lexical/semantic retrieval. Obsidian is an optional external editor, not a runtime dependency.
 - **Agent:** task graph, worker selection, concurrency, cancellation, retries, evidence and synthesis.
 - **Tools/extensions:** manifests, scopes, execution, sandbox, timeouts, audit and validation. Installing is not blanket activation/permission.
 - **Desktop shell:** navigation, panels, settings, notifications and OS integration.
@@ -37,26 +37,67 @@ Operations should carry principal, task, requested capability, resource scope, p
 - **Resource manager:** measured hardware limits; owner work takes priority; avoid unbounded model/agent concurrency.
 
 ## Communication
-Start with typed in-process interfaces. Add local IPC (e.g. Unix sockets behind an abstraction) only when process/language isolation justifies it. HTTP/WebSocket for external APIs/streaming. Durable queues only for work that must survive restarts. Protocol Buffers, gRPC and MCP are candidates, not requirements. MCP must not replace Helena's permission engine. Define timeouts, cancellation, idempotency, backpressure and error semantics.
+- Rust ↔ Python/backend workers: proto3 Protobuf + gRPC (Tonic on Tokio; grpc.aio in Python) over private per-user UDS on Linux.
+- Qt/QML ↔ Rust: JSON-RPC 2.0 over QLocalSocket through a narrow Rust-owned gateway.
+- Godot ↔ Rust: JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint.
+- External tool servers: MCP through the Rust integration layer; MCP is not internal IPC or a permission authority.
+- External model APIs: Rust-owned Model Gateway using reqwest/Tokio; Python workers cannot bypass it.
+- Durable jobs: Apalis SQLite backed by SQLx/SQLite. Important state is persisted; transient RPC streams are not durable queues.
+- Protobuf schemas are governed by Buf; Rust/Python bindings are generated from the same versioned .proto files.
+All boundaries enforce versioning, validation, deadlines, cancellation, bounded payloads, idempotency, backpressure and audit correlation.
 
 ## Data boundaries
 Keep separate: public source/docs; app config; private memories/conversation records; credentials/keys; user files/account data; model weights/datasets/voices/assets; logs/diagnostics; Helena-owned workspace. Never commit secrets or private categories. Define data directories, retention, encryption, backups and migrations.
 
-## Technology candidates (not decisions)
-Prior research candidates: Rust core; Python AI/provider adapters and skills; TypeScript if web UI; Qt/QML, Tauri, GTK or Slint desktop shell; Godot renderer; llama.cpp local inference with vLLM/ONNX as optional backends; Markdown/SQLite memory; native CachyOS/Arch-compatible packaging. Compare official docs, licence, maintenance, security, accessibility, performance, hardware fit and contributor experience. Do not treat this list as an approved stack.
+## Selected technology stack
+| Area | Selected direction |
+|---|---|
+| Core runtime | Rust + Tokio |
+| Python workers | CPython 3.14 GIL-enabled, uv, asyncio/grpc.aio, Pydantic 2.x |
+| Desktop shell | Qt 6.12.x prototype target, C++17 thin host, Qt Quick/QML |
+| Hologram | Godot 4 separate process, GDScript |
+| Backend contracts | Protobuf/gRPC, Tonic, grpcio; Buf governance |
+| UI bridge | QLocalSocket + JSON-RPC 2.0 |
+| Renderer bridge | Authenticated loopback WebSocket + JSON-RPC 2.0 |
+| External tools | MCP client via official Rust rmcp SDK |
+| Local inference | llama.cpp/llama-server, GGUF |
+| Local coordinator model | Granite 4.2 3B Q4_K_M primary benchmark candidate; Qwen3.5 2B comparison |
+| Memory | Markdown canonical records; SQLx/SQLite FTS5; fastembed-rs + multilingual-e5-small |
+| Durable tasks | Apalis SQLite + SQLx |
+| Voice | sherpa-onnx; Zipformer/Whisper ASR shortlist; Kokoro/Matcha TTS shortlist |
+| Audio devices | CPAL 0.18.x; PipeWire preferred on Linux |
+| Resource monitoring | sysinfo + optional NVML backend |
+| Desktop awareness | XDG portals + PipeWire/EIS; AT-SPI; cap-std |
+| Browser | Playwright Python + dedicated Chromium profile |
+| Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
+| Credentials | Secret Service via Rust keyring abstraction |
+| Encrypted backups | age-format archives, implementation subject to maturity review |
+| Packaging | CachyOS/Arch PKGBUILD; systemd user services |
+| Diagnostics | Rust tracing; Python structlog |
+| Dependency checks | cargo-deny; pip-audit |
+| Project licences | GPL-3.0-or-later code; CC BY-SA 4.0 documentation; asset-specific licences |
 
-## Required artefacts before lock-in
-System/component diagrams; trust/data-flow diagrams; threat model; interface contracts; permission taxonomy; retention map; resource benchmarks; SBOM/licence inventory; ADRs; failure/recovery design.
+## Remaining implementation validation gates
+These gates validate the selected architecture; they do not authorise Hermes to independently redesign it:
+1. Qt 6.12.x transparency, window behaviour, accessibility, multi-monitor/DPI and performance on CachyOS/NVIDIA; compare a minimal GTK4 challenger.
+2. Godot 4 overlay, compositor, input passthrough, recovery, multi-monitor and resource use on the same target.
+3. Granite 4.2 3B Q4_K_M and Qwen3.5 2B model quality/resource benchmarks after model-download approval.
+4. sherpa-onnx ASR/VAD/TTS quality, latency, audio device integration and exact asset licence audit.
+5. Bubblewrap/Landlock/seccomp and XDG portal/AT-SPI support on the target kernel/session.
+6. SQLx/Apalis migrations, FTS5, WAL backup/restore, crash recovery and idempotency.
+7. Secret Service/KWallet integration and persistent browser-profile keyring behaviour; disable persistent browser authentication if encryption is not verified.
+8. Exact Qt/Godot/model/voice/dependency licences and package provenance/SBOM.
+
+If a gate fails, Hermes must stop the affected workstream, preserve evidence and report the failure. It may propose alternatives but must not silently change a selected component or weaken a security boundary.
 
 ## Acceptance
 Every 1.0 requirement maps to a component/contract; trust boundaries and permissions are explicit; critical prototypes pass on CachyOS; resource feasibility and licence compatibility are evidenced; material ADRs have owner approval.
 
 
-## Language strategy — owner-approved direction
-A multi-language implementation is acceptable. The fact that AI coding agents will perform much of the implementation means we need not force a single language solely to simplify human coding, but language count must still be justified by clear component responsibilities. Each language boundary must have documented interfaces, schemas, build/test ownership and error semantics. Avoid gratuitous language proliferation and cross-language calls on hot paths. Rust, Python and TypeScript remain candidates for evaluation, not final selections; C/C++ should be limited to justified native/library/performance needs. Final stack requires research, prototypes and owner-approved ADRs.
+## Language strategy — selected
+Use Rust for the trusted core, orchestration authority, permissions, process supervision, resource management and platform integration. Use Python for specialist AI/ML and skill workers. Use C++ only as a thin Qt host/adapter. Use QML for desktop presentation and GDScript for Godot renderer behaviour. Do not introduce TypeScript, Go, Java or additional languages without an approved ADR. Every language boundary uses generated/versioned contracts and has a named build/test owner.
 
-
-## Desktop framework research — 2026-12-06 (recommendation, not final decision)
+## Desktop framework research and validation gate — 2026-12-06
 ### Current recommendation
 Qt 6 with Qt Quick/QML is the leading candidate for the primary desktop shell. Keep the holographic renderer as a separate replaceable component (Godot remains a candidate). Do not lock the framework until a small CachyOS prototype passes the acceptance tests below.
 
@@ -91,7 +132,7 @@ Record measured results, exact OS/desktop/compositor/driver versions, test code 
 - GTK Wayland and opacity: https://docs.gtk.org/gtk4/wayland.html and https://docs.gtk.org/gtk4/method.Widget.set_opacity.html
 - Slint window API and licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
 
-**Status:** Qt 6/QML approved as the leading implementation candidate, subject to prototype acceptance tests and exact-module licence audit. Alternative comparison remains required before final lock-in.
+**Status:** Qt 6.12.x + thin C++17 host + QML/Quick Controls is the selected implementation direction. Final release acceptance remains conditional on the specified CachyOS/NVIDIA prototype, GTK4 comparison and exact-module licence audit.
 
 
 ## Core runtime language — owner-approved
@@ -162,7 +203,7 @@ Research references:
 ## Local voice and audio foundation — selected direction
 Use **sherpa-onnx** as Helena's initial replaceable local audio inference toolkit for speech recognition, speech synthesis, voice activity detection and related audio tasks. It supports streaming and non-streaming ASR, TTS, VAD and multiple language/runtime targets, including Linux and Rust/Python APIs. The project is Apache-2.0. Keep audio capture/playback and the speech inference engine behind stable Rust-owned interfaces; do not make the AI model or voice engine responsible for microphone permission, recording indicators, retention or consent.
 
-**Model policy:** Do not lock a specific ASR/TTS model or voice yet. Evaluate supported models for recognition quality, streaming latency, naturalness, language coverage, CPU/RAM/VRAM usage and licence/provenance. Every model and voice has its own licence and provenance review. Piper is a candidate TTS model/engine ecosystem, but its current engine is GPL-3.0-or-later, its maintainers are seeking help, and voice-model rights vary independently; do not bundle a Piper voice without reviewing its MODEL_CARD and training-data chain. whisper.cpp is a strong alternative/fallback benchmark for offline Whisper transcription, with quantisation and CPU/CUDA/Vulkan options, but its documented real-time stream example is described as naive; use sherpa-onnx streaming ASR as the primary 1.0 path unless benchmarks show otherwise.
+**Model policy:** The 1.0 benchmark shortlist is selected: streaming Zipformer English INT8 ASR, multilingual Whisper fallback, Silero VAD, Kokoro English v0.19 TTS and Matcha fallback. Voice selection remains user-controlled. Every model/voice archive requires its own licence and provenance review; the exact model pack is not bundled by default.
 
 **Audio behaviour:** Build a streaming, interruptible pipeline with VAD, bounded audio buffers, echo/noise handling where appropriate, partial transcripts, barge-in, cancellation and deterministic shutdown. Microphone access must be visibly indicated and separately permissioned; no covert capture or default retention of raw audio. Speaker recognition/identification remains off by default and requires explicit informed consent.
 
