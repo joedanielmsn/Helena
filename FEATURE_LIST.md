@@ -944,3 +944,18 @@ Help should be discoverable and understandable without requiring the owner to se
 - Allow Helena to research, assess and prepare update plans independently.
 - Require owner approval before significant installations, protected production changes or consequential updates.
 - Report update status, validation results, failures and limitations honestly.
+
+
+## Error Handling, Diagnostics and Recovery
+- Detect application and component errors automatically.
+- Diagnose issues across Helena's own components and dependencies.
+- Identify likely causes, explain impact and communicate uncertainty.
+- Attempt safe, reversible repairs independently within authorised workspaces.
+- Run diagnostic and regression checks after repairs and verify outcomes.
+- Maintain detailed, searchable error and diagnostic logs with privacy-conscious retention.
+- Detect recurring failures and analyse patterns and root causes.
+- Monitor component health, availability and reliability.
+- Recover gracefully from crashes, restarts and interrupted tasks using safe checkpoints where possible.
+- Generate clear diagnostic reports for owner inspection.
+- Require approval for repairs affecting protected system files, security, important user data or consequential system state.
+- Never claim a repair or recovery succeeded until verified; preserve evidence and explain unresolved failures.
