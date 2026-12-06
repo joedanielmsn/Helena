@@ -91,3 +91,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test fresh install, upgrade, downgrade/rollback, uninstall and reinstall while preserving user data/configuration.
 - Verify desktop autostart and systemd user services follow the desktop session; confirm lingering is not enabled by default.
 - Verify update checks cannot silently install packages or perform privileged changes.
+## Licence and provenance checks
+- Generate and review an SBOM and per-file SPDX/licence inventory.
+- Verify the exact Qt module licence and compatibility for the pinned Qt version.
+- Check all direct/transitive dependencies for licence compatibility and required notices.
+- Check every shipped model, voice, dataset, font, icon, texture, 3D model and animation for provenance and redistribution rights.
+- Ensure user-generated/private content is excluded from distributable packages and project licence defaults.
+- Fail release validation for unknown, incompatible or unapproved licences/provenance.
