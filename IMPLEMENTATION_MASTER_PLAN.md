@@ -4,7 +4,7 @@
 
 
 **Status:** Execution-ready plan. Product and architecture planning is performed in the Helena planning conversation; Hermes is the implementation executor.  
-**Target:** Feature-rich Helena Desktop 1.0 on CachyOS/Linux. Helena OS is a later project.  
+**Target:** Feature-rich Helena Desktop 1.0 on Windows 11 x64. Linux is a possible later port; the former CachyOS-based Helena OS direction is deferred.  
 **Start condition:** Hermes must not begin implementation until the owner explicitly authorises the build. Once authorised, Hermes starts with Phase 0 preflight and validation—not architecture planning.
 
 ## 1. Authority and source of truth
