@@ -25,7 +25,7 @@
 | §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
 | §7 Privacy, memory and local-first operation | P2-03, P2-09, P2-13, P2-15, P2-17, P4-09..P4-14, P5-10, P7-04, P7-12 | Permission, retention, deletion, external-disclosure, export, backup and restore evidence |
 | §8 Operating-system direction | Helena OS is post-1.0; Desktop OS integration: P5-08, P7-06 | Desktop uses standard integration and remains independently installable; no OS respin before separate approval |
-| §9 Engineering principles | P1-01..P1-12, P2-01..P2-16, P7-01..P7-10 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
+| §9 Engineering principles | P1-01..P1-12, P2-01..P2-17, P7-01..P7-12 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
 | §10 Ideas to explore / autonomy and learning | P4-06..P4-08, P6-05..P6-09 | Preserve each idea's product status; implement only where approved and mapped to a bounded task |
 
 ### 1.1 Personality, continuity and learning
@@ -158,7 +158,7 @@
 | §13 Reliability, performance and user experience | P2-01..P2-16, P3-05, P7-04..P7-05 |
 | §14 Testing and acceptance | P1-06..P1-08, P7-01..P7-05 |
 | §15 Suggested implementation roadmap | Superseded by IMPLEMENTATION_MASTER_PLAN.md |
-| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-045 |
+| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-050 |
 | §17 Coding-agent instructions | Superseded by HERMES_INSTRUCTIONS.md |
 | §18 Definition of success | Gate G7 and owner 1.0 acceptance |
 
@@ -246,3 +246,12 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 - D-048 / P4-09..P4-13: Markdown canonical memory, SQLite FTS5/BM25, exact local vector ranking, RRF and rebuild/deletion correctness.
 - D-049 / P4-15..P4-16: sherpa-onnx speech stack, multilingual Kokoro TTS benchmark, ASR/VAD and voice asset licensing.
 
+
+
+### D-050 backup and portability traceability
+| Capability | Decision/task mapping | Acceptance evidence |
+|---|---|---|
+| Consistent SQLite snapshots | D-050, P2-17 | WAL/active-write/interruption tests; integrity checks; incomplete snapshots discarded |
+| Age-format encrypted backups | D-026, D-050, P2-17 | Independent interoperability, key-recovery, corrupted-archive and no-plaintext-fallback tests |
+| Restore preview and rollback | P2-17 | Staged restore, schema/integrity validation and recovery to prior state |
+| Portable memory/config export | P7-12 | Markdown/JSON round trip, stable IDs/provenance, credentials excluded |
