@@ -634,3 +634,7 @@ Research references:
 - SQLite Online Backup API and alternatives: https://www.sqlite.org/backup.html
 - SQLite VACUUM INTO semantics and interruption caveats: https://www.sqlite.org/lang_vacuum.html
 - Rust age crate and its pre-1.0 beta warning: https://docs.rs/age/latest/age/
+
+
+## Character, voice and creative-asset provenance
+For public/open-source distribution, the ARK Helena reference may inform broad aesthetic direction only. The shipped character must use original or explicitly licensed artwork, 3D models, textures, rigs, animation, written material, logos and sound. Do not extract, trace or bundle game assets, dialogue, music or voice recordings, and do not clone/closely imitate the original voice actor. Use an original synthetic voice profile with the agreed broad delivery qualities; every voice/model/phonemiser/speaker pack requires independent provenance, licence and redistribution review. Keep an asset manifest with creator, source, version/hash, licence, attribution and permitted redistribution. Unknown or incompatible rights block inclusion in Stable releases.
