@@ -84,6 +84,19 @@ When Helena speaks, animation should extend beyond mouth movement and facial exp
 
 Gestures should feel fluid, expressive, and proportionate rather than exaggerated or constantly active. The animation system should support variation so repeated phrases do not trigger an identical canned performance every time. Quiet or serious speech may use restrained movement; enthusiastic or playful speech may use more animated gestures. The agreed astral/Ascended visual identity must remain consistent throughout.
 
+
+## 5.2 Contextual idle behaviour
+
+Helena should have varied, context-sensitive idle animations rather than one repetitive loop. When she is not speaking or actively interacting, she may naturally:
+- Look around with curiosity or tilt her head as if considering something.
+- Float gently, with subtle movement in her flowing hair and astral forms.
+- Enter a thoughtful, observant pose while processing or waiting.
+- Play lightly with small holographic/astral particles or energy effects.
+- Turn her attention toward the user when they return or engage with her.
+- Show restrained idle variations that fit her current conversational state, activity, and mood.
+
+Idle animation must preserve her luminous astral/Ascended Helena identity and persistent visible presence. She must not disappear or dematerialise merely because she is idle. Keep motion graceful, varied, and unobtrusive; avoid constant fidgeting, distracting effects, or obvious short-loop repetition. Idle states should transition smoothly into listening, thinking, speaking, reacting, and other activity states.
+
 ## 6. Evolving interests, preferences, and goals
 
 Her interests are not a fixed checklist. They emerge and develop naturally over time through:
