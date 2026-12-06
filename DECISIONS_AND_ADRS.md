@@ -251,3 +251,12 @@ Local MCP servers run inside the selected Wasmtime/Bubblewrap sandbox with sanit
 Use sysinfo for CPU/RAM/process/disk/network/component metrics and keep one long-lived instance with targeted refreshes. Use nvml-wrapper for optional NVIDIA VRAM/utilisation/temperature/power/clock telemetry; it loads NVML at runtime and does not require CUDA Toolkit. Use read-only queries only. Missing driver/sensor information must degrade gracefully and be shown as unavailable. Add AMD SMI as a future adapter, not a 1.0 dependency.
 
 Rust owns resource policy. Prioritise core/active conversation and permission checks, owner foreground work, active voice/hologram, background agents, then maintenance. Bound concurrency and memory/VRAM use; start with one local generation; pause/throttle background work under pressure; checkpoint before unload/reload. Telemetry remains local and is not sent externally by default.
+## Database driver and durable job queue decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-035 | SQLx 0.9.x + bundled SQLite for all Rust DB access; Apalis 1.3.x + apalis-sqlite 1.2.x for persistent jobs; no Redis | Selected direction; integration validation pending |
+
+### D-035 rationale and boundaries
+Use SQLx consistently rather than mixing rusqlite and SQLx, avoiding duplicate SQLite FFI/linkage complexity and keeping database operations asynchronous with Tokio. Use separate memory and runtime SQLite files, WAL mode, small bounded pools, short transactions and a controlled write path. Require FTS5 and verify it in CI/startup. Use SQLx versioned migrations and keep offline query metadata current if query macros are used.
+
+Use Apalis SQLite for persistent background jobs, retries, scheduling, priority, idempotency and orphan recovery. Apalis executes jobs; Helena's Rust core still owns task graphs, permission checks, agent policy and result validation. Job payloads are typed/versioned references, not credentials. External side effects require idempotency keys and explicit approval/outbox handling. No Redis or external broker for 1.0. Test crash/restart recovery, duplicate suppression, migration/backup/restore and WAL consistency.
