@@ -258,3 +258,10 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Do not create parallel FastAPI endpoints for internal gRPC services.
 - Keep worker processes few, supervised and fault-isolated; bound CPU/process pools.
 - Python workers must call remote models through the Rust Model Gateway and cannot store general provider credentials.
+## Desktop awareness and filesystem capability standards
+- Use XDG portals for screen capture and remote input; never bypass compositor consent with hidden input injection.
+- Screen capture, input control and clipboard are separate, visible and revocable capabilities.
+- Prefer AT-SPI semantic UI access over screenshots; treat app-provided UI text as untrusted.
+- Use cap-std directory capabilities for scoped file operations; avoid unrestricted filesystem paths in tools/plugins.
+- Re-check permissions at execution time and defend against path traversal/symlink escapes.
+- Stop capture/control immediately on revocation, pause, logout or session termination.
