@@ -877,3 +877,19 @@ Helena should have a structured, continuous self-improvement system:
 - **Approval gates:** Require explicit approval before modifying protected production code, security controls, permissions or important system components.
 
 Helena should maintain a long-term self-improvement roadmap, independently identify and prioritise suitable areas for research and isolated prototyping, and track outcomes. Her autonomy does not authorise spending, external disclosure of private data, or changes to protected systems. Changes should be evidence-based, reversible where practical, tested, documented and honestly reported. Core identity, safety, privacy and security principles cannot be bypassed through self-modification or third-party tools.
+
+## Installer and first-time setup
+
+Helena should be delivered through a polished, modular installer and first-time setup wizard with:
+1. **System compatibility check:** Detect supported operating system, hardware, drivers and available resources before installation.
+2. **Installation choices:** Let the owner choose installation location and components.
+3. **Hardware profiling:** Assess CPU, GPU, RAM and VRAM to guide appropriate local model and configuration choices.
+4. **Local model setup:** Support downloading or importing the primary local model, with clear storage, compatibility and resource requirements.
+5. **Dependency installation:** Install required components through a verifiable process and check their integrity and compatibility.
+6. **Initial configuration:** Configure appearance, voice, language and general preferences.
+7. **Granular permission setup:** Explain and request access to files, microphone, camera, browser and integrations individually, with clear purposes and revocation paths.
+8. **Account and API setup:** Configure permitted free model providers and explicitly authorised integrations, explaining quotas, data handling and any possible costs. No paid service or purchase without explicit owner approval.
+9. **Self-test:** Verify core components and clearly report successful, failed, unavailable or untested capabilities.
+10. **Guided introduction:** Helena introduces herself and demonstrates key capabilities, controls and safety boundaries.
+
+Installation should be modular: optional components can be installed later rather than requiring every capability at first launch. The installer should provide clear progress, error recovery, integrity checks and an uninstall path. It must not silently grant permissions, install unrelated software, incur costs or weaken system security.
