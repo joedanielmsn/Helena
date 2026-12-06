@@ -189,3 +189,24 @@ Research references:
 - Godot MIT licence and third-party notices: https://godotengine.org/license/ and https://docs.godotengine.org/en/stable/about/complying_with_licenses.html
 
 **Status:** Godot 4 selected as the leading implementation direction; final acceptance remains conditional on the target-machine prototype and asset/dependency licence audit.
+## Plugin and tool execution security — selected layered design
+**Authority:** The Rust permission engine is the sole policy decision/enforcement authority. Plugins, agents and models cannot grant themselves capabilities. Every tool invocation must carry a caller identity, task ID, requested capability, exact resource scope, purpose, approval evidence where required, expiry/deadline and audit correlation ID. Deny by default.
+
+**Preferred community-plugin runtime:** Wasmtime with a deliberately small, versioned WASI/component host API. New portable community plugins should target WebAssembly components rather than load native code into the core process. The host grants explicit capabilities through imported interfaces; do not expose ambient filesystem, network, process, credential, desktop-session or sensor access. Apply execution time/fuel, memory, output-size and concurrency budgets. Pin and update the runtime deliberately; validate component ABI compatibility and licence notices.
+
+**Native/Python worker isolation on CachyOS/Linux:** Execute untrusted native or Python plugins out-of-process. Use Bubblewrap user/mount/PID/IPC/network namespaces where supported, a minimal read-only runtime filesystem, a per-task writable workspace, no home-directory mount, no host session-bus or display socket by default, and network namespace disabled by default. Add Landlock restrictions when supported and seccomp syscall filtering where a reviewed profile is available. Grant only specific read/write paths and device access needed for the declared task. Do not assume a sandbox is effective merely because its launcher succeeded: probe kernel/user-namespace/Landlock/seccomp support and verify the effective restrictions. If the required isolation cannot be established, refuse untrusted plugin execution or offer an explicitly limited safe mode; never silently run it unsandboxed.
+
+**Service lifecycle and resource controls:** Use systemd user services/transient units where appropriate for lifecycle, restart policy and cgroup resource controls, but do not treat systemd user-unit sandbox directives as the sole isolation boundary. systemd documents limitations for some filesystem-namespacing options in per-user services. Bubblewrap/Landlock/WASM remain the relevant execution boundaries. Apply per-plugin CPU, memory, process, file-descriptor, disk, output and wall-clock budgets; terminate runaway workers and preserve diagnostic evidence without capturing secrets.
+
+**Network and external capabilities:** Plugins have no network access by default. Where a plugin needs an external service, expose a brokered, destination-scoped capability with explicit user permission, rate/size limits and audit. Do not pass general credentials or raw provider tokens to plugin processes. The core or a trusted connector performs authenticated requests on the plugin's behalf. File access is path-scoped and mediated; prevent symlink/path traversal escapes and re-check permissions at execution time.
+
+**Trust and lifecycle:** Signatures establish publisher/integrity provenance, not safety. Installation, enabling, permission granting and updating are separate actions. Display publisher, version, source, requested capabilities, licence, dependency/security findings and review status. Support disable, revoke, quarantine, rollback and uninstall. Native plugins never load into the Rust core process. A failed or compromised plugin must not crash or gain control of the core.
+
+Research references:
+- Wasmtime security and capability-oriented WASI filesystem access: https://docs.wasmtime.dev/security.html
+- Wasmtime introduction and Component Model: https://docs.wasmtime.dev/introduction.html
+- Bubblewrap namespaces and filesystem isolation: https://github.com/containers/bubblewrap
+- Linux Landlock unprivileged restrictions: https://www.kernel.org/doc/html/latest/userspace-api/landlock.html
+- systemd service sandboxing and user-service limitations: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+
+**Status:** Selected security architecture for 1.0. Exact Wasmtime component ABI, Bubblewrap profiles, Landlock/seccomp availability and CachyOS behaviour must be prototyped and tested before release.
