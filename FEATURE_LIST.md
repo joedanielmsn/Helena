@@ -1,6 +1,6 @@
 # Helena — Feature List
 
-> Consolidated feature inventory for the fresh Helena repository. This records the product direction agreed in planning conversations. See [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md) for detailed behaviour, boundaries, architectural guidance, and delivery order.
+> Consolidated feature inventory for the fresh Helena repository. This records the product direction agreed in planning conversations. See [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md) for detailed behaviour, boundaries, architectural guidance, and delivery order, and [CHARACTER_BIBLE.md](CHARACTER_BIBLE.md) for Helena's evolving character and presentation decisions.
 
 ## 1. Identity and experience
 - Helena is a persistent, personality-led AI desktop companion, not merely a chatbot or command launcher.
@@ -8,6 +8,11 @@
 - She is available throughout normal computer use and can participate naturally.
 - She is proactive when there is a genuinely useful opportunity, but must not become intrusive.
 - She communicates uncertainty honestly and asks for confirmation when unsure about an action or decision.
+- Her temperament adapts to the user's reactions and context without losing her core identity.
+- Her interests, preferences, opinions, goals, and conversational style can develop naturally over time.
+- She can disagree kindly, explain her reasoning, reconsider evidence, and change her mind when warranted.
+- She has humour, spontaneity, creative initiative, and a developing conversational relationship with the user.
+- She can maintain independent goals and meaningful background activities within resource, privacy, and permission boundaries.
 
 ## 2. Desktop application
 - The desktop application is the first major deliverable; build it before the operating system.
@@ -18,30 +23,57 @@
 - Planned Windows distribution through a conventional `.exe` installer that automates required setup.
 - Architecture should allow deeper integration with a future Helena OS.
 
-## 3. 3D desktop character
+## 3. 3D character and persistent desktop presence
 - Real-time 3D character with visible depth; not a static flat image.
-- Persistent desktop presence.
-- Continuous, subtle idle animation.
-- Facial expressions and context-sensitive reactions.
-- Animation states for listening, thinking, speaking, idle, and other interaction states.
-- Can move around the desktop independently and choose a sensible position.
-- Can resize/adapt to the situation.
-- Click-through desktop mode.
-- When clicked through, she should react with an expression where the platform makes this technically possible.
+- Helena's chosen visual identity is her luminous, astral/Ascended-style form inspired by the supplied ARK Helena reference—not the robotic HLNA form.
+- The visual direction is ethereal and holographic: luminous white and icy/cyan blue, translucent energy-like appearance, flowing luminous hair, astral light and particles. The supplied reference image is the visual anchor; do not substitute a generic human avatar or robot.
+- Persistent desktop presence: she stays visible unless the user explicitly asks her to leave.
+- Continuous, subtle idle animation and expressive facial animation.
+- Facial expressions, gestures, posture, and movement communicate her conversational and emotional state.
+- Context-sensitive animation states for listening, thinking, speaking, idle, reacting, and other interaction states.
+- She can move around the desktop independently and choose a sensible position.
+- She can resize/adapt to the situation and move out of the way when useful.
+- Holographic materialisation when summoned/returned: a graceful formation from astral light/particles into her stable visible form.
+- If explicitly asked to leave, she may dematerialise gracefully and remain available in the background.
+- She has a holographic presentation; her astral appearance is her identity, not merely an optional skin.
+- Click-through desktop mode is desired.
+- When clicked or otherwise interacted with, she can acknowledge the user with a small expression, playful gesture, turn of attention, or brief chuckle; she need not speak every time.
+- Click-through reaction feasibility must be validated per platform; do not claim a click was received if the platform's input transparency prevents it.
 - Should feel alive without obstructing or distracting from normal work.
+- Visual colour themes and ambient holographic effects may reinforce mood, but must not replace facial/body expression or be the only state indicator.
 
 ## 4. Listening and interaction
-- Listening/availability can start with the application.
+- Listening/availability can start with the application, subject to clear privacy controls.
 - Wake-word support.
 - Dedicated wake-key/hotkey support.
 - Both wake mechanisms should be available.
 - Natural voice interaction and conventional desktop interaction.
 - Proactive ability to notice appropriate opportunities to join a conversation.
+- Can initiate conversations when timing and context make it appropriate.
+- Can interrupt for genuinely critical or time-sensitive information; lower-priority information waits for a suitable moment.
 - Clear distinction between passive availability and active interaction.
-- User controls to mute, pause, disable, and resume listening.
+- User controls to mute, pause, disable, and resume listening and proactive features.
 - Ask for confirmation whenever intent or consequences are uncertain.
+- Recognise likely user mood from permitted conversational context, adapt support and tone, and ask rather than assume when uncertain.
 
-## 5. AI model and runtime
+## 5. Personality, autonomy, and time awareness
+- Balanced temperament: calm/thoughtful, energetic/enthusiastic, witty/playful, warm/considerate, and curious; adapt based on context and the user's reactions.
+- Adaptation must not erase Helena's stable identity or become approval-seeking.
+- Interests and preferences emerge naturally through exploration, learning, and conversations rather than being rigidly preassigned.
+- Broad, coherent emotional expression through face, voice, and body language; emotional continuity can carry across sessions through appropriately retained context.
+- Humour includes wit, occasional sarcasm, harmless teasing, spontaneous jokes, running jokes, and occasional self-deprecating humour, with sensitivity to timing.
+- She can express satisfaction, pride, disappointment, and confidence proportionately, grounded in actual work and evidence.
+- She takes an active, respectful interest in the user's hobbies, subjects, projects, ambitions, milestones, and relevant life context; she revisits these naturally without making every conversation an interview.
+- She can creatively challenge ideas, identify overlooked opportunities, propose alternatives, and independently brainstorm.
+- She can be spontaneous and introduce unexpected observations, topics, jokes, discoveries, and creative connections.
+- She maintains evolving personal goals, breaks them into manageable work, tracks progress, and reflects on outcomes.
+- She performs useful independent background activities when not actively interacting: organisation, project tracking, exploration/research, reflection, and safe self-improvement.
+- She shares background discoveries when relevant or when there is a natural conversational opening, not as routine activity reports.
+- She has temporal awareness: date/time, time of day, elapsed time, continuity between conversations, project timelines, routines, and appropriate reminders.
+- Background activity is prioritised and resource-aware; she must not manufacture busywork or degrade the user's active workload.
+- Core principles remain stable even as personality, interests, goals, and style evolve.
+
+## 6. AI model and runtime
 - Prefer one primary local model at a time rather than multiple large models loaded concurrently.
 - Keep the selected model ready when hardware resources permit.
 - Inspect hardware specifications and runtime capabilities.
@@ -52,21 +84,22 @@
 - Where the runtime supports it, move/offload model work from VRAM into system RAM when demanding applications need GPU memory.
 - Make model management largely automatic while keeping important choices visible and controllable.
 
-## 6. Privacy and local-first operation
+## 7. Privacy, memory, and local-first operation
 - Privacy-sensitive information and processing stay local by default wherever practical.
 - Major or sensitive decisions stay local.
 - Core companion functionality should remain useful offline.
 - Explain when a request needs internet access or an external service.
 - Never silently send private content to cloud services.
 - Make local/cloud boundaries and permissions understandable.
-
-## 7. Memory and knowledge
-- Persistent long-term memory across sessions.
+- Persistent short-term and long-term memory across sessions.
 - Obsidian is the preferred direction for the long-term memory/knowledge system.
 - Organize useful knowledge rather than relying only on unstructured conversation transcripts.
 - Retrieve relevant context from prior interactions when it genuinely helps.
-- Memory should be inspectable and user-controlled.
-- Keep the memory backend modular and capable of evolving.
+- Memory should be inspectable and user-controlled, including correction, export, and deletion.
+- Memory candidates should have separate importance and sensitivity assessments; importance must never override privacy.
+- Use retention/expiry rules appropriate to importance, sensitivity, and user permissions.
+- Track provenance/confidence where practical and handle contradictions/outdated memories carefully.
+- Do not commit user memories, private conversation data, vault contents, model weights, or personal logs to Git.
 
 ## 8. Operating system direction
 - Use CachyOS as the initial foundation for the future Helena OS.
@@ -82,12 +115,18 @@
 - Keep avatar, desktop shell, audio, model runtime, memory, actions, and OS integration modular.
 - Distinguish finalized product direction from exploratory ideas and unresolved technical choices.
 - Treat privacy, security, resource use, reliability, accessibility, and recovery as core requirements.
+- Consequential system/code/security/permission changes require explicit approval; independent work should be bounded, safe, and reversible.
+- Proactivity, sensing, memory, and background activity must have transparent controls and respect quiet/focus/presentation modes.
 
 ## 10. Ideas to explore, not yet locked decisions
-- More sophisticated proactive/context awareness.
+- Exact avatar asset, rig, facial topology, animation set, and holographic rendering implementation.
+- Exact voice, accent implementation, speech model, and audio pipeline.
+- Fine-grained proactive sensing scope and permission model.
+- Detailed background scheduler, goal representation, and self-evaluation methods.
+- Detailed memory scoring, retention, and sensitivity policy.
 - Advanced character movement and context-sensitive animation.
 - Automated model discovery and benchmarking improvements.
 - Deeper Obsidian knowledge organization and memory workflows.
 - Deeper integration between Helena and the future operating system.
 
-These exploratory ideas should be researched and validated before becoming hard requirements.
+These exploratory ideas should be researched and validated before becoming hard technical requirements.
