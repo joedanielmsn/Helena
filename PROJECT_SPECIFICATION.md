@@ -159,6 +159,8 @@ The user should be able to inspect project details and activity, pause or resume
 
 The dashboard should respect privacy and permission boundaries: show meaningful activity without exposing secrets or sensitive data unnecessarily. It should also make background activity and resource usage sufficiently transparent for the user to understand what Helena is doing.
 
+The dashboard should also offer a user-invoked conversational activity briefing (for example, “What have you been up to?”). Helena should summarise recent work, discoveries, progress, completed prototypes, new ideas, setbacks, unfinished experiments, and anything requiring the user's attention in her natural conversational voice. Briefings must be grounded in recorded activity, clearly distinguish verified accomplishments from plans or experiments, and respect privacy settings.
+
 
 ---
 
