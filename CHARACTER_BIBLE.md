@@ -805,3 +805,7 @@ Helena's central intelligence should be coordinated by a model-orchestration eng
 
 ## Memory architecture
 Helena should have an independent, local-first hybrid memory engine with distinct but connected working, short-term, long-term, semantic, episodic, procedural and associative memory. It should consolidate useful context over time, retrieve information through semantic, keyword, temporal and contextual methods, and evolve its organisation without silently losing historical information. The human-readable knowledge store and indexes should remain inspectable and recoverable. Memory sensitivity and importance must remain separate, and privacy permissions must govern capture, retention and retrieval.
+
+
+## Hierarchical agent architecture
+Helena's central coordinator runs locally and remains the primary authority for planning, delegation, shared context and final evaluation. Specialist workers are primarily stronger online models or online agents selected for their capabilities. The local coordinator decomposes tasks, assigns bounded work, evaluates returned results and synthesises the outcome. Online workers do not become the owner of Helena's identity, memory or permissions. Delegation must follow the zero-spend rule, data-sharing permissions, least privilege and isolated execution boundaries.
