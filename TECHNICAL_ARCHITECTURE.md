@@ -463,3 +463,22 @@ Research references:
 - Pydantic supported Python versions: https://pypi.org/project/pydantic/
 
 **Status:** CPython 3.14 GIL-enabled + uv + asyncio/grpc.aio + Pydantic 2.x selected for 1.0. Re-check wheel availability and native dependency compatibility when pinning the final lockfile.
+## Linux desktop awareness and control — selected integrations
+**Screen capture:** Use the XDG ScreenCast portal and PipeWire for monitor/window capture. A session begins only after the portal's user-facing authorisation flow succeeds. Persisted sessions are opt-in and revocable. The Rust permission manager tracks active capture state and drives a visible indicator; stop capture immediately when revoked, paused, logged out or the portal session ends. Capture only selected sources and apply exclusions/redaction before any model receives frames.
+
+**Semantic UI access:** Use the Linux AT-SPI accessibility bus through the Rust `atspi` crate for accessible names, roles, states, events and supported actions. Prefer semantic accessibility data over screenshots when available. Treat application-provided accessibility labels/content as untrusted. If an application exposes no usable accessibility tree, use vision only during an explicitly authorised ScreenCast session; report uncertainty and never pretend unavailable content is visible.
+
+**Input control:** Use the XDG RemoteDesktop portal, with EIS/libei as the preferred input path, for keyboard/pointer control. Request only the device types needed for the task. The portal's Start consent flow is mandatory. Screen viewing and input control are separate capabilities. Never use hidden low-level input injection to bypass the portal or compositor consent. Clipboard access is a separate capability and must be requested only when required.
+
+**Filesystem:** Use Rust `cap-std` for capability-based file access in tools and integrations. Pass a directory capability scoped to the approved root and operate on relative paths. Do not hand plugins or model-generated tool code raw unrestricted paths or the process-wide filesystem. Validate symlinks, path traversal, file type and re-check the capability at execution time. User-selected directories and exclusions are represented as explicit grants.
+
+**Desktop-specific adapters:** Prefer standard XDG portals and AT-SPI. Add a KDE/KWin adapter only for window-management operations that cannot be achieved through standards; keep it behind a replaceable `WindowManagerProvider` and test on the actual Plasma version. Other desktop environments require their own adapter; do not assume X11 APIs work on Wayland.
+
+Research references:
+- XDG ScreenCast portal: https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.ScreenCast.html
+- XDG RemoteDesktop portal and EIS: https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.RemoteDesktop.html
+- AT-SPI accessibility stack: https://ubuntu.com/desktop/docs/en/latest/explanation/accessibility-stack/
+- Rust AT-SPI crate: https://docs.rs/atspi/latest/atspi/
+- cap-std capability filesystem: https://docs.rs/cap-std/latest/cap_std/
+
+**Status:** XDG ScreenCast/RemoteDesktop portals + PipeWire/EIS, AT-SPI and cap-std selected for Linux desktop integration. Validate on CachyOS/KDE/Wayland and X11 fallback. Screen, input, clipboard, microphone, camera and file permissions remain separate and revocable.
