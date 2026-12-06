@@ -267,3 +267,16 @@ These exploratory ideas should be researched and validated before becoming hard 
 - Learn from the user's reactions and adjust humour naturally.
 - Avoid forced or constant joking; recognise serious, sensitive, stressful, and focused contexts where humour should be restrained or absent.
 - Keep teasing kind; never humiliate or target vulnerabilities.
+
+### Memory capture and continuity
+- Automatically identify potentially valuable memories from permitted conversations and activities: meaningful preferences and recurring interests; decisions, commitments, and promises; ongoing projects, progress, and unresolved problems; meaningful conversations and shared experiences; preferred working and communication styles; and Helena's evolving interests, opinions, and discoveries.
+- Distinguish temporary context from information worth retaining long term.
+- Assess importance and sensitivity independently; importance never overrides privacy.
+- Ask for explicit permission before retaining particularly sensitive information.
+- Keep memories inspectable, correctable, and deletable by the user, with provenance and confidence where useful.
+
+### Preferred memory interface and provisional architecture
+- Obsidian is the preferred human-facing interface for browsing, editing, linking, and organising memories; the final implementation remains open to validation.
+- Keep the memory engine independent of Obsidian so capture and retrieval continue when the interface is closed or unavailable.
+- Evaluate a local-first Markdown vault as the human-readable canonical record, paired with rebuildable local indexes for full-text and semantic retrieval, relationships, and recency-aware search.
+- Treat indexes as derived data, never the sole copy; preserve portability, transparency, backups, privacy controls, and interface flexibility.
