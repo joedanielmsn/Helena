@@ -102,3 +102,7 @@ The Privacy/Data Centre must show:
 ## 9. Release acceptance
 
 P4-09..P4-13, P5-14..P5-17, P2-17 and P7-12 must implement and test this policy. Stable 1.0 is blocked if raw audio/video is retained by default, sensitive memory is silently promoted, deletion fails to propagate to derived indexes, or the UI misrepresents backup/provider deletion.
+
+
+## Media metadata retention
+Media-player identity, track title and playback state are transient widget data and are not persisted by default. Do not add listening history to memory or send track metadata to remote models without a separate explicit data-disclosure grant.
