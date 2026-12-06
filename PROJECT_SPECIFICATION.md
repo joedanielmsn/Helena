@@ -1187,3 +1187,15 @@ Helena Desktop should combine three complementary navigation and layout systems:
 3. **Customisable workspace:** Movable, resizable and pinnable panels, with configurable layouts and the ability to create, save, switch between and manage custom workspaces.
 
 Provide useful activity-oriented workspace presets, including coding, studying, gaming and creative work, while allowing users to create their own layouts. Layout customisation should not weaken privacy, security, permission or safety controls. Navigation should remain coherent, discoverable and accessible as new sections are added.
+
+## Conversation and multimodal interaction
+
+Helena Desktop should provide a unified, multimodal conversation experience:
+- **Natural chat:** Persistent text conversations supporting relevant images and file attachments.
+- **Voice conversation:** Natural speech input and spoken responses, with controls for audio input/output.
+- **Live interaction:** Support natural turn-taking, follow-up questions and user interruptions while Helena is working, with appropriate task-state handling.
+- **Context-aware conversation:** Use authorised context from the active project, workspace and open applications when relevant; distinguish observed information from inference and respect observation permissions.
+- **Conversation history:** Searchable conversation history, with important decisions and context selectively summarised into long-term memory under the established retention and privacy rules.
+- **Multimodal input:** Accept supported screenshots, documents, images, audio and other supported content, and clearly communicate unsupported formats or processing limitations.
+
+Users should be able to switch fluidly between text and voice without losing the relevant conversational context. Audio, screen and file access remain independently permissioned and controllable. Conversation context must not silently grant permission to observe, retain, transmit or act on information.
