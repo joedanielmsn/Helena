@@ -192,3 +192,12 @@ Keep provider registry, model routing, credentials access, quotas, retries and s
 Provider-neutral adapters declare and test each model's capabilities. OpenAI-compatible interfaces are used only where documented and tested. Remote model calls default to blocked. Permit only providers/models whose pricing is explicitly verified as zero for the intended usage. Unknown/ambiguous pricing, changed terms, uncertain billing, quota exhaustion, missing usage data or policy failure blocks the request before transmission. Enforce local quotas and audit usage; never trust provider-reported cost alone. Spending changes require explicit owner approval and cannot be initiated by agents/plugins. Apply privacy filtering and current provider eligibility/age terms before external disclosure.
 
 LiteLLM was evaluated but not selected for 1.0 because a separate proxy duplicates the Rust gateway and adds configuration/operational complexity. Reconsider if provider breadth materially warrants it.
+## Local coordinator model shortlist — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-028 | Granite 4.2 3B GGUF Q4_K_M as primary benchmark candidate; Qwen3.5 2B as low-memory comparison; begin at 4K context | Shortlist selected; production default pending benchmark |
+
+### D-028 rationale and boundaries
+Granite 4.2 3B is the primary benchmark candidate because its official model card lists reasoning, tool calling, agentic workflows and multilingual dialogue, and IBM publishes an official GGUF distribution for llama.cpp. Q4_K_M is approximately 2.24 GB. Begin with a 4,096-token context and adaptive CPU/GPU offload; do not assume full GPU residency on the reported 4 GB VRAM laptop.
+
+Qwen3.5 2B is a smaller Apache-2.0 comparison candidate with published tool-use evaluations, but its official model card frames intended use primarily as prototyping/research, so it is not assumed suitable for production coordination. Evaluate both using Helena-specific tool, planning, permission, instruction-following, multilingual, latency and resource tests. No production default is locked until target-machine evidence exists. Model weights are downloaded only after user selection and are never committed to Git.
