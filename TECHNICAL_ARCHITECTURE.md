@@ -282,3 +282,18 @@ Research references:
 - LiteLLM budgets/rate limits (evaluated alternative): https://docs.litellm.ai/docs/proxy/budgets and https://docs.litellm.ai/docs/proxy/organization_budgets
 
 **Status:** Rust-owned Model Gateway and fail-closed zero-spend policy selected. Exact provider allowlist, model catalogue and eligibility/pricing review are maintained as changeable data and must be revalidated before activation.
+## Initial local coordinator model profile — benchmark shortlist
+**Primary benchmark candidate:** IBM Granite 4.2 3B, official GGUF distribution, Q4_K_M quantisation. The official model card describes reasoning, tool calling, agentic workflows and multilingual dialogue; the GGUF repository provides a llama.cpp path. The Q4_K_M file is approximately 2.24 GB. Start evaluation with a 4,096-token context budget, one active generation and adaptive CPU/GPU layer offload. This is a starting profile, not a claim that the model will fit entirely in 4 GB VRAM or meet latency targets.
+
+**Comparison candidate:** Qwen3.5 2B, Apache-2.0. It is smaller and publishes thinking/non-thinking modes and tool-use evaluations. However, its official card describes its intended use as prototyping, task-specific fine-tuning and research/development, so do not assume it is suitable as the production coordinator. Include it only as a low-memory comparison.
+
+**Selection policy:** Do not lock a production default model until both candidates (and any later replacement) pass the same Helena-specific evaluation set: tool selection/argument accuracy, task decomposition, refusal/permission-boundary compliance, JSON/Protobuf planning output, instruction following, multilingual behaviour, hallucination rate, latency, tokens/sec, peak RAM/VRAM, thermal impact and long-run stability. Keep the model catalogue replaceable. Download weights only after explicit user selection; never commit weights to Git. Store model ID, exact revision/hash, quantisation, licence, provenance and evaluation results.
+
+**Context/resource policy:** Begin at 4K context and measure. Test 8K only if RAM/VRAM and latency allow; do not use the advertised 128K/262K maximum as the laptop default. Use resource-manager-controlled offload and a single generation by default; pause or reduce background AI work when the owner is active or resources are constrained. Exact CPU identifier, GPU driver and available VRAM must be measured on the target machine.
+
+Research references:
+- Granite 4.2 3B model card: https://huggingface.co/ibm-granite/granite-4.2-3b
+- Official Granite 4.2 3B GGUF: https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF
+- Qwen3.5 2B model card and intended use: https://huggingface.co/Qwen/Qwen3.5-2B
+
+**Status:** Granite 4.2 3B Q4_K_M is the primary benchmark candidate; Qwen3.5 2B is a comparison candidate. Production model selection is pending target-hardware and Helena-specific quality evaluation.
