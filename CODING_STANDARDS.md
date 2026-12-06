@@ -218,3 +218,11 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Local MCP servers run sandboxed with sanitized environment, no general credentials and network denied by default.
 - Remote MCP endpoints require explicit connection approval and Rust-controlled network policy.
 - Never enable server-initiated model sampling by default.
+## Resource monitoring and scheduling standards
+- Use targeted, bounded telemetry polling; keep long-lived sysinfo instances and refresh only needed metrics.
+- Treat missing/unavailable sensors explicitly; never invent or silently substitute values.
+- Use NVIDIA NVML in read-only mode for telemetry; do not change fan curves, power limits or clocks.
+- Keep vendor-specific GPU APIs behind a stable provider interface.
+- Enforce resource budgets and priority scheduling in Rust, not in AI models or plugins.
+- Bound concurrency, queues, memory/VRAM, CPU, deadlines and retries; support cancellation and pause/resume.
+- Keep telemetry local and avoid transmitting process/system inventory by default.
