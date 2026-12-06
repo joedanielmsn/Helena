@@ -959,3 +959,17 @@ Help should be discoverable and understandable without requiring the owner to se
 - Generate clear diagnostic reports for owner inspection.
 - Require approval for repairs affecting protected system files, security, important user data or consequential system state.
 - Never claim a repair or recovery succeeded until verified; preserve evidence and explain unresolved failures.
+
+
+## Storage and Resource Management
+- Monitor disk usage and available storage, with configurable warning thresholds.
+- Track storage used by local models, databases, memories, caches, logs and projects.
+- Identify temporary files and safe cleanup opportunities.
+- Manage multiple local AI models and show their storage requirements and usage.
+- Manage caches within configurable limits and retention policies.
+- Detect low-storage conditions early and notify the owner.
+- Allow supported storage locations to be configured.
+- Monitor database growth and support safe index/database optimisation.
+- Identify duplicate files within Helena's own authorised workspace.
+- Provide visual storage breakdowns and usage history.
+- Never silently delete important memories, models, projects or user data; consequential deletion or relocation requires approval and appropriate recovery safeguards.
