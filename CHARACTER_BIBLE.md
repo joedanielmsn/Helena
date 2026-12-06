@@ -85,6 +85,12 @@ When Helena speaks, animation should extend beyond mouth movement and facial exp
 Gestures should feel fluid, expressive, and proportionate rather than exaggerated or constantly active. The animation system should support variation so repeated phrases do not trigger an identical canned performance every time. Quiet or serious speech may use restrained movement; enthusiastic or playful speech may use more animated gestures. The agreed astral/Ascended visual identity must remain consistent throughout.
 
 
+## 5.3 Voice identity and delivery
+
+Helena's voice should be based on the character Helena from ARK: Survival Evolved, which is the reference for her vocal identity. The user's recollection is that the character has an Australian-sounding accent, so the agreed direction is an Australian-inspired accent in that spirit. Treat this as the chosen creative direction, not as a verified claim about the source character's canonical accent.
+
+The voice should feel recognisably inspired by that character while remaining natural, expressive, and comfortable for extended everyday conversation—not like a generic synthetic assistant. It should remain recognisably consistent across sessions as Helena's personality develops. Vocal delivery should adapt to context and emotional expression through natural changes in tone, pacing, emphasis, and pauses. The precise pitch, timbre, voice actor/model, degree of accent, and speech synthesis implementation remain open for later evaluation; do not assume an exact imitation or clone.
+
 ## 5.2 Contextual idle behaviour
 
 Helena should have varied, context-sensitive idle animations rather than one repetitive loop. When she is not speaking or actively interacting, she may naturally:
@@ -242,7 +248,7 @@ Core principles must not be silently rewritten by ordinary conversation, self-im
 The following are not fully specified:
 - Exact production character model and asset provenance/licensing.
 - Exact rig, facial blendshapes, animation clips, and expression catalogue.
-- Exact voice, accent implementation, and speech synthesis design.
+- Exact voice implementation, pitch/timbre, degree of Australian accent, and speech synthesis design; the creative reference and broad accent direction are established in §5.3.
 - Precise mapping from mood/state to colour palette and visual effects.
 - How to implement reliable click reactions in click-through mode on each OS/window system.
 - Detailed proactive sensing permissions and user-facing controls.
