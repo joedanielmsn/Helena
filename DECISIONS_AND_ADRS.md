@@ -90,3 +90,18 @@ Owner selected Rust for Helena's core runtime. It will own lifecycle, central or
 
 ### D-016 rationale and boundaries
 Owner approved Tokio as the Rust core's async runtime. Use it for async scheduling, timers, I/O and network services. CPU-heavy work must not block async worker threads; use bounded blocking execution or dedicated workers. Define concurrency limits, cancellation, deadlines, backpressure and graceful shutdown. This decision does not require every function to be async. Validate selected Tokio ecosystem crates, licences, maintenance and compatibility before adoption.
+
+| ID | Decision | Status |
+|---|---|---|
+| D-017 | Protobuf + gRPC over local sockets for backend service contracts; JSON-RPC over Qt local sockets for UI/renderer bridge | Confirmed |
+
+### D-017 rationale and boundaries
+The owner delegated technology selection and approved autonomous research/selection. The selected architecture is:
+- Canonical backend contracts: proto3 Protobuf.
+- Rust backend RPC: Tonic on Tokio.
+- Python worker RPC: official gRPC Python runtime and generated bindings.
+- Linux local transport: filesystem-backed Unix domain sockets.
+- Qt/QML and renderer bridge: JSON-RPC 2.0 over QLocalSocket/QLocalServer, served by a narrow Rust-owned gateway.
+- External model APIs: HTTPS/HTTP provider adapters, never direct exposure of internal gRPC services.
+
+This avoids a bespoke backend RPC protocol while avoiding gRPC client dependencies in the UI and renderer. The gateway is not a security authority; every privileged action returns to the Rust policy engine. UDS paths must be in a private per-user runtime directory, use restrictive permissions and peer-credential checks where supported. Windows later uses named-pipe transport with current-user ACLs. Durable task state belongs in persistent storage, not transient RPC streams. Validate performance, compatibility, reconnection, cancellation, backpressure and shutdown on target hardware before 1.0.
