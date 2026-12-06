@@ -161,7 +161,8 @@ Deliver:
 
 Deliver:
 - Qt/QML application host, design tokens, reusable components and accessible navigation.
-- Main Home, conversation, settings, notification and extensible panel framework.
+- Main Home, conversation, settings, notification and extensible panel/widget host framework.
+- System-tray lifecycle, close-to-hide, explicit exit and startup/shutdown controls.
 - Floating/expanded hologram window integration and desktop lifecycle.
 - Qt-to-Rust bridge with versioned JSON-RPC, validation and reconnect/snapshot recovery.
 - Godot renderer process, scene, rig, animation-state API and Rust supervision.
@@ -169,6 +170,7 @@ Deliver:
 - Reduced-motion, keyboard navigation, scaling, contrast and screen-reader support.
 - Localisation framework, locale selection and translation extraction.
 - Keyboard-first command palette and persisted custom panel/workspace layouts.
+- Permission-filtered unified search is completed in Phase 6 after all source adapters exist.
 
 **Gate G3:** Main shell, system tray, widget host and renderer run independently; renderer crash does not crash core/conversation; reconnect and window behaviour pass; UI has no placeholder-only critical flows.
 
@@ -179,6 +181,7 @@ Deliver:
 - Rust Model Gateway, provider registry, capability metadata, dated eligibility/data-use manifests, zero-spend checks, quota accounting and privacy firewall. The current compliant remote-provider allowlist is empty; Gemini API, Groq Cloud and OpenRouter are disabled for this project configuration pending compatible terms.
 - Python worker services with bounded gRPC jobs and validated outputs.
 - Local coordinator loop, task decomposition, delegation, result evaluation and synthesis.
+- Personality/behaviour runtime and Character Bible evaluation suite.
 - Markdown canonical memory records and lifecycle rules.
 - SQLite metadata/FTS5/BM25 index and hybrid retrieval.
 - fastembed-rs multilingual-e5-small embedding pipeline, versioned chunking and deletion propagation.
@@ -205,6 +208,8 @@ Deliver:
 - Window/application integration through standard APIs and a replaceable KDE adapter where needed.
 - Unified conversation history/search, notifications/reminders and task status.
 - Home/dashboard, system/resource monitor, project progress and activity timeline.
+- Local time-zone-aware scheduling/reminders, local world clock and optional manual-city weather widget.
+- Per-player MPRIS media controls and local Quick Notes widget with explicit memory promotion.
 - Security Centre, permission manager, privacy dashboard, audit viewer and emergency pause.
 
 **Gate G5:** Screen/input/clipboard/files/browser/terminal permissions remain separate and revocable; no hidden capture; browser profile is isolated; reminders survive restart and respect time zones/DND; no model-generated shell injection; all consequential external actions require confirmation.
@@ -216,6 +221,8 @@ Deliver:
 - Wasmtime/WASM plugin runtime and versioned capability host API.
 - Native/Python plugin worker isolation and manifests.
 - Plugin discovery, install/enable/grant/update/revoke/quarantine lifecycle.
+- Isolated Node.js 26 LTS TypeScript UI plugin worker with declarative UI output.
+- Unified search across authorised conversations, memory, projects, Knowledge, files, research, skills and Astral Studio.
 - Agent registry, task delegation, reliability history and shared-context minimisation.
 - Personal Projects Dashboard and long-running task management.
 - Astral Studio for original creative work with provenance/versioning and private-by-default storage.
@@ -233,7 +240,8 @@ Deliver:
 - Long-run, crash, recovery, backup/restore and migration tests.
 - Target-laptop performance, thermal, battery, CPU/RAM/VRAM and responsiveness report.
 - PKGBUILD, clean install/uninstall, upgrade/downgrade/rollback.
-- SBOM, licence notices, model/asset provenance and GitHub artifact attestations.
+- SBOM, licence notices, model/asset provenance and GitHub artifact attestations per LICENSING_POLICY.md.
+- Public-release project-name/brand and character/voice IP review; unresolved rights block Stable.
 - Offline/degraded-mode verification.
 - First-run installer/setup wizard for compatibility, components, model/voice selection, permissions and self-test.
 - User guide, troubleshooting, developer docs and release notes.
