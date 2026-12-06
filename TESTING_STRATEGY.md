@@ -114,3 +114,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test provider capability declarations against actual structured output, tool calls, streaming, context limits and error handling.
 - Test timeouts, TLS verification, redirects, oversized responses, cancellation, retries and provider outages.
 - Verify privacy filtering and provider eligibility checks occur before any external context is sent.
+## Local coordinator model evaluation
+- Benchmark Granite 4.2 3B GGUF Q4_K_M at 4K context first; compare Qwen3.5 2B under the same harness.
+- Measure cold load, time-to-first-token, tokens/sec, peak RAM/VRAM, GPU offload, CPU load, thermals, idle overhead and sustained-run stability.
+- Evaluate Helena-specific task decomposition, tool selection/argument correctness, structured outputs, instruction following, multilingual behaviour, hallucination rate and recovery from malformed outputs.
+- Verify the model cannot override Rust permissions, spending rules or memory policy.
+- Test low-memory fallback, model unload/swap, context truncation and cancellation.
+- Store exact model revision/hash, quantisation, licence and benchmark results; do not bundle or commit model weights.
