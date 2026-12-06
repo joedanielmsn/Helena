@@ -45,3 +45,13 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test gRPC deadlines, cancellation, streaming flow control, bounded concurrency, backpressure, worker crashes and core shutdown.
 - Benchmark IPC latency, throughput, CPU/RAM overhead and reconnect behaviour on the target laptop; ensure idle event streams do not create meaningful background load.
 - Add Windows named-pipe transport tests when the Windows compatibility layer is scheduled; do not claim cross-platform IPC support before those tests pass.
+
+## Python worker and local inference validation
+- Verify grpc.aio ↔ Rust Tonic interoperability using the shared generated Protobuf contracts.
+- Test asyncio responsiveness under slow I/O, cancellation, CPU-heavy workloads and worker overload; confirm blocking work is isolated.
+- Test uv lock reproducibility and clean installation in an isolated environment without changing system Python.
+- Test worker crash/restart, dependency incompatibility, graceful shutdown and bounded resource use.
+- Validate llama-server lifecycle supervision, local-only binding, health checks, model load/unload, cancellation, streaming responses and crash recovery.
+- Benchmark several small/medium GGUF quantisations on the actual laptop, recording prompt processing, generation speed, RAM, VRAM, thermals, context size and UI responsiveness.
+- Test partial GPU offload and CPU-only fallback; reserve VRAM for the desktop compositor and holographic renderer.
+- Do not set a default model or claim a model size will fit until measured on the target machine.
