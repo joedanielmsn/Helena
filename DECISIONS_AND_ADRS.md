@@ -393,3 +393,21 @@ Sources checked 2026-12-06:
 8. Benchmark against native Rust provider adapters. If provider identity cannot be controlled before dispatch, FreeLLMAPI cannot be used as a runtime backend.
 
 Until all conditions pass, FreeLLMAPI remains an optional research/prototype candidate, not a production dependency.
+
+
+## Account connector authorization architecture — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-045 | OAuth Authorization Code + PKCE S256 via system browser and loopback callback; OIDC only for identity; scoped/revocable connector capabilities | Selected architecture; provider-specific connectors pending D-043 review |
+
+### D-045 rationale and boundaries
+Use RFC 8252 and RFC 9700 native-app guidance: external browser, Authorization Code + PKCE S256, ephemeral loopback callback, one-time state, exact callback validation, issuer binding and immediate callback listener shutdown. Never embed provider login pages, use implicit/password grants, scrape login forms, import browser cookies or collect account passwords. Use Rust `oauth2` 5.x for OAuth primitives and `openidconnect` 4.x for OIDC only when required; pin/audit dependencies and configure reqwest with redirects disabled and strict HTTPS/host allowlists.
+
+Store tokens only through the Secret Service/keyring abstraction. Minimise scopes; separate read from write/send/publish grants; support refresh-token rotation and revocation where available. Connector installation, account authorization and capability grants are distinct steps. Default to read-only. Sending messages, publishing, contacting people or other consequential external actions require owner confirmation at the point of action. Do not autonomously create external accounts or social profiles in Desktop 1.0. Every connector must pass D-043 age/audience/region/privacy/terms review; an OAuth grant does not override platform age or product restrictions.
+
+Research references:
+- RFC 9700: https://www.rfc-editor.org/rfc/rfc9700.html
+- RFC 8252: https://www.rfc-editor.org/rfc/rfc8252.html
+- OpenID Connect Core 1.0: https://openid.net/specs/openid-connect-core-1_0.html
+- Rust oauth2: https://docs.rs/oauth2/latest/oauth2/
+- Rust openidconnect: https://docs.rs/openidconnect/latest/openidconnect/
