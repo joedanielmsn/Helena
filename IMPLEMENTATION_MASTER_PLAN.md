@@ -116,10 +116,10 @@ This is a predetermined verification phase, not an architecture-planning phase. 
 
 Tasks:
 - Inventory repository state, branches, uncommitted changes and existing work. Preserve all existing work.
-- Capture exact CachyOS version, kernel, desktop environment/compositor, Wayland/X11 session, CPU model, GPU/VRAM, driver, CUDA/Vulkan availability, RAM, storage/free space, PipeWire, portals, AT-SPI and KWallet/Secret Service availability.
+- Capture exact Windows 11 build, desktop/window-manager and display session, CPU model, GPU/VRAM, driver, CUDA/Vulkan availability, RAM, storage/free space, MSVC/Rust/Qt/Godot/Python versions, audio devices, UIA/capture capabilities and Windows credential-vault availability.
 - Verify the pinned toolchain and selected dependencies are installable in isolated environments. Do not install system-wide dependencies without approval.
-- Run the Qt 6.12.x prototype and minimal GTK4 comparison; record transparency, window behaviour, accessibility, multi-monitor/DPI, GPU/CPU/RAM and compositor results.
-- Run the Godot 4 transparent overlay prototype and record the same target-machine evidence.
+- Run the Qt 6.12.x Windows prototype; record transparency, window behavior, accessibility, multi-monitor/DPI, GPU/CPU/RAM and DWM results. GTK4 is not a Desktop 1.0 dependency.
+- Run the Godot 4 Windows transparent overlay prototype and record alpha compositing, always-on-top, click-through, DPI, multi-monitor, crash recovery and resource evidence.
 - Benchmark Granite/Qwen only after the owner approves the model downloads. Do not download weights automatically.
 - Benchmark voice models only after the owner selects/approves the model packs; audit all model archive licences.
 - Verify Bubblewrap, user namespaces, Landlock, seccomp profiles, XDG portals, EIS and AT-SPI. If required sandboxing cannot be established, refuse untrusted execution.
