@@ -317,3 +317,7 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Do not clone or closely imitate a real voice actor or other person's voice. Use properly licensed synthetic voices and keep the voice selection owner-controlled.
 - Every shipped asset/model/voice records creator, source URL or origin, exact version/hash, licence, attribution and redistribution rights. Unknown or incompatible provenance blocks Stable release.
 - Run the public-release IP/brand checklist before packaging; unresolved rights are release blockers.
+
+
+## Permission implementation reference
+PERMISSION_CATALOG.md is authoritative for capability names, risk levels, default states, scope semantics and confirmation rules. Do not create undocumented capability shortcuts. Every permission check must identify principal, resource, operation, purpose, data class and grant; recheck immediately before execution. Grants never propagate implicitly to child agents or plugins.
