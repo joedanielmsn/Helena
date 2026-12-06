@@ -128,3 +128,18 @@ Research references:
 - Tokio UnixListener: https://docs.rs/tokio/latest/tokio/net/struct.UnixListener.html
 - Qt local sockets: https://doc.qt.io/qt-6/qlocalsocket.html and https://doc.qt.io/qt-6/qlocalserver.html
 - gRPC UDS addressing: https://github.com/grpc/grpc/blob/master/doc/naming.md
+
+## Python intelligence services — selected architecture
+Use CPython with asyncio and the stable gRPC AsyncIO API (grpc.aio) for Python-based AI adapters, specialist-worker integrations, and skills that genuinely benefit from Python libraries. Rust remains the sole central coordinator and policy authority. Python services are workers: they receive bounded jobs through versioned Protobuf/gRPC contracts, return structured results with provenance, and cannot directly alter core identity, memory policy, permissions or spend limits.
+
+Prefer a small set of long-lived, purpose-specific worker processes over one process per skill or one enormous Python monolith. Start with a single managed Python worker service and split services only when dependency conflicts, fault isolation, GPU/resource contention or security boundaries justify it. Keep CPU-heavy or blocking operations out of asyncio event-loop threads; use bounded process pools or dedicated external worker processes. Use explicit concurrency limits, deadlines, cancellation and graceful shutdown. Do not make free-threaded CPython a 1.0 requirement.
+
+**Framework policy:** Do not adopt a general-purpose agent framework (for example, a framework that owns planning, tool permissions, memory or routing) as Helena's orchestration foundation. Implement orchestration and policy in Rust. Python should use direct provider SDKs/adapters and small focused libraries. Use Pydantic only at untrusted JSON/configuration boundaries where schema validation adds value; Protobuf remains the canonical service contract. Do not add FastAPI for internal RPC because gRPC is already the selected service interface.
+
+**Python environment:** Use pyproject.toml plus uv for Python project/dependency management and a committed uv.lock for reproducible environments. Keep the interpreter version and dependency groups explicitly pinned/validated in CI. Do not install project dependencies into CachyOS's system Python; use isolated project/runtime environments. Select the exact CPython minor release after checking wheel availability for the chosen AI dependencies on CachyOS.
+
+Research references:
+- gRPC Python AsyncIO API (stable API, thread affinity and blocking-call caveats): https://grpc.github.io/grpc/python/grpc_asyncio.html
+- Python threading/GIL and process guidance: https://docs.python.org/3.13/library/threading.html
+- Python free-threading status and extension compatibility: https://docs.python.org/3.13/howto/free-threading-python.html and https://docs.python.org/3.13/howto/free-threading-extensions.html
+- uv project management and lock/sync: https://docs.astral.sh/uv/guides/projects/ and https://docs.astral.sh/uv/concepts/projects/sync/
