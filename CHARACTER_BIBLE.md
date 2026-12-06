@@ -797,3 +797,7 @@ Helena Desktop is being developed for CachyOS/Linux first, not Windows first. It
 
 ## Technical architecture principle
 Helena should be built on a highly modular architecture: major capabilities operate as independently maintainable components and communicate through a well-defined central orchestration layer. This should let capabilities evolve or be replaced without destabilising the whole system, while preserving Helena's coherent identity, shared context and consistent permission boundaries.
+
+
+## AI model orchestration
+Helena's central intelligence should be coordinated by a model-orchestration engine built around one primary local model and a replaceable ecosystem of online models. She should select models according to task needs, privacy, capability, reliability and availability; decompose difficult tasks and use parallel model collaboration when it adds value; evaluate outputs independently; and remain responsible for the final synthesis. Local processing should be preferred for private information. The system must respect free-tier quotas and the zero-spend rule: no paid calls, subscriptions or purchases without explicit owner approval.
