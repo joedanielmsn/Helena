@@ -70,7 +70,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P3-05 Accessibility — keyboard navigation, screen-reader labels, scaling, contrast and reduced motion. Depends: P3-02.
 - [ ] P3-06 Conversation UI — unified text/file/image/voice presentation and history navigation. Depends: P3-03.
 - [ ] P3-07 Godot process supervisor — start/stop/health/restart and renderer bridge. Depends: P2-02/P0-05.
-- [ ] P3-08 Character scene/rig — import licensed assets, rig, face, eyes, gaze and skeletal animation. Depends: P3-07; asset approval required.
+- [ ] P3-08 Character scene/rig — create/import original or explicitly licensed assets, rig, face, eyes, gaze and skeletal animation. No copied/traced game assets, dialogue, music or voice recordings; no voice cloning. Depends: P3-07; asset approval and provenance required.
 - [ ] P3-09 Animation state system — emotion/attention/gesture/lip-sync states with smooth transitions. Depends: P3-08.
 - [ ] P3-11 Localisation framework — prepare UI strings, locale selection, plural/date/number formatting and translation extraction. Depends: P3-02. Accept: locale can change without rebuilding UI; untranslated strings have safe fallback.
 - [ ] P3-12 Command palette/custom layouts — keyboard-first command palette, user-configurable panels/layouts and persistence. Depends: P3-03. Accept: shortcuts, search, layout save/restore and accessibility tests pass.
@@ -149,12 +149,13 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P7-04 Reliability — long-run, crash, recovery, duplicate-action, backup and restore tests. Depends: P7-02.
 - [ ] P7-05 Performance — target-laptop CPU/RAM/VRAM/GPU/thermal/battery/latency report. Depends: P7-02.
 - [ ] P7-06 Packaging — PKGBUILD, dependencies, desktop entry, systemd user units and clean uninstall. Depends: P7-03/P7-04.
-- [ ] P7-07 Release integrity — SBOM, licence notices, model/asset provenance and GitHub attestations. Depends: P7-06.
+- [ ] P7-07 Release integrity — SBOM, licence notices, model/asset provenance and GitHub attestations. Depends: P7-06. Accept: every shipped visual/audio/text asset has creator/source/hash/licence/attribution and redistribution record.
 - [ ] P7-08 Update/rollback — package-manager-led updates, verification, user approval and data-preserving rollback. Depends: P7-06.
 - [ ] P7-09 Documentation — setup, user guide, troubleshooting, developer guide, privacy and release notes. Depends: P7-01..P7-08.
 - [ ] P7-11 First-run installer/setup wizard — compatibility check, components, model/voice selection, permissions, API setup, self-test and guided introduction. Depends: P7-06/P7-09. Accept: optional permissions are separate, no automatic model download, no paid setup and recovery path exists.
+- [ ] P7-13 Public-release IP/brand review — review project name, logo, character design, voice profile, game-inspired references, bundled art/audio/text and third-party assets for rights and redistribution compatibility. Depends: P0-10/P3-08/P7-07. Accept: written provenance/rights checklist complete; unresolved rights block Stable release.
 - [ ] P7-12 Data import/export and portability — documented Markdown/JSON export, validated import preview, provenance preservation, sensitive-data exclusions and encrypted full backup option. Depends: P2-17/P4-13/P7-03. Accept: round-trip tests preserve IDs/links/versions; secrets and credentials are never exported by default.
-- [ ] P7-10 Gate G7 — owner 1.0 acceptance and Stable release approval. Depends: P7-01..P7-12.
+- [ ] P7-10 Gate G7 — owner 1.0 acceptance and Stable release approval. Depends: P7-01..P7-13.
 
 ## Global completion evidence
 For every task, attach requirement links, branch/commit, changed files, commands, build/lint/type/security/test results, acceptance evidence, resource measurements, licence/privacy/security review, deviations and rollback point. Never mark Verified without review.
