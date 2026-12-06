@@ -337,3 +337,11 @@ Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract.
 - Verify no GPS/precise location permission is requested and no precise coordinates are persisted.
 - Test Open-Meteo rate limits, attribution, response validation, cache expiry, stale-data labels, provider outage and offline fallback.
 - Verify the adapter is disabled when non-commercial terms are incompatible or no longer current; no paid fallback or account creation.
+
+
+## MPRIS media widget tests
+- Verify MPRIS 2.2 discovery and metadata handling with compliant test players.
+- Verify per-player read and control grants are independent and revocable.
+- Verify only Play/Pause/Next/Previous/optional seek are exposed; OpenUri, Quit and playlist modification are unavailable.
+- Verify player disappearance, malformed metadata, unsupported methods and D-Bus errors fail gracefully.
+- Verify listening metadata is not persisted or disclosed to remote models by default.
