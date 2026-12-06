@@ -113,7 +113,7 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Use CPython asyncio and grpc.aio for internal service communication; pin compatible dependencies and generate Protobuf bindings from shared schemas.
 - Never block the asyncio event loop with CPU-heavy or blocking work. Use bounded process pools or separately supervised workers.
 - Bound worker concurrency, queues, memory, execution time and external API calls. Propagate cancellation and deadlines.
-- Use uv, pyproject.toml and committed uv.lock; use isolated environments and never mutate the CachyOS system Python environment.
+- Use uv, pyproject.toml and committed uv.lock; use isolated environments and never mutate the system Python environment; use the project-managed Windows virtual environment.
 - Do not introduce a general-purpose agent framework as an authority for orchestration, permissions or memory. Prefer small explicit adapters.
 - Validate untrusted JSON/configuration at ingress; use Protobuf as the canonical internal service contract.
 - Test worker crash/restart, cancellation, overload, dependency failure and graceful shutdown.
