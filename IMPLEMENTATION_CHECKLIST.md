@@ -71,7 +71,9 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P3-07 Godot process supervisor — start/stop/health/restart and renderer bridge. Depends: P2-02/P0-05.
 - [ ] P3-08 Character scene/rig — import licensed assets, rig, face, eyes, gaze and skeletal animation. Depends: P3-07; asset approval required.
 - [ ] P3-09 Animation state system — emotion/attention/gesture/lip-sync states with smooth transitions. Depends: P3-08.
-- [ ] P3-10 Gate G3 — shell/renderer integration. Depends: P3-01..P3-09. Accept: independent recovery, responsive UI and no placeholder-only critical flows.
+- [ ] P3-11 Localisation framework — prepare UI strings, locale selection, plural/date/number formatting and translation extraction. Depends: P3-02. Accept: locale can change without rebuilding UI; untranslated strings have safe fallback.
+- [ ] P3-12 Command palette/custom layouts — keyboard-first command palette, user-configurable panels/layouts and persistence. Depends: P3-03. Accept: shortcuts, search, layout save/restore and accessibility tests pass.
+- [ ] P3-10 Gate G3 — shell/renderer integration. Depends: P3-01..P3-12. Accept: independent recovery, responsive UI and no placeholder-only critical flows.
 
 ## Phase 4 — Intelligence, memory and voice
 
@@ -91,7 +93,9 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P4-14 Obsidian interoperability — optional external editor, conflict detection and reindex. Depends: P4-09/P4-10.
 - [ ] P4-15 Audio I/O and ASR/VAD — CPAL/PipeWire, sherpa-onnx, Zipformer/Whisper and Silero. Depends: P2-03/P0-07.
 - [ ] P4-16 TTS and turn-taking — Kokoro/Matcha, selectable voice, barge-in, cancellation and lip-sync events. Depends: P4-15/P3-09.
-- [ ] P4-17 Gate G4 — intelligence/memory/voice acceptance. Depends: P4-01..P4-16. Accept: policy isolation, evaluation results and privacy tests pass.
+- [ ] P4-18 Ambient sound classification — YAMNet ONNX through ONNX Runtime CPU, separate opt-in microphone permission and event-confidence handling. Depends: P4-15/P2-03. Accept: model provenance verified, reference-output comparison passes, no raw audio retained, low-stakes labels only.
+- [ ] P4-19 Wake controls — implement wake-key and optional local wake-word lifecycle, false-activation controls and visible listening state. Depends: P4-15/P4-16. Accept: wake-key and wake-word can be separately configured/revoked; no hidden recording or raw-audio retention.
+- [ ] P4-17 Gate G4 — intelligence/memory/voice acceptance. Depends: P4-01..P4-19. Accept: policy isolation, evaluation results and privacy tests pass.
 
 ## Phase 5 — Daily desktop operation
 
@@ -107,6 +111,9 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P5-10 Security/privacy centre — active grants, audit, data flows, revocation and emergency pause. Depends: P2-03/P2-13/P2-15.
 - [ ] P5-11 Unified search — memory, projects, files, conversations, skills and authorised sources. Depends: P4-12/P5-05.
 - [ ] P5-12 Resource/home dashboard — system monitor, Helena state, tasks, project progress and widgets. Depends: P2-14/P3-03.
+- [ ] P5-14 Camera portal capture — XDG Camera portal request, authorised PipeWire remote, device lifecycle, visible indicator and immediate revoke. Depends: P2-03/P0-08. Accept: no direct V4L2 consent bypass; capture stops on revoke/logout.
+- [ ] P5-15 Local vision worker — MediaPipe Holistic Tasks for bounded pose/hand/face landmarks and coarse person-presence/gesture context. Depends: P5-14/P1-02. Accept: frames are downsampled, no raw-frame retention, no identity inference, outputs carry uncertainty.
+- [ ] P5-16 Social introduction flow — detect only coarse presence when camera is enabled; wait for owner introduction, do not autonomously greet or identify guests. Depends: P5-15/P4-06. Accept: no stranger profiling and no identity claim without explicit enrolment/consent.
 - [ ] P5-13 Gate G5 — desktop-operation security review. Depends: P5-01..P5-16. Accept: all sensors/tools separate, visible, revocable and tested.
 
 ## Phase 6 — Autonomy, integrations and extensions
@@ -121,6 +128,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P6-08 Astral Studio — original creative work, versioning, provenance and private-by-default storage. Depends: P3-03/P4-09.
 - [ ] P6-09 Controlled self-improvement — isolated worktree/prototype, tests, review and rollback; no self-modifying protected core. Depends: P2-10/P6-03.
 - [ ] P6-10 Approved integrations — scoped accounts/connectors, identity transparency, message/post approval and zero-spend enforcement. Depends: P2-09/P4-04/P6-01.
+- [ ] P6-12 Familiar-person recognition gate — optional separate capability; do not implement identity recognition until owner explicitly approves a separate ADR and enrolled people give informed consent. Depends: P5-15/P2-03. Accept: disabled by default; local-only; deletion/revocation and privacy review pass, otherwise remains deferred.
 - [ ] P6-11 Gate G6 — autonomy/plugin adversarial review. Depends: P6-01..P6-12. Accept: no self-granted permissions, no secret leakage and reversible autonomy.
 
 ## Phase 7 — Helena Desktop 1.0 release
@@ -134,6 +142,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P7-07 Release integrity — SBOM, licence notices, model/asset provenance and GitHub attestations. Depends: P7-06.
 - [ ] P7-08 Update/rollback — package-manager-led updates, verification, user approval and data-preserving rollback. Depends: P7-06.
 - [ ] P7-09 Documentation — setup, user guide, troubleshooting, developer guide, privacy and release notes. Depends: P7-01..P7-08.
+- [ ] P7-11 First-run installer/setup wizard — compatibility check, components, model/voice selection, permissions, API setup, self-test and guided introduction. Depends: P7-06/P7-09. Accept: optional permissions are separate, no automatic model download, no paid setup and recovery path exists.
 - [ ] P7-10 Gate G7 — owner 1.0 acceptance and Stable release approval. Depends: P7-01..P7-11.
 
 ## Global completion evidence
@@ -153,4 +162,4 @@ Helena OS is not part of this checklist. It begins only after Helena Desktop 1.0
 - [ ] P6-12 Familiar-person recognition gate — optional separate capability; do not implement identity recognition until owner explicitly approves a separate ADR and enrolled people give informed consent. Depends: P5-15/P2-03. Accept: disabled by default; local-only; deletion/revocation and privacy review pass, otherwise remains deferred.
 - [ ] P7-11 First-run installer/setup wizard — compatibility check, components, model/voice selection, permissions, API setup, self-test and guided introduction. Depends: P7-06/P7-09. Accept: optional permissions are separate, no automatic model download, no paid setup and recovery path exists.
 
-Update Gate G5 to depend on P5-01..P5-16 and Gate G6 to depend on P6-01..P6-12. Update Gate G7 to depend on P7-01..P7-11.
+
