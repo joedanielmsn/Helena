@@ -1,28 +1,67 @@
 # Helena Decisions and Architecture Decision Records
 
 ## Governance
-Confirmed product decisions are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md and CHARACTER_BIBLE.md. Technical candidates are not decisions until an ADR is approved. Each ADR records context, options, criteria, evidence, trade-offs, licence/security/privacy impact, migration/reversal and owner approval. Hermes may research and prototype, not unilaterally lock material architecture. Keep superseded decisions and link replacements.
+Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md and CHARACTER_BIBLE.md. Technical selections and their validation gates are recorded below. The owner delegated research and technical selection to ChatGPT during planning; Hermes is an implementation executor and must not reopen or replace selected architecture without evidence and owner approval. Each ADR records rationale, trade-offs, licence/security/privacy impact, validation evidence and reversal path. Keep superseded decisions and link replacements.
 
 ## Confirmed decisions index
 | ID | Decision | Status |
 |---|---|---|
 | D-001 | Helena Desktop first; Helena OS later, CachyOS-based direction | Confirmed |
 | D-002 | CachyOS/Linux first target | Confirmed |
-| D-003 | Modular architecture and explicit interfaces | Confirmed |
+| D-003 | Modular architecture and explicit versioned interfaces | Confirmed |
 | D-004 | One local central coordinator; online specialist models/agents | Confirmed |
-| D-005 | Hybrid local-first memory; Obsidian preferred interface direction | Confirmed; implementation open |
-| D-006 | Open-source copyleft preference; GPL-3.0-or-later candidate, not formally selected | Direction confirmed; licence open |
+| D-005 | Hybrid local-first memory; Markdown canonical records, SQLite indexes; Obsidian optional | Selected direction |
+| D-006 | Copyleft project direction: GPL-3.0-or-later code; CC BY-SA 4.0 documentation | Selected direction; final provenance audit pending |
 | D-007 | Stable and Experimental release channels only | Confirmed |
 | D-008 | Dedicated replaceable holographic renderer | Confirmed |
 | D-009 | Central permission enforcement outside model authority | Confirmed |
 | D-010 | Zero spending without explicit owner approval | Confirmed |
 | D-011 | Feature-rich Helena Desktop 1.0 baseline | Confirmed |
 | D-012 | GitHub primary project tracker; owner may request ChatGPT review | Confirmed |
-| D-013 | Hermes handles routine work; owner approves major architecture, consequential system changes and spending | Confirmed |
-| D-014 | Owner-reported ASUS TUF A15, Ryzen 7 170 (verify exact identifier), 16 GB RAM, RTX 3050 Laptop 4 GB VRAM | Reported; audit pending |
+| D-013 | Hermes handles implementation; major architecture/system changes and spending require owner approval | Confirmed |
+| D-014 | Owner-reported ASUS TUF A15, Ryzen 7 170 (verify exact identifier), 16 GB RAM, RTX 3050 Laptop 4 GB VRAM | Reported; target preflight pending |
+| D-015 | Rust core runtime | Selected |
+| D-016 | Tokio async runtime | Selected |
+| D-017 | Protobuf/gRPC backend; JSON-RPC local UI/renderer bridges | Selected |
+| D-018 | CPython workers with asyncio/grpc.aio; no framework owns orchestration | Selected |
+| D-019 | llama.cpp/llama-server with GGUF local inference | Selected |
+| D-020 | Markdown canonical memory + SQLx/SQLite FTS5; no separate vector DB by default | Selected |
+| D-021 | sherpa-onnx local speech toolkit | Selected |
+| D-022 | Godot 4 separate-process holographic renderer | Selected direction; prototype pending |
+| D-023 | Wasmtime/WASM plus Bubblewrap/Landlock/seccomp layered isolation | Selected direction; kernel validation pending |
+| D-024 | CachyOS/Arch PKGBUILD; signed release provenance/attestations | Selected direction; packaging validation pending |
+| D-025 | GPL-3.0-or-later source; CC BY-SA 4.0 docs; contributor copyright retained | Selected direction; full audit pending |
+| D-026 | Secret Service/keyring credentials; age-format encrypted backups | Selected direction; KWallet validation pending |
+| D-027 | Rust Model Gateway; fail-closed zero-spend policy | Selected |
+| D-028 | Granite 4.2 3B Q4_K_M primary benchmark; Qwen3.5 2B comparison | Shortlist; production model pending benchmark |
+| D-029 | Zipformer/Whisper ASR, Silero VAD, Kokoro/Matcha TTS shortlist | Shortlist; model/voice pending benchmark |
+| D-030 | fastembed-rs + multilingual-e5-small embeddings | Selected direction; retrieval evaluation pending |
+| D-031 | CPAL 0.18.x audio I/O; PipeWire preferred on Linux | Selected direction; target validation pending |
+| D-032 | Qt 6.12.x + thin C++17 host + Qt Quick/QML | Selected direction; target/GTK4 comparison pending |
+| D-033 | Official Rust rmcp MCP client for external tool servers | Selected |
+| D-034 | sysinfo + optional NVML; Rust-owned resource scheduler | Selected direction; target validation pending |
+| D-035 | SQLx 0.9.x + bundled SQLite; Apalis SQLite durable jobs | Selected direction; integration validation pending |
+| D-036 | Buf schema governance; Tonic/Prost and grpcio-tools generation | Selected |
+| D-037 | tracing/structlog diagnostics; cargo-deny/pip-audit security checks | Selected |
+| D-038 | CPython 3.14 GIL-enabled + uv lockfile | Selected |
+| D-039 | XDG portals + PipeWire/EIS; AT-SPI; cap-std | Selected direction; CachyOS validation pending |
+| D-040 | Playwright Python dedicated Chromium; Tokio process + Bubblewrap/cap-std | Selected direction; profile validation pending |
 
-## Provisional technical candidates — not decisions
-Rust core/runtime; Python AI/provider adapters and skills; TypeScript UI if applicable; Qt/QML, Tauri, GTK or Slint shell; Godot renderer; llama.cpp inference with optional vLLM/ONNX; Markdown plus SQLite memory; typed in-process interfaces then IPC if justified; Protocol Buffers/gRPC/MCP as optional; CachyOS/Arch-compatible packaging. Validate compatibility, licence, security, performance, accessibility and maintainability.
+## Remaining ADR validation map
+| ADR | Area | Current status |
+|---|---|---|
+| ADR-001 | Project licensing and contribution provenance | D-025 selected direction; complete exact dependency/asset audit before shipping |
+| ADR-002 | Core/runtime/language/toolchain | D-015, D-016, D-018, D-038 selected |
+| ADR-003 | Qt desktop shell | D-032 selected direction; Qt/GTK4 target prototype pending |
+| ADR-004 | Holographic renderer | D-022 selected direction; Godot target prototype pending |
+| ADR-005 | Local inference and coordinator model | D-019 selected; D-028 model benchmark pending |
+| ADR-006 | Speech and audio | D-021, D-029, D-031 selected; model/voice and target tests pending |
+| ADR-007 | Memory and Obsidian integration | D-020, D-030 selected; retrieval evaluation pending; Obsidian optional |
+| ADR-008 | IPC and schema governance | D-017, D-036 selected |
+| ADR-009 | Tool/plugin security and desktop control | D-023, D-033, D-039, D-040 selected; sandbox/portal tests pending |
+| ADR-010 | Packaging, updates and rollback | D-024 selected direction; PKGBUILD validation pending |
+| ADR-011 | CI, dependency security and release integrity | D-024, D-036, D-037 selected; CI implementation pending |
+| ADR-012 | Credential storage and encrypted backups | D-026 selected direction; KWallet/restore validation pending |
 
 ## ADR template
 ### ADR-NNN: [Title]
@@ -39,25 +78,12 @@ Rust core/runtime; Python AI/provider adapters and skills; TypeScript UI if appl
 **Security/privacy/licence review:**  
 **Migration and reversal plan:**
 
-## Initial ADR backlog
-- [ ] ADR-001 Formal project licence and contribution policy.
-- [ ] ADR-002 Core language/runtime and repository structure.
-- [ ] ADR-003 Desktop shell framework.
-- [ ] ADR-004 Holographic renderer and asset pipeline.
-- [ ] ADR-005 Local inference backend and initial model profile.
-- [ ] ADR-006 Speech recognition, synthesis and wake controls.
-- [ ] ADR-007 Memory canonical format, indexing and Obsidian integration.
-- [ ] ADR-008 In-process/IPC and schema strategy.
-- [ ] ADR-009 Tool/plugin execution and sandbox model.
-- [ ] ADR-010 Packaging, installation, updates and rollback.
-- [ ] ADR-011 CI, branch protection and contribution workflow.
-- [ ] ADR-012 Data directories, backup encryption and key management.
-
-Do not mark an ADR Accepted until evidence is recorded and the owner approves.
+## ADR governance and completion rule
+The selected directions are recorded in D-015 through D-040. A validation-pending ADR is not an invitation for Hermes to choose a replacement: Hermes must run the prescribed test, record exact versions/results and report pass/fail. If a material requirement fails, stop that workstream and ask the owner/ChatGPT to review the evidence and decide whether to amend the ADR. No silent substitutions. Mark an ADR Accepted for release only when its stated validation gates, licence review and evidence are complete.
 
 
 ## Desktop framework research update — 2026-12-06
-**Recommendation only; owner decision pending.** Qt 6 with Qt Quick/QML is the leading candidate for Helena's primary desktop shell. Reasons: mature declarative animated UI, native desktop toolkit, C++ integration, and a cleaner separation from the Rust core than embedding all product UI in a webview. Tauri remains viable but its Linux WebKitGTK/NVIDIA rendering caveats are a notable risk for the target laptop. GTK 4 is a strong Linux-native alternative. Slint is promising but needs more validation for the required desktop-window behaviours.
+**Selected implementation direction; target validation pending.** Qt 6.12.x with Qt Quick/QML is the chosen primary desktop-shell direction. Reasons: mature declarative animated UI, native desktop toolkit, C++ integration, and a cleaner separation from the Rust core than embedding all product UI in a webview. Tauri remains viable but its Linux WebKitGTK/NVIDIA rendering caveats are a notable risk for the target laptop. GTK 4 is a strong Linux-native alternative. Slint is promising but needs more validation for the required desktop-window behaviours.
 
 Qt licensing is module-specific. GPLv3-only Qt modules may fit the intended copyleft direction, but the exact module set and all transitive dependencies must be audited. Do not assume all Qt modules share one licence.
 
