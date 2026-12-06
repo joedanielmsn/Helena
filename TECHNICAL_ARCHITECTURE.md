@@ -1,6 +1,6 @@
 # Helena Technical Architecture
 
-**Status:** Provisional architecture framework. Technology choices require evidence and ADR approval.
+**Status:** Provisional architecture framework. Qt 6 with Qt Quick/QML is the owner-approved leading desktop-shell candidate; final lock-in remains subject to the CachyOS prototype and licence audit.
 
 ## Principles
 Modular, replaceable components; explicit versioned contracts; one local central coordinator; online models/agents as untrusted specialists; independent permission enforcement; local-first privacy; fault isolation without premature microservices; resource-aware operation on the reported 16 GB RAM / 4 GB VRAM laptop; CachyOS first; open-source and licence compliance.
@@ -91,4 +91,4 @@ Record measured results, exact OS/desktop/compositor/driver versions, test code 
 - GTK Wayland and opacity: https://docs.gtk.org/gtk4/wayland.html and https://docs.gtk.org/gtk4/method.Widget.set_opacity.html
 - Slint window API and licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
 
-**Status:** Qt 6/QML recommended for prototyping; no framework selected or approved yet.
+**Status:** Qt 6/QML approved as the leading implementation candidate, subject to prototype acceptance tests and exact-module licence audit. Alternative comparison remains required before final lock-in.
