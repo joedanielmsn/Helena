@@ -236,3 +236,10 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Job payloads must be typed/versioned and contain IDs/references rather than credentials.
 - All retried external side effects require idempotency keys and duplicate-suppression safeguards.
 - Back up SQLite databases consistently with WAL state and canonical Markdown records.
+## Protobuf and generated contract standards
+- Shared .proto files are the single source of truth for cross-language gRPC contracts.
+- Use Buf format/lint and breaking-change checks in CI.
+- Use versioned package namespaces and never reuse field numbers or removed field names.
+- Generate Rust with tonic-prost-build and Python with grpcio-tools using pinned versions.
+- Never manually edit generated code; CI must detect stale generated outputs.
+- Version durable job payloads independently from RPC message schemas.
