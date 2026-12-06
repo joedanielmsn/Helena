@@ -201,3 +201,12 @@ LiteLLM was evaluated but not selected for 1.0 because a separate proxy duplicat
 Granite 4.2 3B is the primary benchmark candidate because its official model card lists reasoning, tool calling, agentic workflows and multilingual dialogue, and IBM publishes an official GGUF distribution for llama.cpp. Q4_K_M is approximately 2.24 GB. Begin with a 4,096-token context and adaptive CPU/GPU offload; do not assume full GPU residency on the reported 4 GB VRAM laptop.
 
 Qwen3.5 2B is a smaller Apache-2.0 comparison candidate with published tool-use evaluations, but its official model card frames intended use primarily as prototyping/research, so it is not assumed suitable for production coordination. Evaluate both using Helena-specific tool, planning, permission, instruction-following, multilingual, latency and resource tests. No production default is locked until target-machine evidence exists. Model weights are downloaded only after user selection and are never committed to Git.
+## Voice model shortlist — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-029 | sherpa-onnx Zipformer INT8 streaming English ASR + Whisper multilingual fallback; Silero VAD; Kokoro 82M English v0.19 TTS + Matcha fallback | Benchmark shortlist selected; final voice/model profile pending |
+
+### D-029 rationale and boundaries
+Use the documented sherpa-onnx streaming Zipformer English INT8 model as the primary low-latency ASR candidate. It is English-only and trained on LibriSpeech, so test conversational speech, accents and noise. Use a small multilingual Whisper model as a non-streaming fallback for completed utterances/language coverage. Use Silero VAD locally for speech segmentation. For TTS, benchmark Kokoro 82M English v0.19 through sherpa-onnx as the quality/multi-speaker candidate and Matcha English LJSpeech as the smaller fallback. Let the user select a speaker; do not hardcode a voice identity or clone real people.
+
+Kokoro weights/voicepacks are Apache-2.0, but eSpeak NG phonemisation/data has a separate GPLv3 licence. Audit all files in the actual archive and include correct notices; do not attribute one licence to an entire archive without verification. Rust owns mic permission, visible indicator, buffers, retention, VAD/ASR/TTS lifecycle, barge-in and cancellation. No raw-audio retention by default; speaker identification remains off unless explicitly enabled with informed consent.
