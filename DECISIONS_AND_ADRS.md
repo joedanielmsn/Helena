@@ -59,6 +59,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-051 | Original Helena character/voice/creative assets with complete provenance; no redistributed game assets or voice cloning | Confirmed release policy; final brand/IP review pending |
 | D-052 | TypeScript UI plugins run as isolated Node.js 26 LTS workers; WASM components remain a separate portable plugin runtime | Selected direction; worker/sandbox/UI conformance pending |
 | D-053 | Weather widget uses local world clock and optional Open-Meteo non-commercial API adapter with manual city selection and CC BY attribution | Selected direction; current terms and offline/cache tests pending |
+| D-054 | Use MPRIS 2.2 over the session D-Bus for opt-in local media metadata and basic playback controls | Selected direction; player compatibility and permission tests pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -80,6 +81,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-016 | Original character, voice and creative asset provenance | D-051 confirmed; public-release brand/IP review pending |
 | ADR-017 | TypeScript UI plugin worker and declarative UI contract | D-052 selected; sandbox/ABI validation pending |
 | ADR-018 | Weather/world-clock widget and data provider | D-053 selected; non-commercial eligibility and terms recheck required |
+| ADR-019 | Local media-control widget | D-054 selected; MPRIS player compatibility pending |
 
 ## ADR template
 ### ADR-NNN: [Title]
@@ -435,3 +437,14 @@ Sources:
 - Terms and rate limits: https://open-meteo.com/en/terms
 - API and attribution summary: https://open-meteo.com/
 - Data licence: https://open-meteo.com/en/license
+
+
+## D-054 — Local media controls
+| ID | Decision | Status |
+|---|---|---|
+| D-054 | Use MPRIS 2.2 over the session D-Bus for opt-in local media metadata and basic playback controls | Selected direction; player compatibility and permission tests pending |
+
+### D-054 rationale and boundaries
+MPRIS 2.2 is the standard D-Bus interface for discovering compliant media players, reading playback metadata/state and issuing basic playback controls. Use it rather than app-specific integrations. The 1.0 widget is per-player opt-in and limited to metadata plus Play/Pause/Next/Previous and optional seek. Do not expose OpenUri, Quit, playlist modification or media-file access in 1.0. Keep all operations local; never send track metadata to remote models unless separately authorised as personal data.
+
+Source: https://specifications.freedesktop.org/mpris/latest/
