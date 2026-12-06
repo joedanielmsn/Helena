@@ -149,7 +149,7 @@ Deliver:
 - Structured security audit events and emergency pause.
 - sysinfo/NVML telemetry and Rust resource scheduler.
 
-**Gate G2:** Permission tests pass; no untrusted worker runs unsandboxed; credentials have no plaintext fallback; crash/restart and database recovery work; core remains responsive under resource pressure.
+**Gate G2:** Permission tests pass; no untrusted worker runs unsandboxed; credentials have no plaintext fallback; crash/restart, encrypted backup/restore and database recovery work; core remains responsive under resource pressure.
 
 ### Phase 3 — Desktop shell and hologram
 
@@ -164,7 +164,7 @@ Deliver:
 - Localisation framework, locale selection and translation extraction.
 - Keyboard-first command palette and persisted custom panel/workspace layouts.
 
-**Gate G3:** Main shell and renderer run independently; renderer crash does not crash core/conversation; reconnect and window behaviour pass; UI has no placeholder-only critical flows.
+**Gate G3:** Main shell, system tray, widget host and renderer run independently; renderer crash does not crash core/conversation; reconnect and window behaviour pass; UI has no placeholder-only critical flows.
 
 ### Phase 4 — Intelligence, memory and voice
 
@@ -182,7 +182,7 @@ Deliver:
 - Separate opt-in ambient sound classification using YAMNet ONNX/ONNX Runtime CPU.
 - Configurable wake-key and optional local wake-word activation with visible listening state.
 
-**Gate G4:** Coordinator cannot override permissions or spending policy; memory retrieval meets the curated evaluation set; memory deletion propagates to derived indexes; voice meets measured latency/quality targets; no raw audio retained by default.
+**Gate G4:** Coordinator and personality/behaviour runtime cannot override permissions or spending policy; Character Bible evaluations and memory retrieval meet curated quality sets; memory deletion propagates to derived indexes; voice meets measured latency/quality targets; no raw audio retained by default.
 
 ### Phase 5 — Daily desktop operation
 
@@ -201,7 +201,7 @@ Deliver:
 - Home/dashboard, system/resource monitor, project progress and activity timeline.
 - Security Centre, permission manager, privacy dashboard, audit viewer and emergency pause.
 
-**Gate G5:** Screen/input/clipboard/files/browser/terminal permissions remain separate and revocable; no hidden capture; browser profile is isolated; no model-generated shell injection; all consequential external actions require confirmation.
+**Gate G5:** Screen/input/clipboard/files/browser/terminal permissions remain separate and revocable; no hidden capture; browser profile is isolated; reminders survive restart and respect time zones/DND; no model-generated shell injection; all consequential external actions require confirmation.
 
 ### Phase 6 — Autonomy, integrations and extensions
 
@@ -233,7 +233,19 @@ Deliver:
 - User guide, troubleshooting, developer docs and release notes.
 - Stable and Experimental channel process.
 
-**Gate G7:** Every 1.0 requirement is implemented or has an owner-approved documented exception; all critical tests pass; no unresolved critical security/privacy/licence issue; install/upgrade/rollback verified; owner signs off.
+**Gate G7:** Every 1.0 requirement is implemented or has an owner-approved documented exception; import/export and encrypted backup/restore pass; all critical tests pass; no unresolved critical security/privacy/licence issue; install/upgrade/rollback verified; owner signs off.
+
+## 6A. Product-completeness requirements added during traceability review
+
+The following explicit tasks close gaps found between the feature inventory and the implementation checklist:
+- P2-17: consistent encrypted backup/restore, integrity checks and granular restore.
+- P3-13: system-tray lifecycle, close-to-hide and explicit exit confirmation.
+- P3-14: safe built-in widget host with versioned capability declarations.
+- P4-22: coherent personality/behaviour runtime evaluated against CHARACTER_BIBLE.md.
+- P5-17: local time-zone-aware scheduling and reminders, independent of calendar sync.
+- P7-12: documented portable import/export with secrets excluded by default.
+
+These are part of the Desktop 1.0 scope. Physical-room mapping, continuous activity recognition, familiar-person/speaker identification and public social identity remain separately gated or deferred as recorded in REQUIREMENTS_TRACEABILITY.md.
 
 ## 7. Owner approval boundaries
 
