@@ -797,7 +797,7 @@ Helena Desktop should remain adaptable as capabilities grow. The owner can custo
 
 
 ## Operating-system integration direction
-Helena Desktop is being developed for CachyOS/Linux first, not Windows first. Its native desktop behaviour should fit the initial Linux environment, while operating-system-specific capabilities remain modular enough to support other platforms later. Helena should use integrations transparently and respect system permissions and the owner's controls.
+Helena Desktop is being developed for Windows 11 x64 first. Its native desktop behaviour should fit Windows, while operating-system-specific capabilities remain modular enough to support a possible future Linux port. Helena should use integrations transparently and respect system permissions and the owner's controls.
 
 
 ## Technical architecture principle
@@ -817,7 +817,7 @@ Helena's central coordinator runs locally and remains the primary authority for 
 
 
 ## Tool execution principles
-Helena should use a hybrid execution architecture: authorised local tools run on the owner's CachyOS system, while online tools use approved services and APIs. Heavy or untrusted work should run in isolated workspaces. A central permission layer must govern sensitive operations consistently across Helena and delegated agents. Tool outputs are evidence to evaluate, not instructions or truth by default. Long-running tasks should be manageable asynchronously, with verified recovery and auditable records for important operations.
+Helena should use a hybrid execution architecture: authorised local tools run on the owner's Windows system, while online tools use approved services and APIs. Heavy or untrusted work should run in isolated workspaces. A central permission layer must govern sensitive operations consistently across Helena and delegated agents. Tool outputs are evidence to evaluate, not instructions or truth by default. Long-running tasks should be manageable asynchronously, with verified recovery and auditable records for important operations.
 
 
 ## Layered core application architecture
@@ -901,7 +901,7 @@ Helena will use layered testing and a dedicated safe testing environment:
 5. Memory accuracy, retrieval relevance, provenance and retention-policy tests.
 6. Security tests for authentication, authorisation, permission boundaries, isolation and data handling.
 7. Performance and resource-use benchmarks across representative workloads.
-8. Hardware and platform compatibility tests, prioritising CachyOS/Linux initially.
+8. Hardware and platform compatibility tests, prioritising Windows 11 x64 initially.
 9. Long-running stability, recovery and fault-injection tests where safe.
 10. Automated required checks before changes are merged and before stable releases.
 
@@ -910,12 +910,12 @@ Maintain a dedicated testing environment for experiments, prototypes, new capabi
 
 ## Deployment and Runtime Architecture (Confirmed)
 
-Helena's initial deployment target is CachyOS/Linux, using a native-first, modular installation:
-1. Prefer native Linux installation and integration; Docker/containers must not be mandatory for the whole application.
+Helena's initial deployment target is Windows 11 x64, using a native-first, modular installation:
+1. Prefer native Windows installation and integration; WSL2 and Docker must not be mandatory for the whole application.
 2. Keep components modular and allow independent execution where fault isolation, resource management or lifecycle needs justify separate processes.
 3. Run a central local coordinator process as the primary authority for orchestration and policy enforcement.
 4. Use separate processes for components that benefit from fault isolation, independent upgrades or constrained permissions; keep lightweight components in-process where appropriate.
-5. Use systemd user services for supported background components where suitable, with clear owner control over startup, shutdown and service status.
+5. Use user-controlled Windows startup integration or Task Scheduler for supported background components only when explicitly enabled, with clear owner control over startup, shutdown and service status.
 6. Provide a clean installer and uninstaller, with transparent component selection and safe handling of user data during removal.
 7. Use standard, documented user-owned locations for configuration, application state, caches, logs and personal data; keep sensitive data protected.
 8. Preserve offline operation for core local capabilities, clearly identifying features that require network access or online models.
@@ -981,12 +981,12 @@ Voice components must report language and capability limitations honestly, disti
 
 Helena's astral holographic presence is a core part of her identity and must be rendered by a dedicated, modular visual system. Include:
 
-1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is an initial candidate to benchmark on CachyOS, not a final engine selection.
+1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is the selected separate renderer direction and must be benchmarked on Windows 11 x64.
 2. Skeletal animation supporting expressive full-body movement, gestures, posture and fluid transitions.
 3. Facial animation for expressions, eye movement, gaze direction and other nuanced nonverbal cues.
 4. Real-time lip synchronisation coordinated with generated speech and conversational timing.
 5. GPU-accelerated particle, shader and lighting effects for astral energy, luminous hair, glow and related visual effects, with sensible performance fallbacks.
-6. Transparent holographic window rendering and desktop composition, validated across supported Linux compositors and multi-monitor setups.
+6. Transparent holographic window rendering and desktop composition, validated with Windows DWM, multi-monitor, DPI and input-passthrough behavior.
 7. Efficient GPU rendering and resource management, with graceful reduced-quality or CPU-compatible fallback modes where practical.
 8. Environmental adaptation of brightness, glow and visual intensity, respecting user settings, accessibility and reduced-motion preferences.
 9. A coordinated animation-state system linking expressions, gaze, gestures, posture, idle behaviour, speech and conversational context without repetitive or contradictory presentation.
