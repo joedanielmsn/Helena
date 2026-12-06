@@ -439,3 +439,12 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Keep voice recognition separately configurable from ordinary speech recognition.
 - Provide clear microphone indicators, pause/revoke controls, privacy protections, and no covert speaker identification.
 - Ask for clarification when speaker identity or conversational intent is uncertain.
+
+
+## Environmental sound awareness
+- Detect and interpret configured relevant sounds, such as alarms, doorbells, knocks, nearby speech, someone calling the user, and notable device sounds.
+- Distinguish meaningful events from routine background noise.
+- Allow sound categories and detection sensitivity to be configured.
+- Notify the user selectively when a sound is genuinely relevant; avoid constant commentary.
+- Keep microphone activity visible and controllable, minimise retention, and respect consent and privacy.
+- Sound detection does not authorise covert recording, covert identification, or unrelated actions.
