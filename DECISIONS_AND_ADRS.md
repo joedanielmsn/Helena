@@ -59,7 +59,6 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
-|---|---|---|
 | ADR-001 | Project licensing and contribution provenance | D-025 selected direction; complete exact dependency/asset audit before shipping |
 | ADR-002 | Core/runtime/language/toolchain | D-015, D-016, D-018, D-038 selected |
 | ADR-003 | Qt desktop shell | D-032 selected direction; Qt/GTK4 target prototype pending |
@@ -92,7 +91,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 **Migration and reversal plan:**
 
 ## ADR governance and completion rule
-The selected directions are recorded in D-015 through D-042. A validation-pending ADR is not an invitation for Hermes to choose a replacement: Hermes must run the prescribed test, record exact versions/results and report pass/fail. If a material requirement fails, stop that workstream and ask the owner/ChatGPT to review the evidence and decide whether to amend the ADR. No silent substitutions. Mark an ADR Accepted for release only when its stated validation gates, licence review and evidence are complete.
+The selected directions are recorded in D-015 through D-050. A validation-pending ADR is not an invitation for Hermes to choose a replacement: Hermes must run the prescribed test, record exact versions/results and report pass/fail. If a material requirement fails, stop that workstream and ask the owner/ChatGPT to review the evidence and decide whether to amend the ADR. No silent substitutions. Mark an ADR Accepted for release only when its stated validation gates, licence review and evidence are complete.
 
 
 ## Desktop framework research update — 2026-12-06
@@ -115,24 +114,15 @@ The owner approved Qt 6 with Qt Quick/QML as the leading desktop-shell implement
 
 
 ## Confirmed owner decisions
-| ID | Decision | Status |
-|---|---|---|
-| D-015 | Rust is the core runtime language | Confirmed |
 
 ### D-015 rationale and boundaries
 Owner selected Rust for Helena's core runtime. It will own lifecycle, central orchestration authority, permission/policy enforcement, resource management, trusted tool boundaries, typed contracts and platform integration. This does not mean all components must use Rust. Python remains the AI/intelligence candidate, Qt/QML is the approved leading desktop-shell candidate, and the holographic renderer remains separate and replaceable. Async runtime, IPC, FFI/bindings and crate choices remain open ADR-level decisions. Keep unsafe code exceptional, minimal, isolated, documented and reviewed.
 
 
-| ID | Decision | Status |
-|---|---|---|
-| D-016 | Tokio is the asynchronous runtime for the Rust core | Confirmed |
 
 ### D-016 rationale and boundaries
 Owner approved Tokio as the Rust core's async runtime. Use it for async scheduling, timers, I/O and network services. CPU-heavy work must not block async worker threads; use bounded blocking execution or dedicated workers. Define concurrency limits, cancellation, deadlines, backpressure and graceful shutdown. This decision does not require every function to be async. Validate selected Tokio ecosystem crates, licences, maintenance and compatibility before adoption.
 
-| ID | Decision | Status |
-|---|---|---|
-| D-017 | Protobuf + gRPC over local sockets for backend service contracts; JSON-RPC over Qt local sockets for UI/renderer bridge | Confirmed |
 
 ### D-017 rationale and boundaries
 The owner delegated technology selection and approved autonomous research/selection. The selected architecture is:
@@ -145,10 +135,6 @@ The owner delegated technology selection and approved autonomous research/select
 
 This avoids a bespoke backend RPC protocol while avoiding gRPC client dependencies in the UI and renderer. The gateway is not a security authority; every privileged action returns to the Rust policy engine. UDS paths must be in a private per-user runtime directory, use restrictive permissions and peer-credential checks where supported. Windows later uses named-pipe transport with current-user ACLs. Durable task state belongs in persistent storage, not transient RPC streams. Validate performance, compatibility, reconnection, cancellation, backpressure and shutdown on target hardware before 1.0.
 
-| ID | Decision | Status |
-|---|---|---|
-| D-018 | Python worker architecture: CPython + asyncio + grpc.aio; uv-managed locked environments; no general agent framework owns orchestration | Confirmed |
-| D-019 | llama.cpp/llama-server with GGUF is the initial local inference engine | Confirmed |
 
 ### D-018 rationale and boundaries
 The owner delegated technology selection. Rust remains the central coordinator and permission authority. Python is limited to AI adapters, specialist integrations and skills. Use stable gRPC AsyncIO for Protobuf service contracts; keep blocking/CPU-heavy work off the event loop and use bounded process workers. Start with a small managed worker service and split only for a demonstrated isolation/dependency/resource reason. Avoid a general agent framework as a source of truth for planning, permissions, memory or model routing. Use Pydantic selectively for untrusted JSON/config validation, not as a replacement for Protobuf. Use uv with pyproject.toml and a committed lockfile; do not pollute system Python. Exact interpreter minor version is selected after compatibility checks.
@@ -156,23 +142,14 @@ The owner delegated technology selection. Rust remains the central coordinator a
 ### D-019 rationale and boundaries
 Select llama.cpp as the initial local inference runtime, using its standalone llama-server process and GGUF models. It supports CPU and GPU inference, quantized weights, configurable GPU layer offload, OpenAI-compatible API endpoints, parallel decoding and continuous batching. The server is supervised by the Rust core and exposed only through a local-only endpoint; Python and Rust clients use a provider-neutral model adapter. This fits a modest VRAM target better than assuming a full model must reside entirely on GPU. The exact model, quantisation, context length, GPU offload and concurrency are hardware benchmark outcomes, not fixed assumptions. Model weights have independent licences and must be reviewed individually; the MIT licence of llama.cpp does not license model weights.
 
-| ID | Decision | Status |
-|---|---|---|
-| D-020 | Markdown canonical memory records + Rust-owned SQLite/FTS5 derived index; no separate vector database in 1.0 by default | Confirmed |
 
 ### D-020 rationale and boundaries
 Use private, human-readable Markdown records as the canonical portable memory representation; SQLite is a rebuildable index and metadata/query store, not the only copy of memory. The Rust memory service owns writes and index consistency. Use FTS5 for lexical search and WAL for local reader/writer concurrency, with one controlled writer queue. Store embeddings in SQLite with model/version metadata and start with exact similarity search for a bounded corpus; add a vector extension or dedicated vector store only when benchmarks justify it. Obsidian may be used as an optional external editor but is not a runtime dependency. Preserve provenance, confidence, sensitivity, importance, retention, version/supersession links and deletion propagation. Do not save full conversation transcripts by default. Backups include the Markdown tree and a consistent SQLite backup, including WAL state as appropriate.
 
-| ID | Decision | Status |
-|---|---|---|
-| D-021 | sherpa-onnx is the initial local audio inference toolkit; speech models/voices remain individually selectable | Confirmed |
 
 ### D-021 rationale and boundaries
 Use sherpa-onnx for the first local audio pipeline because it covers streaming/non-streaming ASR, TTS, VAD and related tasks, supports Linux and Rust/Python APIs, and is Apache-2.0. Keep audio capture, permission indicators and retention policy in Helena's own trusted layers. Do not select specific speech models or voice assets until quality, latency, language coverage, resource use and individual licences are evaluated. whisper.cpp remains an alternative transcription benchmark/fallback. Piper is not selected as the default engine: its current code is GPL-3.0-or-later, its maintainers are seeking help, and each voice has separate dataset/licence obligations. Speaker recognition remains off by default and requires explicit informed consent.
 ## Renderer decision update — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-022 | Godot 4 is the leading dedicated holographic renderer; GDScript by default; separate process | Selected direction; target-machine prototype pending |
 
 ### D-022 rationale and boundaries
 Select Godot 4 as the leading renderer for Helena's separate 3D hologram process. Its documented feature set includes Linux/X11/Wayland transparent windows, always-on-top, polygon mouse passthrough, focus controls, screen-reader support and built-in 3D animation facilities. Use GDScript for ordinary scene/animation/presentation logic. Avoid adding C# or C++ absent measured need. The renderer is presentation-only and cannot own personality, memory, planning, permissions, tools, credentials or sensor policy. Rust supervises it and provides validated state/animation commands.
@@ -181,9 +158,6 @@ Use JSON-RPC 2.0 over an authenticated loopback WebSocket endpoint for Godot-to-
 
 Godot is MIT-licensed, but its bundled third-party components and all character assets, models, animations, textures, fonts and audio require separate notices/licence review. Bevy remains a possible future replacement; custom Vulkan is rejected as unnecessary for 1.0. ADR-004 remains conditional on transparent overlay, compositor, click-through, multi-monitor, performance, recovery, IPC and accessibility tests on the actual CachyOS/NVIDIA setup.
 ## Plugin and tool sandbox decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-023 | Layered plugin isolation: Wasmtime/WASM preferred; Bubblewrap + Landlock (+ reviewed seccomp) for native/Python workers; systemd for lifecycle/resources, not sole sandbox | Selected architecture; implementation validation pending |
 
 ### D-023 rationale and boundaries
 The Rust permission engine remains the sole authority. Prefer Wasmtime and a small versioned capability-based host API for new third-party plugins. Do not expose ambient filesystem, network, process, credential, desktop-session or sensor access. Apply bounded execution/memory/output/concurrency budgets.
@@ -192,9 +166,6 @@ Native/Python plugins run out-of-process in Bubblewrap namespaces with minimal r
 
 All network use is brokered and destination-scoped; credentials remain in trusted connectors. File access is narrowly scoped and path-validated. Plugin signatures prove provenance/integrity, not safety. Install, enable, permission grant and update are separate operations. Plugins cannot load into the Rust core process. Prototype exact runtime/ABI, kernel support and sandbox profiles on CachyOS before release.
 ## Deployment and release-integrity decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-024 | CachyOS/Arch-compatible PKGBUILD as primary 1.0 distribution; GitHub Actions + Sigstore-backed artifact attestations; package-manager-led updates | Selected direction; packaging/release validation pending |
 
 ### D-024 rationale and boundaries
 CachyOS is the first supported target, so use native Arch-compatible packaging rather than making Flatpak or AppImage the primary route. Follow Arch packaging conventions for dependencies, filesystem layout, checksums and source signature verification where available. Keep model weights and voice/assets out of the base package and manage their licences/provenance separately.
@@ -203,27 +174,18 @@ Use GitHub Actions for clean release builds, SBOM generation and GitHub artifact
 
 Launch through user-controlled desktop autostart; supervise background components with systemd user services where appropriate. Do not enable lingering by default; background services should normally follow the desktop session. AppImage/Flatpak and other platforms remain future compatibility work after native 1.0 is stable.
 ## Project licence and contribution policy — selected direction
-| ID | Decision | Status |
-|---|---|---|
-| D-025 | GPL-3.0-or-later for application source; CC BY-SA 4.0 for project documentation and eligible original shipped creative assets; no CLA; DCO requirement deferred pending privacy review | Selected direction; final inventory/audit pending |
 
 ### D-025 rationale and boundaries
 The owner prefers copyleft. Use GPL-3.0-or-later for Helena application code. This works with Qt modules used under LGPLv3 or GPLv3, but not automatically with GPLv2-only components; audit the exact Qt module and dependency licence choices. Use CC BY-SA 4.0 for project documentation. Original shipped creative assets may use CC BY-SA 4.0 only where the contributor has rights and explicitly agrees. Never apply project licences to user-generated/private content or third-party models/assets by default.
 
 Contributors retain copyright; no assignment or CLA. Keep provenance and licence declarations for all contributions. Do not require DCO sign-offs until a privacy-conscious process is defined, because DCO 1.1 states public contribution records, including submitted personal information, may be retained indefinitely. Use SPDX identifiers and a complete licence inventory/SBOM. Do not ship unclear-provenance assets. Final licence files follow the repository and dependency audit. This is an engineering recommendation, not legal advice.
 ## Credential vault and backup encryption decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-026 | Linux credentials via freedesktop Secret Service (KWallet-compatible), Rust keyring abstraction; encrypted backups use age format | Selected direction; CachyOS validation pending |
 
 ### D-026 rationale and boundaries
 Use the freedesktop Secret Service API on Linux, with KDE KWallet compatibility on the target desktop, accessed through the Rust `keyring` crate after version/licence review. Future Windows/macOS implementations use native credential-store backends. No plaintext fallback if the credential service is missing or locked. Secrets stay in trusted core/provider connectors; plugins and general workers use brokered operations only. Never log secrets or decrypted private content.
 
 Use restrictive XDG data/config/state directory permissions. Do not claim this protects against malicious processes already running as the same user. Use age format for encrypted backup archives with user-controlled passphrase or recipient encryption; never store the only recovery key in the same backup. The Rust age crate is documented as pre-1.0/beta, so its use as a core dependency is not approved without further maturity review; choose a vetted compatible implementation or CLI. Test locked keyrings, provider absence, revocation, encrypted backup integrity and restore.
 ## AI provider routing and zero-spend decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-027 | Rust-owned Model Gateway using reqwest; Python workers call it over gRPC; fail-closed zero-spend policy; no separate LiteLLM proxy in 1.0 | Selected architecture |
 
 ### D-027 rationale and boundaries
 Keep provider registry, model routing, credentials access, quotas, retries and spending policy in the trusted Rust core. Use Tokio-compatible reqwest for provider HTTPS calls. Python workers request model operations through versioned gRPC; they do not store general provider credentials or independently bypass routing. Use HTTPX for other authorised Python HTTP integrations.
@@ -232,135 +194,87 @@ Provider-neutral adapters declare and test each model's capabilities. OpenAI-com
 
 LiteLLM was evaluated but not selected for 1.0 because a separate proxy duplicates the Rust gateway and adds configuration/operational complexity. Reconsider if provider breadth materially warrants it.
 ## Local coordinator model shortlist — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-028 | Granite 4.2 3B GGUF Q4_K_M as primary benchmark candidate; Qwen3.5 2B as low-memory comparison; begin at 4K context | Shortlist selected; production default pending benchmark |
 
 ### D-028 rationale and boundaries
 Granite 4.2 3B is the primary benchmark candidate because its official model card lists reasoning, tool calling, agentic workflows and multilingual dialogue, and IBM publishes an official GGUF distribution for llama.cpp. Q4_K_M is approximately 2.24 GB. Begin with a 4,096-token context and adaptive CPU/GPU offload; do not assume full GPU residency on the reported 4 GB VRAM laptop.
 
 Qwen3.5 2B is a smaller Apache-2.0 comparison candidate with published tool-use evaluations, but its official model card frames intended use primarily as prototyping/research, so it is not assumed suitable for production coordination. Evaluate both using Helena-specific tool, planning, permission, instruction-following, multilingual, latency and resource tests. No production default is locked until target-machine evidence exists. Model weights are downloaded only after user selection and are never committed to Git.
 ## Voice model shortlist — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-029 | sherpa-onnx Zipformer INT8 streaming English ASR + Whisper multilingual fallback; Silero VAD; Kokoro 82M English v0.19 TTS + Matcha fallback | Benchmark shortlist selected; final voice/model profile pending |
 
 ### D-029 rationale and boundaries
 Use the documented sherpa-onnx streaming Zipformer English INT8 model as the primary low-latency ASR candidate. It is English-only and trained on LibriSpeech, so test conversational speech, accents and noise. Use a small multilingual Whisper model as a non-streaming fallback for completed utterances/language coverage. Use Silero VAD locally for speech segmentation. For TTS, benchmark Kokoro 82M English v0.19 through sherpa-onnx as the quality/multi-speaker candidate and Matcha English LJSpeech as the smaller fallback. Let the user select a speaker; do not hardcode a voice identity or clone real people.
 
 Kokoro weights/voicepacks are Apache-2.0, but eSpeak NG phonemisation/data has a separate GPLv3 licence. Audit all files in the actual archive and include correct notices; do not attribute one licence to an entire archive without verification. Rust owns mic permission, visible indicator, buffers, retention, VAD/ASR/TTS lifecycle, barge-in and cancellation. No raw-audio retention by default; speaker identification remains off unless explicitly enabled with informed consent.
 ## Memory embedding runtime and model — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-030 | fastembed-rs in the Rust memory service with intfloat/multilingual-e5-small; SQLite exact ranking initially, no separate vector DB | Selected direction; retrieval evaluation pending |
 
 ### D-030 rationale and boundaries
 Use fastembed-rs (Apache-2.0) to run ONNX embeddings inside the Rust-owned memory service. Use intfloat/multilingual-e5-small (MIT), 384 dimensions, 512-token maximum and support for about 100 languages (with low-resource language quality caveats). Prefix stored chunks with `passage: ` and queries with `query: `; normalize consistently. Keep SQLite FTS5/BM25 as the lexical retrieval path and store vectors/version metadata in SQLite. Start with bounded exact similarity ranking; no separate vector DB or vector extension until benchmarks justify it. Embeddings are derived data and must follow canonical-record correction/deletion. Test chunking, multilingual retrieval, CPU/RAM, stale-vector invalidation and rebuild.
 ## Audio device I/O decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-031 | CPAL 0.18.x for Rust audio I/O; PipeWire preferred on Linux, PulseAudio/ALSA fallback; WASAPI on Windows later | Selected direction; target-device validation pending |
 
 ### D-031 rationale and boundaries
 Use CPAL as the cross-platform audio input/output abstraction. On CachyOS enable its native PipeWire backend and prefer PipeWire, then PulseAudio, then ALSA fallback. CPAL 0.18 adds native PipeWire and PulseAudio backends. Keep audio callbacks real-time safe and minimal; transfer samples through bounded preallocated buffers to worker threads. Never run inference, blocking I/O, network requests or heavy processing in the callback. Device availability is not microphone permission; Rust's permission/audio state machine owns consent and visible indicators. Test device changes, suspend/resume, formats, latency and fallbacks.
 ## Qt desktop shell implementation direction — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-032 | Qt 6.12.x with thin C++17 host, Qt Quick/QML main UI, Qt Widgets QSystemTrayIcon/QMenu only, Quick Controls/Layouts and QLocalSocket JSON-RPC | Selected direction; target-machine prototype pending |
 
 ### D-032 rationale and boundaries
 Use Qt 6.12.x for the prototype. Keep C++17 limited to bootstrap, native desktop/window integration and the local IPC bridge. QML owns presentation and ephemeral view state only. Initial modules: Core, Gui, Qml, Quick, QuickControls2, QuickLayouts, Network and Widgets. Qt Widgets is used only for the stable C++ QSystemTrayIcon/QMenu integration; the product UI remains QML. Use QApplication for the Qt host. Use CMake and qt_add_qml_module. Avoid Qt Quick 3D (Godot is the renderer), Qt GRPC/HTTP Server/QML Compiler/Lottie/Timeline and unnecessary modules. QML talks only to a narrow typed C++ facade; QLocalSocket carries JSON-RPC 2.0 to Rust. Rust remains the sole permission/state authority.
 
 Prefer Qt modules under LGPLv3, but audit each exact module/version; some Qt modules are GPLv3-only or offer GPLv2 choices. Do not assume the entire Qt distribution shares one licence. Prototype transparent windows, focus/taskbar/workspaces, DPI/multi-monitor, GPU use, accessibility and IPC reconnect on CachyOS/NVIDIA; compare an alternative before final ADR acceptance.
 ## External tool interoperability decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-033 | Official Rust rmcp SDK as MCP client for external tool servers; stdio for local and Streamable HTTP for remote; Rust permission engine remains authoritative | Selected architecture |
 
 ### D-033 rationale and boundaries
 Use MCP as the external integration protocol only. Internal component communication remains Protobuf/gRPC, QLocalSocket JSON-RPC and renderer WebSocket JSON-RPC. Use the official Rust `rmcp` SDK with a reviewed stable release and negotiated protocol versions. Support local stdio and remote Streamable HTTP transports. MCP server metadata, tool descriptions/annotations and outputs are untrusted; validate schemas, arguments, response sizes, timeouts and cancellation. Every tool call passes the Rust permission engine at execution time.
 
 Local MCP servers run inside the selected Wasmtime/Bubblewrap sandbox with sanitized environment, no general credentials, no home/session/display access and no network by default. Remote servers connect only through approved Rust network policy; use current MCP authorization/OAuth requirements where applicable and store scoped credentials in the OS keyring. Connection, installation and capability grants are separate actions. Existing grants can cover routine tasks; sensitive/high-impact actions still require confirmation. Disable server-initiated sampling by default. Exposing Helena as an MCP server is deferred beyond 1.0 pending separate security review.
 ## Hardware telemetry and resource manager decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-034 | sysinfo 0.40.x for general telemetry; optional nvml-wrapper 0.13.x for NVIDIA; vendor-neutral GPU adapter and Rust-owned priority scheduler | Selected direction; target-hardware validation pending |
 
 ### D-034 rationale and boundaries
 Use sysinfo for CPU/RAM/process/disk/network/component metrics and keep one long-lived instance with targeted refreshes. Use nvml-wrapper for optional NVIDIA VRAM/utilisation/temperature/power/clock telemetry; it loads NVML at runtime and does not require CUDA Toolkit. Use read-only queries only. Missing driver/sensor information must degrade gracefully and be shown as unavailable. Add AMD SMI as a future adapter, not a 1.0 dependency.
 
 Rust owns resource policy. Prioritise core/active conversation and permission checks, owner foreground work, active voice/hologram, background agents, then maintenance. Bound concurrency and memory/VRAM use; start with one local generation; pause/throttle background work under pressure; checkpoint before unload/reload. Telemetry remains local and is not sent externally by default.
 ## Database driver and durable job queue decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-035 | SQLx 0.9.x + bundled SQLite for all Rust DB access; Apalis 1.3.x + apalis-sqlite 1.2.x for persistent jobs; no Redis | Selected direction; integration validation pending |
 
 ### D-035 rationale and boundaries
 Use SQLx consistently rather than mixing rusqlite and SQLx, avoiding duplicate SQLite FFI/linkage complexity and keeping database operations asynchronous with Tokio. Use separate memory and runtime SQLite files, WAL mode, small bounded pools, short transactions and a controlled write path. Require FTS5 and verify it in CI/startup. Use SQLx versioned migrations and keep offline query metadata current if query macros are used.
 
 Use Apalis SQLite for persistent background jobs, retries, scheduling, priority, idempotency and orphan recovery. Apalis executes jobs; Helena's Rust core still owns task graphs, permission checks, agent policy and result validation. Job payloads are typed/versioned references, not credentials. External side effects require idempotency keys and explicit approval/outbox handling. No Redis or external broker for 1.0. Test crash/restart recovery, duplicate suppression, migration/backup/restore and WAL consistency.
 ## Protobuf schema governance decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-036 | Buf CLI v1.x for schema lint/format/breaking checks; tonic-prost-build for Rust; grpcio-tools for Python | Selected toolchain |
 
 ### D-036 rationale and boundaries
 Keep shared .proto files as the single source of truth. Use Buf CLI v1.x for lint, format, compile and strict breaking-change detection in CI. Use versioned packages (for example, helena.core.v1); never reuse field numbers or names. Generate Rust bindings with pinned tonic-prost-build and Python bindings with pinned grpcio-tools. Generated files are not manually edited; CI regenerates and checks freshness. No Buf Schema Registry account or remote plugin is required for local development.
 ## Observability and dependency-security tooling — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-037 | Rust tracing + tracing-subscriber/appender; Python structlog; cargo-deny and pip-audit in CI | Selected toolchain |
 
 ### D-037 rationale and boundaries
 Use structured, correlated local logs with non-blocking rolling file output. Do not log raw prompts/responses, private memories, credentials, auth headers, raw audio or sensor payloads. Logs are separate from the user activity timeline and security audit events. Diagnostic export is opt-in and sanitised; no telemetry is transmitted by default.
 
 Run cargo-deny for Rust licences/advisories/bans/sources and pip-audit for Python known vulnerabilities. Pin Cargo.lock and uv.lock; use locked installs. Scanners do not prove a dependency is safe, so retain provenance review and sandboxing.
 ## Python worker runtime decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-038 | CPython 3.14 GIL-enabled; uv/uv.lock; asyncio + grpc.aio; Pydantic 2.x; no mandatory PydanticAI | Selected baseline |
 
 ### D-038 rationale and boundaries
 Use CPython 3.14 GIL-enabled because published Linux x86-64 wheels are available for grpcio and sherpa-onnx, and Pydantic/uv support the baseline. Pin the patch version and lock dependencies with uv. Use asyncio/grpc.aio for internal workers and Pydantic 2.x for payload validation. Protobuf remains the cross-language contract. Do not add FastAPI for internal APIs already served by gRPC. Do not use free-threaded Python by default. Keep worker process count small and isolate native speech/ML workloads where appropriate. PydanticAI is optional experimental tooling only; it cannot own provider routing, permissions or spend policy.
 ## Linux desktop awareness and control decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-039 | XDG ScreenCast + PipeWire for capture; RemoteDesktop + EIS for input; AT-SPI for semantic UI; cap-std for scoped filesystem | Selected direction; CachyOS validation pending |
 
 ### D-039 rationale and boundaries
 Prefer standard desktop permission/accessibility systems. Screen capture uses XDG ScreenCast and PipeWire with a user-authorised session, visible indicator, selected sources, opt-in persistence and immediate revocation. Semantic UI access uses AT-SPI via Rust `atspi`; prefer accessible names/roles/actions over screenshots. Input uses XDG RemoteDesktop and EIS, with user authorisation; viewing and input control are separate capabilities. Clipboard is separately authorised.
 
 Use cap-std directory capabilities for scoped filesystem operations; no unrestricted paths for plugins or model-generated tool code. Validate symlink/path traversal and re-check access at execution time. Prefer XDG standards; a KDE/KWin adapter is allowed only behind a replaceable window-manager interface for operations not covered by standards. No hidden input injection or silent screen capture.
 ## Browser and terminal automation decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-040 | Playwright Python + dedicated Helena Chromium profile; Tokio process execution with Bubblewrap and cap-std; no unrestricted shell | Selected architecture; profile/keyring validation pending |
 
 ### D-040 rationale and boundaries
 Use Playwright Python with bundled Chromium in a supervised worker. Never attach to or import the user's default browser profile. Use ephemeral contexts for unauthenticated work and a dedicated Helena profile for authenticated work after explicit sign-in/grants. Persistent auth state is allowed only if bundled Chromium's OS keyring integration is verified; otherwise disable persistent authenticated storage. Downloads go to task workspaces and are never auto-executed. Browser navigation is restricted by default; page content is untrusted; consequential external actions require point-of-action confirmation.
 
 Use tokio::process::Command with executable + argv, never model-built shell strings. Commands run in task-scoped Bubblewrap sandboxes with cap-std filesystem capabilities, sanitised environment, bounded output/time/resources and cancellation. New executables, network, system package changes, privileged operations and writes outside the workspace require separate grants. Never invoke sudo automatically.
 ## Camera awareness decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-041 | XDG Camera portal + PipeWire Rust bindings; MediaPipe Tasks for local pose/hand/face landmarks; no identity recognition by default | Selected direction; CachyOS validation pending |
 
 ### D-041 rationale and boundaries
 Use the XDG Camera portal to request camera access and consume the authorised PipeWire remote through the Rust PipeWire bindings. Do not bypass portal consent with direct V4L2 access. Use MediaPipe Tasks in the Python 3.14 worker for local holistic landmarks and coarse presence/posture/gesture/head orientation. No raw frame/video retention by default; bounded frame rate/resolution and visible, revocable camera indicator. Landmark results are uncertain and must not be presented as factual emotion/health/intent. No stranger profiling. Familiar-person recognition remains disabled by default and requires a separate explicit decision, informed consent from enrolled people, local-only processing and privacy review.
 
 ## Environmental sound recognition decision — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-042 | YAMNet 521-class audio-event classifier via ONNX Runtime CPU as ambient sound benchmark; separate opt-in from speech recognition | Selected direction; model/provenance validation pending |
 
 ### D-042 rationale and boundaries
 Use a provenance-verified ONNX conversion of YAMNet with ONNX Runtime CPU in a bounded worker. It processes roughly 0.975-second windows and its class scores are not calibrated probabilities. Use results only as uncertain low-stakes observations; never trigger consequential actions from a sound label alone. Ambient-sound listening is a separate opt-in microphone capability from voice conversation. Discard raw audio by default. YAMNet model/code are Apache-2.0; AudioSet class map is CC BY-SA 4.0 and needs a separate notice. Compare ONNX output with the reference model and audit conversion provenance before use.
 
 
 ## Online model-provider eligibility and disclosure policy — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-043 | Every remote provider/model requires a dated, source-linked eligibility and data-handling manifest; fail closed on unknown or incompatible terms | Confirmed policy; compliant provider allowlist remains empty pending review |
 
 ### D-043 rationale and boundaries
 The Rust Model Gateway must evaluate more than price. Each provider/model manifest records account-age requirements, permitted application audience (including restrictions on services likely accessed by under-18s), geography, model-specific terms, pricing and charge triggers, free-tier quotas/expiry, retention, human review, training/improvement use, data location/subprocessors where published, tool capabilities and last verification date. If required information is unknown, stale, contradictory or incompatible with the account holder or Helena's audience, block the request before network transmission.
@@ -376,9 +290,6 @@ Private memory, credentials, files, account content and sensor data remain local
 
 
 ## FreeLLMAPI integration evaluation — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-044 | Evaluate FreeLLMAPI as an optional local routing backend behind Helena's Rust Model Gateway | Candidate only; no production dependency or provider route approved yet |
 
 ### D-044 evidence and assessment
 The upstream project is MIT-licensed and self-hosted. Its current README reports approximately 87 providers, 1,313 provider/model endpoints and 10.1 billion tokens/month of aggregate listed free-tier capacity. That is the sum of catalogue-listed provider capacities, not a per-user guarantee or quota. Actual access depends on eligible provider keys/keyless routes and each provider's changing limits. The router exposes an OpenAI-compatible API and supports routing, fallback chains, per-key rate tracking, streaming and tool calls.
@@ -405,9 +316,6 @@ Until all conditions pass, FreeLLMAPI remains an optional research/prototype can
 
 
 ## Account connector authorization architecture — 2026-12-06
-| ID | Decision | Status |
-|---|---|---|
-| D-045 | OAuth Authorization Code + PKCE S256 via system browser and loopback callback; OIDC only for identity; scoped/revocable connector capabilities | Selected architecture; provider-specific connectors pending D-043 review |
 
 ### D-045 rationale and boundaries
 Use RFC 8252 and RFC 9700 native-app guidance: external browser, Authorization Code + PKCE S256, ephemeral loopback callback, one-time state, exact callback validation, issuer binding and immediate callback listener shutdown. Never embed provider login pages, use implicit/password grants, scrape login forms, import browser cookies or collect account passwords. Use Rust `oauth2` 5.x for OAuth primitives and `openidconnect` 4.x for OIDC only when required; pin/audit dependencies and configure reqwest with redirects disabled and strict HTTPS/host allowlists.
@@ -467,9 +375,6 @@ Research references:
 
 
 ## D-050 — SQLite backup snapshot strategy
-| ID | Decision | Status |
-|---|---|---|
-| D-050 | Use SQLx-executed SQLite `VACUUM INTO` snapshots initially; keep age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto implementation validation pending |
 
 ### D-050 rationale and boundaries
 SQLite documents `VACUUM INTO` as an alternative to the Online Backup API for producing a consistent snapshot of a live database. It produces a compact copy and purges deleted-content remnants, but an interrupted operation may leave an incomplete/corrupt destination. Use a unique temporary destination, never treat it as valid until the command completes, run integrity checks, fsync/atomically promote it, and discard incomplete files. Set an explicit durability policy. Benchmark against the Online Backup API if performance or concurrency is unacceptable.
