@@ -327,3 +327,18 @@ Use cap-std directory capabilities for scoped filesystem operations; no unrestri
 Use Playwright Python with bundled Chromium in a supervised worker. Never attach to or import the user's default browser profile. Use ephemeral contexts for unauthenticated work and a dedicated Helena profile for authenticated work after explicit sign-in/grants. Persistent auth state is allowed only if bundled Chromium's OS keyring integration is verified; otherwise disable persistent authenticated storage. Downloads go to task workspaces and are never auto-executed. Browser navigation is restricted by default; page content is untrusted; consequential external actions require point-of-action confirmation.
 
 Use tokio::process::Command with executable + argv, never model-built shell strings. Commands run in task-scoped Bubblewrap sandboxes with cap-std filesystem capabilities, sanitised environment, bounded output/time/resources and cancellation. New executables, network, system package changes, privileged operations and writes outside the workspace require separate grants. Never invoke sudo automatically.
+## Camera awareness decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-041 | XDG Camera portal + PipeWire Rust bindings; MediaPipe Tasks for local pose/hand/face landmarks; no identity recognition by default | Selected direction; CachyOS validation pending |
+
+### D-041 rationale and boundaries
+Use the XDG Camera portal to request camera access and consume the authorised PipeWire remote through the Rust PipeWire bindings. Do not bypass portal consent with direct V4L2 access. Use MediaPipe Tasks in the Python 3.14 worker for local holistic landmarks and coarse presence/posture/gesture/head orientation. No raw frame/video retention by default; bounded frame rate/resolution and visible, revocable camera indicator. Landmark results are uncertain and must not be presented as factual emotion/health/intent. No stranger profiling. Familiar-person recognition remains disabled by default and requires a separate explicit decision, informed consent from enrolled people, local-only processing and privacy review.
+
+## Environmental sound recognition decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-042 | YAMNet 521-class audio-event classifier via ONNX Runtime CPU as ambient sound benchmark; separate opt-in from speech recognition | Selected direction; model/provenance validation pending |
+
+### D-042 rationale and boundaries
+Use a provenance-verified ONNX conversion of YAMNet with ONNX Runtime CPU in a bounded worker. It processes roughly 0.975-second windows and its class scores are not calibrated probabilities. Use results only as uncertain low-stakes observations; never trigger consequential actions from a sound label alone. Ambient-sound listening is a separate opt-in microphone capability from voice conversation. Discard raw audio by default. YAMNet model/code are Apache-2.0; AudioSet class map is CC BY-SA 4.0 and needs a separate notice. Compare ONNX output with the reference model and audit conversion provenance before use.
