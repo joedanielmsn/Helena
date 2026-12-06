@@ -277,3 +277,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Confirm no protected game assets, dialogue, music, logos or extracted/closely recreated character/voice material is included.
 - Verify voice assets are licensed synthetic voices and are not clones or imitations of a real voice actor.
 - Confirm SBOM/asset manifest and notices match the actual package contents; unresolved rights block Stable release.
+
+
+## Threat-model verification
+Use THREAT_MODEL.md as the authoritative threat inventory. Every T-01..T-20 scenario must have at least one executable test, recorded manual verification or explicitly documented residual-risk acceptance. P7-03 must collect evidence per threat ID; do not treat a generic security review as coverage.
