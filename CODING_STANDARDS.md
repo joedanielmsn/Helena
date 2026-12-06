@@ -154,3 +154,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Treat signatures as provenance/integrity evidence, not proof of safety.
 - Separate plugin installation, activation, permission grants and updates; support revocation and quarantine.
 - Bound CPU, memory, process count, file descriptors, disk, output, concurrency and wall-clock time.
+## Packaging and update standards
+- Keep PKGBUILD source inputs pinned and verified with checksums/signatures where available; never remove verification merely to make a broken source build pass.
+- Declare runtime/build dependencies accurately and use standard Arch filesystem locations.
+- Never include user memory, credentials, private files, model weights or voice assets in source packages by default.
+- Produce an SBOM and build provenance for release artefacts; verify expected repository/workflow identity and digest.
+- Treat attestations as provenance evidence, not proof of safety.
+- Never silently invoke privileged package installation, alter protected OS files or replace running binaries.
+- Preserve user data/configuration during upgrades and provide tested rollback/uninstall procedures.
+- Do not enable systemd user lingering automatically.
