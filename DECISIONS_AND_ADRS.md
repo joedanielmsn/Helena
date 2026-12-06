@@ -55,7 +55,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-047 | Godot Mobile renderer initial hologram profile; Compatibility fallback; Forward+ only if justified | Selected starting profile; CachyOS/compositor and resource prototype pending |
 | D-048 | Markdown canonical memory + SQLite FTS5/BM25 and exact local vector ranking; RRF hybrid retrieval; no vector DB/extension by default | Selected direction; recall/rebuild evaluation pending |
 | D-049 | sherpa-onnx audio stack; Kokoro multilingual TTS primary benchmark, English Kokoro comparison, Matcha alternative; voice assets individually licensed | Selected direction; pronunciation/voice and target tests pending |
-| D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
+| D-050 | SQLx-executed SQLite VACUUM INTO snapshots; age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto validation pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -74,7 +74,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-012 | Credential storage and encrypted backups | D-026 selected direction; KWallet/restore validation pending |
 | ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
 | ADR-014 | Account connector OAuth/OIDC architecture | D-045 selected; service-specific API/terms reviews pending |
-| ADR-015 | Backup snapshot, encryption and portability | D-026 and D-046 selected direction; implementation/security validation pending |
+| ADR-015 | Backup snapshot, encryption and portability | D-026 and D-050 selected direction; implementation/security validation pending |
 
 ## ADR template
 ### ADR-NNN: [Title]
@@ -378,7 +378,6 @@ Private memory, credentials, files, account content and sensor data remain local
 ## FreeLLMAPI integration evaluation — 2026-12-06
 | ID | Decision | Status |
 |---|---|---|
-| D-044 | Evaluate FreeLLMAPI as an optional local routing backend behind Helena's Rust Model Gateway | Candidate only; no production dependency or provider route approved yet |
 
 ### D-044 evidence and assessment
 The upstream project is MIT-licensed and self-hosted. Its current README reports approximately 87 providers, 1,313 provider/model endpoints and 10.1 billion tokens/month of aggregate listed free-tier capacity. That is the sum of catalogue-listed provider capacities, not a per-user guarantee or quota. Actual access depends on eligible provider keys/keyless routes and each provider's changing limits. The router exposes an OpenAI-compatible API and supports routing, fallback chains, per-key rate tracking, streaming and tool calls.
@@ -466,10 +465,10 @@ Research references:
 - Sources: https://github.com/k2-fsa/sherpa-onnx ; https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/c-api/docs/tts.dox ; https://huggingface.co/hexgrad/Kokoro-82M ; https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md ; https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md
 
 
-## D-046 — SQLite backup snapshot strategy
+## D-050 — SQLite backup snapshot strategy
 | ID | Decision | Status |
 |---|---|---|
-| D-046 | Use SQLx-executed SQLite `VACUUM INTO` snapshots initially; keep age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto implementation validation pending |
+| D-050 | Use SQLx-executed SQLite `VACUUM INTO` snapshots initially; keep age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto implementation validation pending |
 
 ### D-046 rationale and boundaries
 SQLite documents `VACUUM INTO` as an alternative to the Online Backup API for producing a consistent snapshot of a live database. It produces a compact copy and purges deleted-content remnants, but an interrupted operation may leave an incomplete/corrupt destination. Use a unique temporary destination, never treat it as valid until the command completes, run integrity checks, fsync/atomically promote it, and discard incomplete files. Set an explicit durability policy. Benchmark against the Online Backup API if performance or concurrency is unacceptable.
