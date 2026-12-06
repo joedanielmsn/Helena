@@ -280,3 +280,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Treat face/pose/hand landmarks as uncertain observations; do not infer identity, health, emotion or intent as facts.
 - Do not profile strangers. Familiar-person recognition stays disabled until a separate consent/privacy approval.
 - Ambient sound event classification must not be used as the sole basis for consequential actions; discard raw audio by default.
+
+
+## Remote provider eligibility and data disclosure
+- A remote provider is unavailable until its dated, source-linked manifest passes account-age, application-audience, regional, model-term, pricing, quota, retention, human-review and training-use checks.
+- Fail closed on unknown, stale, contradictory or incompatible terms before network transmission.
+- Never automate account creation, misstate age, bypass age checks, route through proxies to evade restrictions or use an adult's credentials to work around an application-audience restriction.
+- No paid fallback, auto-recharge, billing activation or over-quota charge. Unknown charge triggers mean deny.
+- Private memory, personal files, credentials, account content and sensor data are local-only by default; external payloads must be task-scoped, minimised and explicitly authorised.
+- Never send sensitive/confidential/personal data to providers whose unpaid-tier terms allow product-improvement use or human review.
