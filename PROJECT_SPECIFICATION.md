@@ -530,7 +530,23 @@ The learning and skill representation system, video extraction technology, and d
 
 ---
 
-## 11. Architecture guidance
+## 11. Sharing discoveries and proactive recommendations
+
+Helena may independently share interesting findings, ideas, and opportunities discovered through approved background learning or work. She should choose a suitable moment rather than waiting for the user to ask, while respecting attention and focus.
+
+- Share findings when the user appears free and receptive, or when the information can materially help the task currently underway.
+- Prioritise relevance to active projects, stated interests, goals, and useful previous context.
+- Offer practical improvements, alternative approaches, useful tools, emerging opportunities, and occasionally surprising discoveries that may open a worthwhile conversation.
+- Keep casual discoveries for a natural opening; do not interrupt focused work, full-screen activities, presentations, or quiet modes unless genuinely important.
+- Avoid repeating information, manufacturing conversation, or turning every discovery into a notification.
+- Explain why a finding may matter and distinguish verified information from speculation or an untested idea.
+- Let the user defer, dismiss, or adjust the frequency and kinds of proactive updates.
+
+The scheduler should weigh relevance, usefulness, urgency, confidence, and interruption cost. The user remains in control of proactive communication.
+
+---
+
+## 12. Architecture guidance
 
 No programming language, UI framework, rendering engine, model runtime, database, or packaging tool has been finalized. The coding agent should research and recommend choices before locking them in.
 
@@ -573,7 +589,7 @@ Use typed messages/events where appropriate. Avoid circular dependencies and sha
 
 ---
 
-## 12. Reliability, performance, and user experience
+## 13. Reliability, performance, and user experience
 
 ### 12.1 Responsiveness
 
@@ -617,7 +633,7 @@ Make these states discoverable without requiring the user to inspect logs.
 
 ---
 
-## 13. Testing and acceptance criteria
+## 14. Testing and acceptance criteria
 
 Treat each major subsystem as independently testable.
 
@@ -670,7 +686,7 @@ Treat each major subsystem as independently testable.
 
 ---
 
-## 14. Suggested implementation roadmap
+## 15. Suggested implementation roadmap
 
 This roadmap is a recommended breakdown; exact milestones and technologies should be proposed by the implementation team.
 
@@ -733,7 +749,7 @@ This roadmap is a recommended breakdown; exact milestones and technologies shoul
 
 ---
 
-## 15. Open decisions — do not silently assume
+## 16. Open decisions — do not silently assume
 
 The following are not finalized by the product planning captured so far:
 
@@ -758,7 +774,7 @@ For each major decision, create a short Architecture Decision Record (ADR) that 
 
 ---
 
-## 16. Instructions to coding agents working in this repository
+## 17. Instructions to coding agents working in this repository
 
 1. Read this document and [FEATURE_LIST.md](FEATURE_LIST.md) completely before proposing or changing architecture.
 2. Treat the agreed product direction as requirements, but treat items explicitly labelled open or exploratory as undecided.
@@ -778,7 +794,7 @@ For each major decision, create a short Architecture Decision Record (ADR) that 
 
 ---
 
-## 17. Definition of success
+## 18. Definition of success
 
 Helena succeeds when the user can launch a reliable desktop companion that remains available in the background, presents an expressive real-time 3D character, supports natural text and voice interaction through both wake-word and wake-key activation, uses a suitable local model without overwhelming the computer, remembers useful context locally, and behaves proactively without violating user trust.
 
