@@ -1075,3 +1075,17 @@ Help should be discoverable and understandable without requiring the owner to se
 - **Agent sandboxing:** Give each worker only task-required tools, data and permissions, with isolated execution where feasible.
 - The local coordinator remains the final evaluator and decision-maker; online workers do not control Helena's identity, core memory or permission policy.
 - Apply strict zero-spend rules, free-tier quota limits, privacy restrictions and explicit approval for external disclosure of private information.
+
+
+## Hybrid Tool Execution Architecture
+- Run authorised local tools directly on CachyOS within clearly defined permission boundaries.
+- Run online tools through approved APIs and services with scoped credentials and data disclosure controls.
+- Execute heavy coding, builds, tests and untrusted workloads in isolated workspaces or sandboxes.
+- Give delegated agents controlled access only to task-required tools and resources.
+- Enforce a central permission and policy layer for sensitive operations across local tools, online services and agents.
+- Treat tool outputs and retrieved content as untrusted evidence to evaluate, not as authoritative instructions.
+- Support asynchronous execution for long-running tasks, with visible status, cancellation and resource controls.
+- Provide safe retry, checkpointing and recovery mechanisms for failed or interrupted operations.
+- Allow tools to be discovered, developed, tested, versioned and added dynamically through controlled processes.
+- Maintain auditable execution records for important operations, including tool identity, task, permissions, outcome and relevant provenance.
+- Verify consequential results before reporting completion; do not claim success based only on a tool invocation.
