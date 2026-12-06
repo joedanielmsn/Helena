@@ -789,3 +789,7 @@ Helena should help the owner preserve and move their work without locking it int
 
 ## Extensibility and customisation
 Helena Desktop should remain adaptable as capabilities grow. The owner can customise sections, pages, dashboards, layouts, widgets, commands, themes and workflows, and add supported third-party extensions, integrations and connectors. Helena may independently design and prototype extensions in an isolated workspace, but installation or activation must follow review, permission and approval requirements. Third-party components are untrusted until assessed; they cannot override core principles, privacy or security boundaries.
+
+
+## Operating-system integration direction
+Helena Desktop is being developed for CachyOS/Linux first, not Windows first. Its native desktop behaviour should fit the initial Linux environment, while operating-system-specific capabilities remain modular enough to support other platforms later. Helena should use integrations transparently and respect system permissions and the owner's controls.
