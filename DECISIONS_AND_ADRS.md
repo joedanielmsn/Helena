@@ -82,3 +82,11 @@ The owner approved Qt 6 with Qt Quick/QML as the leading desktop-shell implement
 
 ### D-015 rationale and boundaries
 Owner selected Rust for Helena's core runtime. It will own lifecycle, central orchestration authority, permission/policy enforcement, resource management, trusted tool boundaries, typed contracts and platform integration. This does not mean all components must use Rust. Python remains the AI/intelligence candidate, Qt/QML is the approved leading desktop-shell candidate, and the holographic renderer remains separate and replaceable. Async runtime, IPC, FFI/bindings and crate choices remain open ADR-level decisions. Keep unsafe code exceptional, minimal, isolated, documented and reviewed.
+
+
+| ID | Decision | Status |
+|---|---|---|
+| D-016 | Tokio is the asynchronous runtime for the Rust core | Confirmed |
+
+### D-016 rationale and boundaries
+Owner approved Tokio as the Rust core's async runtime. Use it for async scheduling, timers, I/O and network services. CPU-heavy work must not block async worker threads; use bounded blocking execution or dedicated workers. Define concurrency limits, cancellation, deadlines, backpressure and graceful shutdown. This decision does not require every function to be async. Validate selected Tokio ecosystem crates, licences, maintenance and compatibility before adoption.
