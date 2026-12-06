@@ -197,3 +197,8 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Treat embeddings as derived data; corrections, supersession and deletion must propagate to vectors and indexes.
 - Never allow semantic retrieval to bypass sensitivity, permissions or provenance checks.
 - Do not silently truncate long records; chunk within the model token limit and version the chunker.
+## Real-time audio callback standards
+- Audio callbacks must be bounded and real-time safe.
+- Never perform inference, file/network I/O, blocking locks, unbounded allocation or blocking logs inside callbacks.
+- Transfer audio through bounded preallocated/ring buffers to worker threads.
+- Device availability does not grant microphone permission; permission and visible capture state remain in Rust policy.
