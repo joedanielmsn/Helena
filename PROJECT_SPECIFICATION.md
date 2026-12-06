@@ -105,7 +105,7 @@ The agreed order is:
 6. Add persistent memory and investigate Obsidian integration.
 7. Add proactive behaviour with strict privacy and interruption controls.
 8. Stabilize, package, test, and document the desktop product.
-9. Begin the CachyOS-based Helena OS work after the desktop foundation is proven.
+9. Consider any separate Helena OS work only after Desktop 1.0 is stable and the owner explicitly approves a new planning phase.
 
 This is a planning order, not a rigid waterfall. Independent prototypes are acceptable, but do not skip the desktop foundation or let OS customization consume the project before the companion works.
 
@@ -520,13 +520,13 @@ Do not make Obsidian a hard runtime dependency until the integration design is v
 
 ---
 
-## 10. Future operating system: CachyOS foundation
+## 10. Future operating system direction (deferred)
 
 ### 10.1 Agreed direction
 
-The future Helena OS should start from CachyOS. The project prefers removing or changing unneeded components from a working foundation rather than building an Arch-based system and installer entirely from scratch.
+Any future Helena OS direction is deferred until Helena Desktop is stable and the owner separately authorises that project. No base distribution, installer or OS architecture is selected.
 
-Reuse the CachyOS installer and existing system infrastructure wherever practical. This is a starting strategy, not permission to remove packages blindly.
+If a future OS project is approved, evaluate candidate foundations and their installers at that time. Do not preselect CachyOS or modify an existing operating system as part of Desktop 1.0.
 
 ### 10.2 OS work is a later phase
 
@@ -1341,7 +1341,7 @@ Helena Desktop will use a modular extension architecture so the application can 
 
 
 ## Desktop and Operating-System Integration
-Helena Desktop will target **Windows 11 x64 first**. Linux is a possible later port. Initial development and validation should prioritise native Linux desktop integration rather than Windows. The architecture should isolate operating-system-specific functionality behind modular interfaces so that Windows and other platforms can be supported later without requiring a redesign of Helena's core. Planned integrations include system tray, configurable global shortcuts, desktop shell/taskbar, multi-monitor awareness, supported file associations, native notifications, privacy-controlled clipboard access, optional startup/background service, permission-scoped integrations with supported applications, and a documented inter-application API. Implementations must account for Linux desktop-environment differences, respect system permissions and owner controls, and degrade gracefully when a capability is unavailable.
+Helena Desktop will target **Windows 11 x64 first**. Linux is a possible later port, subject to separate compatibility planning. Initial development and validation should prioritise native Linux desktop integration rather than Windows. The architecture should isolate operating-system-specific functionality behind modular interfaces so that Windows and other platforms can be supported later without requiring a redesign of Helena's core. Planned integrations include system tray, configurable global shortcuts, desktop shell/taskbar, multi-monitor awareness, supported file associations, native notifications, privacy-controlled clipboard access, optional startup/background service, permission-scoped integrations with supported applications, and a documented inter-application API. Implementations must account for Linux desktop-environment differences, respect system permissions and owner controls, and degrade gracefully when a capability is unavailable.
 
 
 ## Modular System Architecture
