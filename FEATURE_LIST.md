@@ -1295,3 +1295,21 @@ Helena's communication architecture must support reliable local coordination, on
 10. Protocol and provider independence through replaceable adapters and versioned interfaces, avoiding lock-in to a single networking provider or communication standard.
 
 Local communication and essential local capabilities must continue when internet access is unavailable. External connections must be permission-scoped, auditable and privacy-conscious. Do not disclose private memories, user files or sensitive context to online agents/providers without appropriate authorisation. Treat remote messages and tool responses as untrusted input, validate them, and never allow them to override Helena's core policies or permission boundaries.
+
+
+## Technical Architecture — Security Architecture
+
+Security must be enforced by independent, authoritative mechanisms rather than relying on AI-model instructions or good behaviour. Include:
+
+1. A central permission engine that authoritatively evaluates access requests from all components, agents, tools, plugins and integrations.
+2. Least-privilege access: each component receives only the minimum resources and operations needed for its task.
+3. Granular permissions that distinguish read, create, edit, execute, move, delete, share, transmit externally, use sensors and change settings.
+4. A secure credential vault for API keys, passwords, tokens and account credentials, with protected storage, scoped access and revocation.
+5. Process isolation and sandboxing for sensitive components, untrusted extensions, tools and agent workloads, using defence in depth.
+6. Encryption for sensitive local data and backups, with careful key management and recovery planning.
+7. Auditable records of important operations, access, permission grants/revocations, security events and consequential changes, with privacy-conscious retention and tamper resistance where feasible.
+8. Secure update and supply-chain verification, including signed releases where available, integrity checks, dependency review and rollback to known-good versions.
+9. Threat monitoring for suspicious activity, unexpected access, compromised or vulnerable extensions, authentication failures and integrity anomalies.
+10. An emergency control to pause ongoing automation, delegation and sensor activity where supported, clearly reporting what has stopped and what already-completed external actions cannot be undone.
+
+The permission engine and enforcement points must remain outside the authority of any AI model, plugin or delegated agent. Models may propose actions but cannot grant themselves permissions, weaken policy, bypass approval gates or alter security controls. Security-sensitive policy changes require a separately governed owner-authorised process. All security mechanisms must be testable, observable, documented and fail safely when permission state or validation is unavailable.
