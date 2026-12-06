@@ -247,3 +247,19 @@ Research references:
 - DCO 1.1 and public-record implications: https://www.eclipse.org/legal/dco/dco.html and https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html
 
 **Status:** GPL-3.0-or-later for code and CC BY-SA 4.0 for documentation are selected project directions. Complete a full repository/dependency/asset provenance and compatibility audit before adding final licence files or shipping bundled assets. This is an engineering recommendation, not legal advice.
+## Credential vault and encrypted backups — selected direction
+**Credential storage:** Use the freedesktop Secret Service API as the Linux desktop credential-store interface. On KDE, KWallet's current framework exposes a Secret Service-compatible interface; on other Linux desktops use the available Secret Service provider. In Rust, use the maintained `keyring` crate with its platform-appropriate backend after pin/version and licence review. This gives a path to Windows Credential Manager and macOS Keychain adapters later. Probe the actual provider at startup and handle locked/unavailable stores explicitly.
+
+**Fail-closed rule:** Never silently fall back to plaintext files, environment variables, logs or database columns when the OS credential store is unavailable. If the store is unavailable, disable saving/using new external credentials and explain how to restore the desktop keyring. Keep credential metadata separate from secret values. Restrict secrets to trusted core/provider connectors; plugins and general AI workers receive only narrowly scoped brokered operations, never general-purpose tokens. Do not log secrets, request headers, raw auth payloads or decrypted private records.
+
+**Local data protection:** Store Helena data in user-owned XDG data/config/state/cache directories with restrictive directory/file permissions. Do not treat file permissions or the desktop keyring as protection against malware already running as the same user; document the threat model. Use OS full-disk encryption where available but do not assume it is enabled. Sensitive-memory encryption at rest requires a separate design/benchmark and must not be improvised by application code.
+
+**Encrypted backups:** Use the interoperable age file format as the selected direction for encrypted backup archives. Support user-controlled passphrase or recipient-based encryption, keep recovery material separate from the backup, verify archive integrity and perform restore tests. Do not store the only decryption key inside the same backup. The Rust age crate is currently pre-1.0/beta in its documentation; do not adopt it blindly as a core dependency. Select a vetted compatible implementation/CLI or re-evaluate the library when its maturity and maintenance are acceptable. Backups remain opt-in/configurable and external destinations require permission.
+
+Research references:
+- freedesktop Secret Service API: https://specifications.freedesktop.org/secret-service/latest/
+- KDE KWallet Secret Service support: https://github.com/KDE/kwallet
+- Rust keyring crate: https://docs.rs/keyring/latest/keyring/
+- age format and Rust library: https://docs.rs/age/latest/age/ and https://github.com/FiloSottile/age
+
+**Status:** Secret Service + Rust keyring integration and age-format encrypted backups selected as the direction. Verify KWallet/Secret Service behaviour on the target CachyOS desktop, locked/unavailable states, credential revocation and backup/restore before release.
