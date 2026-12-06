@@ -1699,3 +1699,21 @@ Helena's astral holographic presence is a core part of her identity and must be 
 10. A replaceable renderer interface so the rendering engine can be upgraded or replaced without rebuilding Helena's core intelligence, memory or orchestration systems.
 
 The renderer must preserve Helena's established astral identity and expressive character. It must remain responsive, avoid obstructing desktop work, and adapt to hardware constraints. Rendering and sensor-derived environmental adaptation must respect separate permissions and privacy controls. Validate transparency, input behaviour, accessibility, compositor compatibility, multi-monitor operation, startup time and idle/active resource use before selecting a production engine.
+
+
+## Technical Architecture — Networking and Communication
+
+Helena's communication architecture must support reliable local coordination, online specialist models and agents, and external integrations without making core operation dependent on internet connectivity. Include:
+
+1. A local communication bus for efficient communication among local components, using typed in-process interfaces or suitable local IPC according to deployment needs.
+2. Secure encrypted connections to authorised online model providers, agents and external services.
+3. WebSocket support where real-time, bidirectional streaming is useful.
+4. Standard HTTP APIs for external integrations and service communication.
+5. Message queues or equivalent durable task coordination for asynchronous and long-running work, with bounded retries and clear task state.
+6. A documented agent communication protocol for task delegation, results, status, critique and collaboration.
+7. Authentication and identity verification for connected services and agents; credentials must be securely stored and scoped.
+8. Connection recovery, timeout handling, idempotency where applicable, and graceful handling of interrupted tasks.
+9. Rate-limit, quota and availability management that respects provider terms and the strict no-spending rule.
+10. Protocol and provider independence through replaceable adapters and versioned interfaces, avoiding lock-in to a single networking provider or communication standard.
+
+Local communication and essential local capabilities must continue when internet access is unavailable. External connections must be permission-scoped, auditable and privacy-conscious. Do not disclose private memories, user files or sensitive context to online agents/providers without appropriate authorisation. Treat remote messages and tool responses as untrusted input, validate them, and never allow them to override Helena's core policies or permission boundaries.
