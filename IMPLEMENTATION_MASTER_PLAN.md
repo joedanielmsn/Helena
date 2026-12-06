@@ -77,3 +77,7 @@ Actual repo state; hardware/desktop/compositor/storage; GUI and renderer; local 
 
 ## Language-selection requirement
 The owner is comfortable with multiple programming languages because AI agents will perform much of the coding. This is permission to choose the best justified language per subsystem, not permission to add languages without need. The architecture phase must compare language/runtime choices, interop cost, maintainability, test tooling, security, licensing, contributor accessibility and target-hardware performance. Keep the number of languages deliberate; document every boundary and obtain owner approval for the final stack.
+
+
+## Confirmed core-language direction
+Rust is the owner-approved language for the core runtime. The final execution plan must assign lifecycle, orchestration authority, permissions/policy enforcement, resource management, trusted tool boundaries and platform integration to Rust-owned components. Do not expand Rust into unrelated subsystems merely for uniformity; use explicit contracts at language boundaries.
