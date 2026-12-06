@@ -260,3 +260,10 @@ Rust owns resource policy. Prioritise core/active conversation and permission ch
 Use SQLx consistently rather than mixing rusqlite and SQLx, avoiding duplicate SQLite FFI/linkage complexity and keeping database operations asynchronous with Tokio. Use separate memory and runtime SQLite files, WAL mode, small bounded pools, short transactions and a controlled write path. Require FTS5 and verify it in CI/startup. Use SQLx versioned migrations and keep offline query metadata current if query macros are used.
 
 Use Apalis SQLite for persistent background jobs, retries, scheduling, priority, idempotency and orphan recovery. Apalis executes jobs; Helena's Rust core still owns task graphs, permission checks, agent policy and result validation. Job payloads are typed/versioned references, not credentials. External side effects require idempotency keys and explicit approval/outbox handling. No Redis or external broker for 1.0. Test crash/restart recovery, duplicate suppression, migration/backup/restore and WAL consistency.
+## Protobuf schema governance decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-036 | Buf CLI v1.x for schema lint/format/breaking checks; tonic-prost-build for Rust; grpcio-tools for Python | Selected toolchain |
+
+### D-036 rationale and boundaries
+Keep shared .proto files as the single source of truth. Use Buf CLI v1.x for lint, format, compile and strict breaking-change detection in CI. Use versioned packages (for example, helena.core.v1); never reuse field numbers or names. Generate Rust bindings with pinned tonic-prost-build and Python bindings with pinned grpcio-tools. Generated files are not manually edited; CI regenerates and checks freshness. No Buf Schema Registry account or remote plugin is required for local development.
