@@ -201,9 +201,9 @@
 - Do not commit user memories, private conversation data, vault contents, model weights, or personal logs to Git.
 
 ## 8. Operating system direction
-- Use CachyOS as the initial foundation for the future Helena OS.
-- Prefer modifying and removing unnecessary CachyOS components over building a distribution and installer from scratch.
-- Reuse the CachyOS installer and proven system infrastructure where practical.
+- Defer any Helena OS initiative; no base distribution is selected.
+- If a separate Helena OS project is approved in the future, evaluate foundations at that time rather than preselecting a distribution.
+- Any future OS installer and infrastructure decisions require separate research and approval.
 - Remove components only after understanding dependencies and consequences.
 - Preserve useful stability, hardware support, updates, and recovery mechanisms.
 - Build the desktop application first; OS customization comes later.
@@ -1013,11 +1013,11 @@ Help should be discoverable and understandable without requiring the owner to se
 
 
 ## Desktop and Operating-System Integration
-- **Initial platform: CachyOS/Linux.** Prioritise native Linux desktop integration and validate the experience on CachyOS first.
-- Keep operating-system-specific functionality modular so Windows and other platforms can be supported later without redesigning the core application.
+- **Initial platform: Windows 11 x64.** Prioritise native Windows desktop integration and validate the experience on Windows first.
+- Keep operating-system-specific functionality modular so Linux and other platforms can be supported later without redesigning the core application.
 - Provide native system tray integration.
 - Support configurable global keyboard shortcuts.
-- Integrate with the Linux desktop shell, taskbar/panel and desktop environment where supported.
+- Integrate with the Windows taskbar, notification area, startup controls and desktop window manager.
 - Support multi-monitor awareness and placement.
 - Provide file associations for Helena-supported formats where supported by the desktop environment.
 - Integrate with native operating-system notifications.
@@ -1084,7 +1084,7 @@ Help should be discoverable and understandable without requiring the owner to se
 
 
 ## Hybrid Tool Execution Architecture
-- Run authorised local tools directly on CachyOS within clearly defined permission boundaries.
+- Run authorised local tools directly on Windows within clearly defined permission boundaries.
 - Run online tools through approved APIs and services with scoped credentials and data disclosure controls.
 - Execute heavy coding, builds, tests and untrusted workloads in isolated workspaces or sandboxes.
 - Give delegated agents controlled access only to task-required tools and resources.
@@ -1191,7 +1191,7 @@ Helena will use layered testing and a dedicated safe testing environment:
 5. Memory accuracy, retrieval relevance, provenance and retention-policy tests.
 6. Security tests for authentication, authorisation, permission boundaries, isolation and data handling.
 7. Performance and resource-use benchmarks across representative workloads.
-8. Hardware and platform compatibility tests, prioritising CachyOS/Linux initially.
+8. Hardware and platform compatibility tests, prioritising Windows 11 x64 initially.
 9. Long-running stability, recovery and fault-injection tests where safe.
 10. Automated required checks before changes are merged and before stable releases.
 
@@ -1200,12 +1200,12 @@ Maintain a dedicated testing environment for experiments, prototypes, new capabi
 
 ## Deployment and Runtime Architecture (Confirmed)
 
-Helena's initial deployment target is CachyOS/Linux, using a native-first, modular installation:
-1. Prefer native Linux installation and integration; Docker/containers must not be mandatory for the whole application.
+Helena's initial deployment target is Windows 11 x64, using a native-first, modular installation:
+1. Prefer native Windows installation and integration; WSL2 and Docker must not be mandatory for the whole application.
 2. Keep components modular and allow independent execution where fault isolation, resource management or lifecycle needs justify separate processes.
 3. Run a central local coordinator process as the primary authority for orchestration and policy enforcement.
 4. Use separate processes for components that benefit from fault isolation, independent upgrades or constrained permissions; keep lightweight components in-process where appropriate.
-5. Use systemd user services for supported background components where suitable, with clear owner control over startup, shutdown and service status.
+5. Use user-controlled Windows startup integration or Task Scheduler for supported background components only when explicitly enabled, with clear owner control over startup, shutdown and service status.
 6. Provide a clean installer and uninstaller, with transparent component selection and safe handling of user data during removal.
 7. Use standard, documented user-owned locations for configuration, application state, caches, logs and personal data; keep sensitive data protected.
 8. Preserve offline operation for core local capabilities, clearly identifying features that require network access or online models.
@@ -1271,12 +1271,12 @@ Voice components must report language and capability limitations honestly, disti
 
 Helena's astral holographic presence is a core part of her identity and must be rendered by a dedicated, modular visual system. Include:
 
-1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is an initial candidate to benchmark on CachyOS, not a final engine selection.
+1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is the selected separate renderer direction and must be benchmarked on Windows 11 x64.
 2. Skeletal animation supporting expressive full-body movement, gestures, posture and fluid transitions.
 3. Facial animation for expressions, eye movement, gaze direction and other nuanced nonverbal cues.
 4. Real-time lip synchronisation coordinated with generated speech and conversational timing.
 5. GPU-accelerated particle, shader and lighting effects for astral energy, luminous hair, glow and related visual effects, with sensible performance fallbacks.
-6. Transparent holographic window rendering and desktop composition, validated across supported Linux compositors and multi-monitor setups.
+6. Transparent holographic window rendering and desktop composition, validated with Windows DWM, multi-monitor, DPI and input-passthrough behavior.
 7. Efficient GPU rendering and resource management, with graceful reduced-quality or CPU-compatible fallback modes where practical.
 8. Environmental adaptation of brightness, glow and visual intensity, respecting user settings, accessibility and reduced-motion preferences.
 9. A coordinated animation-state system linking expressions, gaze, gestures, posture, idle behaviour, speech and conversational context without repetitive or contradictory presentation.
