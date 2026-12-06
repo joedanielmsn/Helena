@@ -135,7 +135,7 @@
 | Plugin/extension architecture and trust | D-023, D-033, P6-01..P6-05 |
 | Stable and Experimental channels | D-007, P7-06..P7-10 |
 | Testing and quality assurance | P1-06..P1-08, P7-01..P7-05 |
-| CachyOS deployment and runtime | P0-02..P0-03, P7-06..P7-08 |
+| Windows deployment and runtime | P0-02..P0-03, P7-06..P7-08 |
 | Hardware acceleration and resource adaptation | P0-02, P0-06, P2-14, P4-01..P4-02, P7-05 |
 | Local model management | P4-01..P4-02 |
 | Voice and speech system | P4-15..P4-19 |
@@ -239,7 +239,7 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 | P0-08, P2-04, P2-11, P6-02 | Desktop API/sandbox preflight, capability manifests, Landlock/seccomp and Wasmtime host; permission boundaries and plugin isolation |
 | P0-09, P4-11 | SQLite/FTS5/WAL/backup preflight and embedding pipeline; local memory persistence, search and recovery |
 | P1-02, P1-10 | Reproducible Python worker workspace and developer environment; maintainability and contributor onboarding |
-| P1-09 | XDG data/config/state/cache separation; local-first privacy and user-controlled data portability |
+| P1-09 | Windows per-user LocalAppData/RoamingAppData separation; local-first privacy and user-controlled data portability |
 | P1-11, P4-05 | Versioned health contracts and bounded Python AI worker service; fault isolation and service reliability |
 | P7-02 | Full regression and end-to-end verification across core, UI, renderer, AI, memory, voice, tools and integrations |
 
