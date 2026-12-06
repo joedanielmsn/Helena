@@ -158,3 +158,16 @@ Research references:
 - SQLite WAL concurrency and checkpointing: https://www.sqlite.org/wal.html
 - SQLite durability trade-offs for synchronous modes: https://www.sqlite.org/pragma.html
 - SQLite vec1 documentation on exact versus approximate nearest-neighbour search: https://www.sqlite.org/vec1doc.html
+
+## Local voice and audio foundation — selected direction
+Use **sherpa-onnx** as Helena's initial replaceable local audio inference toolkit for speech recognition, speech synthesis, voice activity detection and related audio tasks. It supports streaming and non-streaming ASR, TTS, VAD and multiple language/runtime targets, including Linux and Rust/Python APIs. The project is Apache-2.0. Keep audio capture/playback and the speech inference engine behind stable Rust-owned interfaces; do not make the AI model or voice engine responsible for microphone permission, recording indicators, retention or consent.
+
+**Model policy:** Do not lock a specific ASR/TTS model or voice yet. Evaluate supported models for recognition quality, streaming latency, naturalness, language coverage, CPU/RAM/VRAM usage and licence/provenance. Every model and voice has its own licence and provenance review. Piper is a candidate TTS model/engine ecosystem, but its current engine is GPL-3.0-or-later, its maintainers are seeking help, and voice-model rights vary independently; do not bundle a Piper voice without reviewing its MODEL_CARD and training-data chain. whisper.cpp is a strong alternative/fallback benchmark for offline Whisper transcription, with quantisation and CPU/CUDA/Vulkan options, but its documented real-time stream example is described as naive; use sherpa-onnx streaming ASR as the primary 1.0 path unless benchmarks show otherwise.
+
+**Audio behaviour:** Build a streaming, interruptible pipeline with VAD, bounded audio buffers, echo/noise handling where appropriate, partial transcripts, barge-in, cancellation and deterministic shutdown. Microphone access must be visibly indicated and separately permissioned; no covert capture or default retention of raw audio. Speaker recognition/identification remains off by default and requires explicit informed consent.
+
+Research references:
+- sherpa-onnx capabilities, platforms, APIs and Apache-2.0 licence: https://github.com/k2-fsa/sherpa-onnx
+- sherpa-onnx supported TTS models and languages: https://k2-fsa.github.io/sherpa/onnx/tts/all/
+- whisper.cpp supported backends, quantisation, VAD and real-time example: https://github.com/ggml-org/whisper.cpp
+- Piper engine and voice licensing: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
