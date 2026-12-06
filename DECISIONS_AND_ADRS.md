@@ -54,3 +54,18 @@ Rust core/runtime; Python AI/provider adapters and skills; TypeScript UI if appl
 - [ ] ADR-012 Data directories, backup encryption and key management.
 
 Do not mark an ADR Accepted until evidence is recorded and the owner approves.
+
+
+## Desktop framework research update — 2026-12-06
+**Recommendation only; owner decision pending.** Qt 6 with Qt Quick/QML is the leading candidate for Helena's primary desktop shell. Reasons: mature declarative animated UI, native desktop toolkit, C++ integration, and a cleaner separation from the Rust core than embedding all product UI in a webview. Tauri remains viable but its Linux WebKitGTK/NVIDIA rendering caveats are a notable risk for the target laptop. GTK 4 is a strong Linux-native alternative. Slint is promising but needs more validation for the required desktop-window behaviours.
+
+Qt licensing is module-specific. GPLv3-only Qt modules may fit the intended copyleft direction, but the exact module set and all transitive dependencies must be audited. Do not assume all Qt modules share one licence.
+
+Before accepting ADR-003, run a small prototype on the actual CachyOS session/compositor and NVIDIA driver. Validate transparent alpha windows, always-on-top, click-through/input regions, multi-monitor/scaling, animation/GPU use, accessibility, packaging, startup/recovery and exact dependency licences. Compare Qt with at least one alternative. Capture measurements and reproducible evidence.
+
+Official research links:
+- Qt Quick/QML: https://doc.qt.io/qt-6/qtquick-index.html
+- Qt licensing: https://doc.qt.io/qt-6/licensing.html
+- Tauri Linux graphics: https://tauri.app/develop/debug/linux-graphics/
+- GTK Wayland/opacity: https://docs.gtk.org/gtk4/wayland.html and https://docs.gtk.org/gtk4/method.Widget.set_opacity.html
+- Slint API/licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
