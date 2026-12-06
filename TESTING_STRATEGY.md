@@ -296,3 +296,14 @@ Use PLUGIN_SYSTEM_SPEC.md as the authoritative plugin contract. Test manifest va
 - Verify the worker has no home, session bus, display, keyring or network access and can communicate only through bounded stdio JSON-RPC.
 - Test malformed/oversized UI trees, excessive nesting/node counts, event floods, invalid action requests and worker crashes.
 - Verify the QML host renders only allowlisted declarative components and Rust re-authorises every action request.
+
+
+## Local coordinator model performance budget
+Use the reported 16 GB RAM / 4 GB VRAM laptop as the initial constraint, then record exact hardware during P0 preflight. Initial targets for the local coordinator:
+- Total system RAM remains <=13 GB under a representative Helena workload, leaving headroom for the OS and avoiding sustained swap.
+- Model inference uses <=3.2 GB VRAM while the hologram is active; measure display/compositor and renderer use separately.
+- Default context is 4,096 tokens and one local generation at a time until larger contexts/concurrency are proven safe.
+- Short-task time-to-first-token target: p50 <=3 seconds and p95 <=8 seconds; output throughput target p50 >=8 tokens/second.
+- Maintain responsive UI and a usable hologram while inference runs; if targets conflict with stability, resource safety wins and Helena degrades gracefully.
+- Measure cold/warm model load, unload, partial GPU offload, CPU fallback, idle memory, sustained thermals, context growth and cancellation.
+- If neither shortlisted model meets the quality/resource envelope, report evidence and propose a smaller candidate; do not silently select or download a new model.
