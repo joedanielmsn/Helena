@@ -406,9 +406,9 @@ Research references:
 
 **Status:** CPAL 0.18.x selected; native PipeWire is the preferred CachyOS backend. Validate the actual PipeWire session, microphone/speaker devices, hot-plug, latency, suspend/resume and fallback behaviour on the target laptop.
 ## Qt desktop shell implementation — selected direction
-**Prototype target:** Qt 6.12.x, C++17 host, Qt Quick/QML UI, CMake build. Pin the exact tested patch release and toolchain in CI once verified against CachyOS packages. Keep C++ limited to application bootstrap, native window/desktop integration and the QLocalSocket JSON-RPC bridge. QML owns presentation and ephemeral UI state; Rust remains authoritative for application state, permissions, memory, task orchestration and all privileged operations.
+**Prototype target:** Qt 6.12.x, C++17 host, Qt Quick/QML UI, CMake build. Pin the exact tested patch release and toolchain in CI once verified against CachyOS packages. Keep C++ limited to application bootstrap, native window/desktop integration (including QSystemTrayIcon/QMenu) and the QLocalSocket JSON-RPC bridge. Use QApplication because the tray integration uses Qt Widgets; do not use Widgets for Helena's main UI, which remains Qt Quick/QML. QML owns presentation and ephemeral UI state; Rust remains authoritative for application state, permissions, memory, task orchestration and all privileged operations.
 
-**Initial Qt modules:** Qt Core, Gui, Qml, Quick, QuickControls2, QuickLayouts and Network (QLocalSocket). Use Qt Quick Controls with a custom Helena theme and a conservative built-in style baseline. Avoid Qt Quick 3D because Godot owns the 3D hologram. Avoid adding Qt GRPC, Qt HTTP Server, Qt QML Compiler, Qt Lottie Animation, Qt Quick Timeline or other extra modules without a demonstrated requirement; the IPC design already uses QLocalSocket + JSON-RPC and QML animations. Keep dependencies and plugin deployment minimal.
+**Initial Qt modules:** Qt Core, Gui, Qml, Quick, QuickControls2, QuickLayouts, Network (QLocalSocket) and Widgets (QSystemTrayIcon/QMenu only). Use Qt Quick Controls with a custom Helena theme and a conservative built-in style baseline. Avoid Qt Quick 3D because Godot owns the 3D hologram. Avoid adding Qt GRPC, Qt HTTP Server, Qt QML Compiler, Qt Lottie Animation, Qt Quick Timeline or other extra modules without a demonstrated requirement; the IPC design already uses QLocalSocket + JSON-RPC and QML animations. Keep dependencies and plugin deployment minimal.
 
 **IPC boundary:** The C++ bridge connects to the Rust core through QLocalSocket and exchanges versioned JSON-RPC 2.0 messages. It validates message framing, size, protocol version and schema, but it is not a permission authority. QML calls only a narrow typed facade exposed by the C++ host; no QML component may open arbitrary local sockets, invoke shell commands or access secrets. All commands are authorised by Rust. UI state is a view of core events and must recover from reconnect by requesting a fresh snapshot.
 
@@ -420,6 +420,8 @@ Research references:
 - Qt Quick Controls: https://doc.qt.io/qt-6/qtquickcontrols-index.html
 - Qt Quick/QML: https://doc.qt.io/qt-6/qtquick-index.html and https://doc.qt.io/qt-6/qtqml-index.html
 - Qt QLocalSocket: https://doc.qt.io/qt-6/qlocalsocket.html
+- Qt QSystemTrayIcon: https://doc.qt.io/qt-6/qsystemtrayicon.html
+- Qt Widgets/QML interoperability: https://doc.qt.io/qt-6/qtquick-quickwidgets-qmlpreviewer-example.html
 - Qt CMake QML modules: https://doc.qt.io/qt-6/qt-add-qml-module.html
 - Qt licensing/module table: https://doc.qt.io/qt-6/licensing.html
 
@@ -615,3 +617,18 @@ Research references:
 - Rust OpenID Connect crate: https://docs.rs/openidconnect/latest/openidconnect/
 
 **Status:** OAuth Authorization Code + PKCE S256 with external browser and loopback callback is selected for native desktop connectors. Use OIDC only when authenticating/verifying account identity. Provider-specific connector allowlist and scopes remain subject to D-043 and owner approval.
+
+
+## Backup, restore and portability architecture
+Use the SQLite `VACUUM INTO` command through the existing SQLx/bundled-SQLite connection as the initial snapshot mechanism, avoiding a second SQLite driver solely for backup. It creates a consistent logical snapshot of a live database and removes deleted-content remnants from the snapshot. The operation must run outside an open transaction, use a unique temporary destination that does not already exist, and be bounded/cancellable. Set the database durability policy deliberately (FULL synchronous for backup-critical writes), wait for completion, verify `PRAGMA integrity_check`, flush the completed file and atomically promote it to the backup staging set. If the operation is interrupted, discard the incomplete temporary file; never expose it as a valid backup. Benchmark against SQLite's Online Backup API if VACUUM INTO is too CPU- or I/O-intensive.
+
+Back up the memory DB, runtime DB, canonical Markdown memory, user-approved attachments and versioned configuration as one manifest-backed snapshot set. Do not back up OS keyring secrets, OAuth tokens, API keys, browser profiles or credentials by default. A restore is staged in a separate directory, integrity-checked and previewed before replacing live state. Keep the previous live state as a rollback point until the restored application passes startup and schema checks.
+
+**Encryption format:** retain the previously selected age-compatible encrypted archive direction (D-026), but do not blindly adopt the Rust `age` crate as a production dependency: its current crate documentation labels pre-1.0 releases beta. Keep encryption behind a narrow `BackupCryptoProvider` interface. The chosen implementation must be audited, pinned, pass independent interoperability tests with the age format and have a documented key-recovery path before 1.0. Never invent a custom encryption format or silently fall back to plaintext.
+
+**Portable data:** export Markdown canonical memory plus versioned JSON metadata/manifests and approved attachments. Imports are previewed, schema-validated, size-limited, path-safe and conflict-aware; preserve stable IDs, provenance and version links. Secrets and credentials are excluded by default. Full backup archives are distinct from portable exports.
+
+Research references:
+- SQLite Online Backup API and alternatives: https://www.sqlite.org/backup.html
+- SQLite VACUUM INTO semantics and interruption caveats: https://www.sqlite.org/lang_vacuum.html
+- Rust age crate and its pre-1.0 beta warning: https://docs.rs/age/latest/age/
