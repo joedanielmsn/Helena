@@ -262,3 +262,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify encrypted archive interoperability, recovery-key handling, wrong-key failure, corruption rejection and no plaintext fallback.
 - Verify backups include canonical Markdown and both databases but exclude credentials, OAuth tokens and browser profiles by default.
 - Test staged restore, schema migration, rollback and portable import/export round trips.
+
+
+## Creative asset and voice provenance tests
+- Verify every shipped model, voice pack, phonemiser, image, 3D model, texture, rig, animation, font, icon, audio and text asset has a source/hash/licence/attribution record.
+- Verify no game-extracted assets, copied dialogue/music/voice recordings or unlicensed third-party materials are present in release artifacts.
+- Verify the shipped voice is an original synthetic voice profile, not a clone/close imitation of the original voice actor.
+- Verify project-name/brand and character IP review is completed before Stable release.
