@@ -116,3 +116,10 @@ The owner delegated technology selection. Rust remains the central coordinator a
 
 ### D-019 rationale and boundaries
 Select llama.cpp as the initial local inference runtime, using its standalone llama-server process and GGUF models. It supports CPU and GPU inference, quantized weights, configurable GPU layer offload, OpenAI-compatible API endpoints, parallel decoding and continuous batching. The server is supervised by the Rust core and exposed only through a local-only endpoint; Python and Rust clients use a provider-neutral model adapter. This fits a modest VRAM target better than assuming a full model must reside entirely on GPU. The exact model, quantisation, context length, GPU offload and concurrency are hardware benchmark outcomes, not fixed assumptions. Model weights have independent licences and must be reviewed individually; the MIT licence of llama.cpp does not license model weights.
+
+| ID | Decision | Status |
+|---|---|---|
+| D-020 | Markdown canonical memory records + Rust-owned SQLite/FTS5 derived index; no separate vector database in 1.0 by default | Confirmed |
+
+### D-020 rationale and boundaries
+Use private, human-readable Markdown records as the canonical portable memory representation; SQLite is a rebuildable index and metadata/query store, not the only copy of memory. The Rust memory service owns writes and index consistency. Use FTS5 for lexical search and WAL for local reader/writer concurrency, with one controlled writer queue. Store embeddings in SQLite with model/version metadata and start with exact similarity search for a bounded corpus; add a vector extension or dedicated vector store only when benchmarks justify it. Obsidian may be used as an optional external editor but is not a runtime dependency. Preserve provenance, confidence, sensitivity, importance, retention, version/supersession links and deletion propagation. Do not save full conversation transcripts by default. Backups include the Markdown tree and a consistent SQLite backup, including WAL state as appropriate.
