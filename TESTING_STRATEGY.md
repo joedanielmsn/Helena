@@ -106,3 +106,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test XDG directory ownership and restrictive permissions.
 - Test age-format encrypted backup creation, wrong-passphrase handling, tamper/integrity detection, recovery-key separation and full restore to a clean profile.
 - Test backup restore preserves memory metadata/provenance while respecting deletion and retention rules.
+## Model gateway and zero-spend tests
+- Verify every remote model request is routed through Rust and cannot be issued directly by Python workers/plugins.
+- Test zero-cost allowlist, unknown pricing, ambiguous terms, changed pricing, quota exhaustion, missing usage data and gateway/policy failure; all must block before transmission.
+- Test concurrent requests against aggregate request/token/concurrency quotas and verify no overspend race.
+- Verify paid models and chargeable endpoints remain blocked unless an explicit owner-approved policy change is present.
+- Test provider capability declarations against actual structured output, tool calls, streaming, context limits and error handling.
+- Test timeouts, TLS verification, redirects, oversized responses, cancellation, retries and provider outages.
+- Verify privacy filtering and provider eligibility checks occur before any external context is sent.
