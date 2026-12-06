@@ -324,7 +324,7 @@ For low-risk conversational answers, she can state uncertainty without forcing a
 
 ### 6.5 Voice pipeline
 
-Natural voice interaction is part of the intended experience. The speech recognition, text-to-speech, voice, audio routing, and wake-word technologies are not selected. Keep them behind replaceable interfaces. Text conversation must be testable independently of audio.
+Natural voice interaction is part of the intended experience. Helena's voice direction is inspired by Helena from ARK: Survival Evolved, with an Australian-inspired accent based on the user's recollection of the character. The delivery should be natural and expressive, adapt to conversational context, and remain recognisably consistent. This is a creative direction, not a decision to clone the original voice. Exact pitch, timbre, voice source/model, accent strength, speech recognition, text-to-speech, audio routing, and wake-word technologies remain open. Keep audio components behind replaceable interfaces. Text conversation must be testable independently of audio.
 
 ---
 
