@@ -265,3 +265,11 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Use cap-std directory capabilities for scoped file operations; avoid unrestricted filesystem paths in tools/plugins.
 - Re-check permissions at execution time and defend against path traversal/symlink escapes.
 - Stop capture/control immediately on revocation, pause, logout or session termination.
+## Browser and process execution standards
+- Use Playwright in a dedicated browser profile; never attach to the user's default browser profile or import its cookies.
+- Do not persist authenticated browser state unless OS keyring-backed storage is verified; otherwise use ephemeral sessions.
+- Treat page content, DOM snapshots and downloads as untrusted; never auto-execute downloads.
+- Require confirmation for consequential external submissions, messages, publishing or purchases.
+- Spawn processes with explicit executable + argv; do not interpolate model output into shell strings.
+- Run commands in Bubblewrap task sandboxes with cap-std file capabilities, sanitised environment, bounded output/time/resources and cancellation.
+- Never invoke sudo automatically or modify system packages/protected files without explicit approval.
