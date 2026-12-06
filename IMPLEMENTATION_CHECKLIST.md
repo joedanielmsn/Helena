@@ -58,7 +58,8 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P2-13 Audit/event log — permission decisions, important operations, task state transitions and retention. Depends: P2-03/P2-07. Accept: traceable events without secrets.
 - [ ] P2-14 Resource manager — sysinfo, optional NVML, priority lanes, budgets, pause/resume. Depends: P2-01. Accept: load tests preserve core responsiveness.
 - [ ] P2-15 Emergency pause — stop tools/workers/sensors and revoke active sessions safely. Depends: P2-03/P2-10/P2-13. Accept: verified emergency-stop tests.
-- [ ] P2-16 Gate G2 — core/security review. Depends: P2-01..P2-15. Accept: permissions, isolation, persistence and recovery pass.
+- [ ] P2-17 Backup/restore engine — consistent SQLite snapshots, age-encrypted backup archives, integrity manifests, backup scheduling, granular restore preview and rollback. Depends: P2-07/P2-09/P2-13. Accept: backup/restore tested during active and interrupted sessions; secrets excluded; corrupted archives fail closed.
+- [ ] P2-16 Gate G2 — core/security review. Depends: P2-01..P2-17. Accept: permissions, isolation, persistence, backup and recovery pass.
 
 ## Phase 3 — Desktop shell and hologram
 
@@ -73,7 +74,9 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P3-09 Animation state system — emotion/attention/gesture/lip-sync states with smooth transitions. Depends: P3-08.
 - [ ] P3-11 Localisation framework — prepare UI strings, locale selection, plural/date/number formatting and translation extraction. Depends: P3-02. Accept: locale can change without rebuilding UI; untranslated strings have safe fallback.
 - [ ] P3-12 Command palette/custom layouts — keyboard-first command palette, user-configurable panels/layouts and persistence. Depends: P3-03. Accept: shortcuts, search, layout save/restore and accessibility tests pass.
-- [ ] P3-10 Gate G3 — shell/renderer integration. Depends: P3-01..P3-12. Accept: independent recovery, responsive UI and no placeholder-only critical flows.
+- [ ] P3-13 System tray and application lifecycle — tray presence, close-to-hide behaviour, explicit exit confirmation, startup/shutdown controls and session restore. Depends: P3-01/P3-03. Accept: close, hide, restart, logout and explicit exit flows pass on supported CachyOS desktop sessions.
+- [ ] P3-14 Widget host framework — built-in widget API, panel lifecycle, layout persistence, resource limits and capability declarations for future extensions. Depends: P3-03/P3-12/P2-04. Accept: built-in widgets render independently, can be added/removed/reordered and cannot access privileged APIs without grants.
+- [ ] P3-10 Gate G3 — shell/renderer integration. Depends: P3-01..P3-14. Accept: independent recovery, responsive UI and no placeholder-only critical flows.
 
 ## Phase 4 — Intelligence, memory and voice
 
@@ -98,6 +101,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P4-16 TTS and turn-taking — Kokoro/Matcha, selectable voice, barge-in, cancellation and lip-sync events. Depends: P4-15/P3-09.
 - [ ] P4-18 Ambient sound classification — YAMNet ONNX through ONNX Runtime CPU, separate opt-in microphone permission and event-confidence handling. Depends: P4-15/P2-03. Accept: model provenance verified, reference-output comparison passes, no raw audio retained, low-stakes labels only.
 - [ ] P4-19 Wake controls — implement wake-key and optional local wake-word lifecycle, false-activation controls and visible listening state. Depends: P4-15/P4-16. Accept: wake-key and wake-word can be separately configured/revoked; no hidden recording or raw-audio retention.
+- [ ] P4-22 Personality and behaviour runtime — structured identity/values, contextual conversational modes, uncertainty, respectful disagreement, emotional continuity, curiosity, apology/repair and non-intrusive proactivity. Preserve stable character principles and keep model outputs subordinate to Rust policy. Depends: P4-06/P4-08/P4-09/P3-09. Accept: Character Bible evaluation suite passes; no manipulative/dependent behaviour, fabricated lived experience or claims of human emotion.
 - [ ] P4-17 Gate G4 — intelligence/memory/voice acceptance. Depends: P4-01..P4-22. Accept: policy isolation, provider eligibility, zero-spend, evaluation results and privacy tests pass.
 
 ## Phase 5 — Daily desktop operation
@@ -117,7 +121,8 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P5-14 Camera portal capture — XDG Camera portal request, authorised PipeWire remote, device lifecycle, visible indicator and immediate revoke. Depends: P2-03/P0-08. Accept: no direct V4L2 consent bypass; capture stops on revoke/logout.
 - [ ] P5-15 Local vision worker — MediaPipe Holistic Tasks for bounded pose/hand/face landmarks and coarse person-presence/gesture context. Depends: P5-14/P1-02. Accept: frames are downsampled, no raw-frame retention, no identity inference, outputs carry uncertainty.
 - [ ] P5-16 Social introduction flow — detect only coarse presence when camera is enabled; wait for owner introduction, do not autonomously greet or identify guests. Depends: P5-15/P4-06. Accept: no stranger profiling and no identity claim without explicit enrolment/consent.
-- [ ] P5-13 Gate G5 — desktop-operation security review. Depends: P5-01..P5-16. Accept: all sensors/tools separate, visible, revocable and tested.
+- [ ] P5-17 Scheduling and reminders — user-created one-off/recurring reminders, time-zone aware scheduling, snooze/dismiss, priority/DND handling and durable recovery. Depends: P2-08/P3-03/P5-09. Accept: timezone/DST, duplicate delivery, restart, missed reminder and cancellation tests pass; calendar sync remains a separate connector grant.
+- [ ] P5-13 Gate G5 — desktop-operation security review. Depends: P5-01..P5-17. Accept: all sensors/tools separate, visible, revocable and tested.
 
 ## Phase 6 — Autonomy, integrations and extensions
 
@@ -148,6 +153,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P7-08 Update/rollback — package-manager-led updates, verification, user approval and data-preserving rollback. Depends: P7-06.
 - [ ] P7-09 Documentation — setup, user guide, troubleshooting, developer guide, privacy and release notes. Depends: P7-01..P7-08.
 - [ ] P7-11 First-run installer/setup wizard — compatibility check, components, model/voice selection, permissions, API setup, self-test and guided introduction. Depends: P7-06/P7-09. Accept: optional permissions are separate, no automatic model download, no paid setup and recovery path exists.
+- [ ] P7-12 Data import/export and portability — documented Markdown/JSON export, validated import preview, provenance preservation, sensitive-data exclusions and encrypted full backup option. Depends: P2-17/P4-13/P7-03. Accept: round-trip tests preserve IDs/links/versions; secrets and credentials are never exported by default.
 - [ ] P7-10 Gate G7 — owner 1.0 acceptance and Stable release approval. Depends: P7-01..P7-11.
 
 ## Global completion evidence
