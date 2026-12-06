@@ -1612,3 +1612,20 @@ Helena will use layered testing and a dedicated safe testing environment:
 10. Automated required checks before changes are merged and before stable releases.
 
 Maintain a dedicated testing environment for experiments, prototypes, new capabilities and potentially risky changes. Keep it separate from the working installation and real user data wherever feasible, using synthetic or sanitised test data. Test changes through reviewable branches/builds, record results and known limitations, and verify rollback/recovery paths. Passing automated tests is evidence, not a guarantee of correctness or security. Experimental features must not silently affect stable operation. Tests must not incur costs or disclose private data without explicit approval.
+
+
+## Deployment and Runtime Architecture (Confirmed)
+
+Helena's initial deployment target is CachyOS/Linux, using a native-first, modular installation:
+1. Prefer native Linux installation and integration; Docker/containers must not be mandatory for the whole application.
+2. Keep components modular and allow independent execution where fault isolation, resource management or lifecycle needs justify separate processes.
+3. Run a central local coordinator process as the primary authority for orchestration and policy enforcement.
+4. Use separate processes for components that benefit from fault isolation, independent upgrades or constrained permissions; keep lightweight components in-process where appropriate.
+5. Use systemd user services for supported background components where suitable, with clear owner control over startup, shutdown and service status.
+6. Provide a clean installer and uninstaller, with transparent component selection and safe handling of user data during removal.
+7. Use standard, documented user-owned locations for configuration, application state, caches, logs and personal data; keep sensitive data protected.
+8. Preserve offline operation for core local capabilities, clearly identifying features that require network access or online models.
+9. Use optional containers or other isolation mechanisms for selected tools, experiments and extensions where they improve security or reproducibility; containers are not treated as a complete security boundary.
+10. Provide a reproducible, documented portable development setup for contributors, including build instructions, test tooling and dependency information.
+
+The runtime topology should be evidence-led rather than forcing every logical layer into a separate service. Prioritise reliability, debuggability, startup speed, resource efficiency, least privilege and recoverability. Platform-specific deployment details should remain modular to support future operating systems without compromising the initial CachyOS experience.
