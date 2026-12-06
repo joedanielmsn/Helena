@@ -13,7 +13,6 @@ Read and follow these files in order:
 4. TECHNICAL_ARCHITECTURE.md — selected stack, component boundaries and validation gates.
 5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-042 and their status.
 6. REQUIREMENTS_TRACEABILITY.md — feature-to-task mapping and release coverage.
-6. IMPLEMENTATION_MASTER_PLAN.md — delivery sequence and phase gates.
 7. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
 8. CODING_STANDARDS.md — mandatory engineering rules.
 9. TESTING_STRATEGY.md — required verification.
