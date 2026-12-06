@@ -52,6 +52,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 | D-045 | OAuth Authorization Code + PKCE S256 via system browser; scoped/revocable connector grants | Selected architecture; connector-specific reviews pending |
 | D-046 | llama.cpp/llama-server as supervised local inference runtime; Rust retains all policy authority | Selected; target performance and security validation pending |
+| D-047 | Godot Mobile renderer initial hologram profile; Compatibility fallback; Forward+ only if justified | Selected starting profile; CachyOS/compositor and resource prototype pending |
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 
 ## Remaining ADR validation map
@@ -428,3 +429,13 @@ Research references:
 - Initial model benchmark: IBM Granite 4.2 3B GGUF Q4_K_M (published file approximately 2.24 GB) is the primary candidate; Qwen3.5 2B remains a smaller comparison candidate. Neither is a production selection. Evaluate tool-call accuracy, structured output, task planning, permission compliance, multilingual performance, latency, RAM/VRAM, thermal behaviour and long-run stability on the actual laptop.
 - Reversal: Keep the Model Gateway API stable and replace llama.cpp only through a new ADR backed by target-hardware and compatibility evidence.
 - Sources: https://github.com/ggml-org/llama.cpp/tree/master/tools/server ; https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md ; https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF ; https://huggingface.co/ibm-granite/granite-4.2-3b
+
+
+## D-047: Godot renderer profile for the hologram
+- Status: Accepted starting profile; target-machine validation pending
+- Date: 2026-12-06
+- Decision: Start with Godot 4's Mobile renderer. Keep Compatibility as the first fallback for simpler visuals. Use Forward+ only if a required feature cannot be delivered by Mobile and measured resource headroom permits it.
+- Rationale: Godot documents Mobile as suitable for modern desktop hardware with lower baseline cost than Forward+, while preserving a substantial feature set. Helena's renderer shares a modest 4 GB VRAM laptop with local inference and the desktop shell, so reducing baseline GPU pressure matters.
+- Risk: Per-pixel transparency and window behaviour vary by GPU driver, display manager and compositor, even though Godot documents Linux X11/Wayland support. This must be validated on the actual CachyOS session.
+- Acceptance: Prototype transparent window, always-on-top/workspace behaviour, click-through and hit regions, multi-monitor/DPI, animation smoothness, idle/active GPU and VRAM while local inference is loaded, frame pacing, crash recovery and reduced-motion. Record exact compositor/driver/Godot versions and measurements.
+- Sources: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html ; https://docs.godotengine.org/en/4.6/classes/class_displayserver.html
