@@ -288,3 +288,10 @@ These exploratory ideas should be researched and validated before becoming hard 
 - Let the user inspect, correct, and delete retained memories.
 - Explain what was retained and why; avoid promoting trivial or fleeting details into permanent memory.
 - Mark inferred or uncertain details appropriately and make mistaken inferences easy to correct.
+
+### Evolving memory organisation
+- Start with interconnected categories for personal context, relationships, projects, knowledge and research, meaningful experiences, Helena's own development, and temporary context.
+- Treat the initial structure as a foundation, not a rigid schema.
+- Allow Helena to propose and gradually evolve categories, subcategories, collections, links, and organisational conventions as her memory grows.
+- Preserve existing information, relationships, and links when reorganising; avoid unnecessary restructuring.
+- Make significant changes transparent and reversible, with user oversight; obtain approval for consequential migrations or destructive changes.
