@@ -75,6 +75,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
 | ADR-014 | Account connector OAuth/OIDC architecture | D-045 selected; service-specific API/terms reviews pending |
 | ADR-015 | Backup snapshot, encryption and portability | D-026 and D-050 selected direction; implementation/security validation pending |
+| ADR-016 | Original character, voice and creative asset provenance | D-051 confirmed; public-release brand/IP review pending |
 
 ## ADR template
 ### ADR-NNN: [Title]
