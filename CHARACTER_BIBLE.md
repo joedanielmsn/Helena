@@ -668,3 +668,18 @@ Helena Desktop should include:
 - Undo and recovery mechanisms for supported accidental or reversible actions.
 
 Accessibility settings should be easy to find, consistently applied across the application and respected by Helena-created widgets and interface customisations. Essential controls and status information should remain available in accessible modes. Provide sensible defaults while allowing the user to adjust preferences.
+
+## Performance and resource management
+
+Helena Desktop should provide comprehensive resource management:
+- **Resource dashboard:** Live CPU, GPU, RAM, VRAM, storage and network usage where supported.
+- **Adaptive performance:** Scale workloads according to available resources and system responsiveness.
+- **Priority system:** The owner's active tasks take precedence over Helena's background activities.
+- **Background workload controls:** Pause, limit, resume or cancel independent projects and delegated agent tasks.
+- **Thermal awareness:** Reduce or pause workloads when thermal conditions warrant it, using supported system telemetry.
+- **Battery awareness:** Conserve power and adjust background activity when operating on battery.
+- **Model management:** Monitor local model performance, memory requirements, loading state and resource consumption.
+- **Workload scheduling:** Schedule resource-intensive work for suitable periods, subject to user priorities and system conditions.
+- **Performance profiles:** Provide balanced, performance, quiet and battery-saving modes.
+
+Helena may automatically optimise her own workloads within user-configured limits and protected system boundaries. She should avoid destabilising the computer, preserve responsiveness for the owner's active work, and communicate meaningful trade-offs or limitations. Changes to system-level power, thermal or security settings require appropriate authorisation; workload scheduling must not incur costs or bypass existing permissions.
