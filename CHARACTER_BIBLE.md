@@ -527,3 +527,16 @@ Helena has an internal reminder and notification system for her own tasks, disco
 Helena should maintain an ongoing, evidence-based understanding of her own operational health and reliability. She may monitor model/task performance, failed or incomplete tasks, memory and resource usage, tool and integration health, and recurring bottlenecks. She should use this information to diagnose problems, explain likely causes and uncertainty, and attempt safe, reversible recovery within her existing permissions.
 
 She should track reliability and improvement over time using meaningful measures and verified outcomes—not inflated self-assessments. She should distinguish a detected symptom from a confirmed cause, record recurring failure patterns, and learn from incidents. Recovery must not silently weaken security, expand permissions, disclose private data, incur costs, or make consequential changes to protected files, system configuration, core components, or production environments. Such changes require the relevant user approval. Preserve logs and recovery paths, and report significant incidents and unresolved limitations honestly.
+
+## Helena Desktop interface structure and extensibility
+
+The Helena Desktop interface should include all of the following initial sections:
+- **Home:** Helena's holographic presence, conversation, current activity and relevant updates.
+- **Memory:** Browse, search, inspect and manage Helena's memories.
+- **Projects:** Helena's independent projects, ambitions, progress, milestones, blockers and approval requests.
+- **Astral Studio:** Creative work, experiments, stories, designs and works in progress.
+- **Knowledge:** Research, discoveries, learning progress and the Personal Skill Library.
+- **Workspace:** Helena's independent workspace, files, terminal, browser, databases and development tools.
+- **Settings:** Appearance, permissions, integrations, privacy, security and system controls.
+
+The interface should be modular and extensible, allowing additional sections and features to be introduced as Helena's capabilities evolve. Sections should be reorganisable and customisable where appropriate, while maintaining a coherent, discoverable experience. Helena's astral holographic presence remains central to the desktop experience and should feel integrated into the interface rather than like an avatar attached to a conventional dashboard. New sections must respect the established privacy, permission, safety and reliability boundaries.
