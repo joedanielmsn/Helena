@@ -352,3 +352,10 @@ Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract.
 - Verify expiry and recovery behaviour; no hidden copies remain in indexes/caches after deletion.
 - Verify quick notes are not automatically promoted to semantic memory or sent to external models.
 - Verify explicit promotion records provenance and sensitivity and becomes subject to memory correction/deletion propagation.
+
+
+## Unified search tests
+- Verify each source adapter respects the same permission and sensitivity rules as direct access.
+- Verify search results cannot reveal titles/snippets/counts from inaccessible files, memories or account sources.
+- Test FTS/semantic ranking, source provenance, stale/deleted item invalidation, pagination and empty/error states.
+- Verify result actions re-check permissions at click/execution time.
