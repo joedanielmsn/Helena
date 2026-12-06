@@ -321,3 +321,7 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 
 ## Permission implementation reference
 PERMISSION_CATALOG.md is authoritative for capability names, risk levels, default states, scope semantics and confirmation rules. Do not create undocumented capability shortcuts. Every permission check must identify principal, resource, operation, purpose, data class and grant; recheck immediately before execution. Grants never propagate implicitly to child agents or plugins.
+
+
+## Data retention and deletion
+DATA_RETENTION_POLICY.md is authoritative for default retention, storage location, raw sensor handling, backups and deletion propagation. Do not persist raw audio/video/screen frames by default. Separate conversation history from long-term memory. Sensitive memory requires explicit permission. Canonical-record deletion must invalidate SQLite/FTS/embeddings/caches and report copies that remain in backups or external services.
