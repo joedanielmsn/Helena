@@ -36,3 +36,12 @@ CI: format, lint, type/static checks, unit/component tests, dependency/security/
 
 ## Evidence
 Record test ID, requirement/task IDs, commit, environment, exact command/procedure, expected/actual result, pass/fail, logs/artifact, timestamp and tester. Screenshots alone do not prove backend claims. Never fabricate or infer test results.
+
+## IPC and contract validation
+- Add generated-code consistency and Protobuf backward-compatibility checks to CI; test unknown fields and supported schema evolution.
+- Test Rust Tonic ↔ Python gRPC interoperability over filesystem UDS on CachyOS.
+- Test UI and renderer JSON-RPC framing, schema validation, request correlation, notifications, reconnect and protocol-version negotiation over QLocalSocket.
+- Test socket directory and file permissions, peer identity checks, rejection of unexpected clients, malformed/oversized frames, resource exhaustion and permission-boundary enforcement.
+- Test gRPC deadlines, cancellation, streaming flow control, bounded concurrency, backpressure, worker crashes and core shutdown.
+- Benchmark IPC latency, throughput, CPU/RAM overhead and reconnect behaviour on the target laptop; ensure idle event streams do not create meaningful background load.
+- Add Windows named-pipe transport tests when the Windows compatibility layer is scheduled; do not claim cross-platform IPC support before those tests pass.
