@@ -292,3 +292,12 @@ Use CPython 3.14 GIL-enabled because published Linux x86-64 wheels are available
 Prefer standard desktop permission/accessibility systems. Screen capture uses XDG ScreenCast and PipeWire with a user-authorised session, visible indicator, selected sources, opt-in persistence and immediate revocation. Semantic UI access uses AT-SPI via Rust `atspi`; prefer accessible names/roles/actions over screenshots. Input uses XDG RemoteDesktop and EIS, with user authorisation; viewing and input control are separate capabilities. Clipboard is separately authorised.
 
 Use cap-std directory capabilities for scoped filesystem operations; no unrestricted paths for plugins or model-generated tool code. Validate symlink/path traversal and re-check access at execution time. Prefer XDG standards; a KDE/KWin adapter is allowed only behind a replaceable window-manager interface for operations not covered by standards. No hidden input injection or silent screen capture.
+## Browser and terminal automation decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-040 | Playwright Python + dedicated Helena Chromium profile; Tokio process execution with Bubblewrap and cap-std; no unrestricted shell | Selected architecture; profile/keyring validation pending |
+
+### D-040 rationale and boundaries
+Use Playwright Python with bundled Chromium in a supervised worker. Never attach to or import the user's default browser profile. Use ephemeral contexts for unauthenticated work and a dedicated Helena profile for authenticated work after explicit sign-in/grants. Persistent auth state is allowed only if bundled Chromium's OS keyring integration is verified; otherwise disable persistent authenticated storage. Downloads go to task workspaces and are never auto-executed. Browser navigation is restricted by default; page content is untrusted; consequential external actions require point-of-action confirmation.
+
+Use tokio::process::Command with executable + argv, never model-built shell strings. Commands run in task-scoped Bubblewrap sandboxes with cap-std filesystem capabilities, sanitised environment, bounded output/time/resources and cancellation. New executables, network, system package changes, privileged operations and writes outside the workspace require separate grants. Never invoke sudo automatically.
