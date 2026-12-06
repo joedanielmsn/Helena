@@ -432,3 +432,20 @@ Research references:
 - Python gRPC code generation: https://grpc.io/docs/languages/python/basics/
 
 **Status:** Buf CLI + pinned Tonic/Prost Rust generation + grpcio-tools Python generation selected. CI must enforce schema lint, compatibility and generated-code freshness.
+## Observability and dependency security tooling — selected direction
+**Rust diagnostics:** Use `tracing` with `tracing-subscriber` for structured, span-aware asynchronous diagnostics and `tracing-appender` for non-blocking rolling file output. Include task ID, component, operation, correlation ID, duration and error class where safe. Do not record prompt/response bodies, private memory content, credentials, auth headers, raw audio or sensor payloads.
+
+**Python diagnostics:** Use `structlog` with JSON output and context variables for task/correlation IDs. Forward structured events through the approved local diagnostics pipeline; do not create a separate remote telemetry service. Correlation IDs propagate across gRPC metadata and task records.
+
+**Storage/retention:** Logs live under the user's XDG state directory, use bounded size/rotation/retention, and are distinct from the user-facing activity timeline and durable audit events. The activity timeline stores only necessary task metadata; the security audit records sensitive permission decisions separately. Diagnostic export is opt-in, sanitised and reviewed before sharing. No telemetry leaves the device by default.
+
+**Dependency security:** Run `cargo-deny` in CI for Rust licence policy, advisories, duplicate/banned crates and allowed sources. Run `pip-audit` against the locked Python environment/export for known vulnerabilities and SBOM generation where appropriate. Pin `Cargo.lock` and `uv.lock`; use frozen/locked installs in CI. These scanners detect known issues and policy violations; they do not prove a package is trustworthy or detect all malicious code. Maintain source provenance, review new dependencies, and keep untrusted code sandboxed.
+
+Research references:
+- Rust tracing and subscriber: https://docs.rs/tracing/latest/tracing/ and https://docs.rs/tracing-subscriber/latest/tracing_subscriber/
+- Non-blocking rolling logs: https://docs.rs/tracing-appender/latest/tracing_appender/
+- Python structlog: https://www.structlog.org/en/stable/
+- cargo-deny: https://embarkstudios.github.io/cargo-deny/
+- pip-audit: https://pypi.org/project/pip-audit/
+
+**Status:** tracing/structlog and cargo-deny/pip-audit selected as the default diagnostics and dependency-security toolchain. No external telemetry exporter is enabled by default.
