@@ -841,3 +841,20 @@ Helena will use an open, community-oriented development model with:
 10. Community-maintained platform and application integrations.
 
 A formal plugin/extension ecosystem is a key part of this direction: independent developers should be able to add capabilities through documented, versioned interfaces without needing to modify Helena's core. Extensions remain untrusted by default, use least privilege and appropriate isolation, disclose their permissions, and cannot override Helena's core privacy, security or permission boundaries. Contribution and distribution policies must be consistent with the final copyleft licence and third-party dependency licences. Public contributions must not contain private memories, credentials, personal files, model weights or other owner data.
+
+
+## Hybrid Plugin and Extension Architecture (Confirmed)
+
+Helena will support a hybrid, language- and process-flexible extension ecosystem:
+1. **Native plugins:** Rust components for performance-sensitive integrations, subject to stable ABI/API boundaries and compatibility controls.
+2. **Python plugins:** AI skills, automation, research and data-processing extensions, executed with constrained permissions.
+3. **Web plugins:** TypeScript-based interface extensions and custom views, rendered through a controlled UI extension API.
+4. **External plugins:** Independently running local or remote services communicating through documented, versioned APIs and explicit data-sharing scopes.
+5. **Community catalogue/marketplace:** Discover, inspect, compare, install and manage extensions, with provenance, licence, maintainer, version and security information.
+6. **Version compatibility:** Extensions declare supported Helena API versions, dependencies and platform compatibility; incompatible extensions are blocked or clearly marked.
+7. **Permission manifests:** Every extension declares required capabilities and data scopes; the owner can inspect, grant, limit and revoke permissions.
+8. **Isolation:** Untrusted extensions run in appropriate sandboxes or separate processes where feasible, with filesystem, network, resource and execution boundaries.
+9. **Developer SDK:** Provide documented APIs, templates, examples, test harnesses, debugging tools and contribution guidance.
+10. **Lifecycle management:** Support installation, updates, enable/disable, removal, version pinning and rollback, with integrity checks and change history.
+
+Installation must not imply blanket trust. Extensions cannot override Helena's core identity, privacy, security or permission policy. Network access, sensitive data, account access, external disclosure, protected system changes and chargeable operations require their own explicit permission and safeguards. Treat extension output and bundled instructions as untrusted. Native code and sandbox limitations must be explained honestly; no sandbox is assumed perfect. Plugin licences and distribution must be compatible with Helena's chosen copyleft licence and all third-party terms.
