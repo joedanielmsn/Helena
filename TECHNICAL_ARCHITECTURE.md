@@ -365,3 +365,21 @@ Research references:
 - Qt licensing/module table: https://doc.qt.io/qt-6/licensing.html
 
 **Status:** Qt 6.12.x + C++17 thin host + QML/Quick Controls selected for the prototype. Final shell ADR remains conditional on CachyOS/NVIDIA/compositor tests, module licence audit, UI responsiveness/accessibility and a meaningful alternative comparison.
+## External tool interoperability — MCP adapter
+Use the official Rust `rmcp` SDK as the MCP client inside the trusted Rust integration layer. Pin a reviewed stable SDK release and negotiate protocol versions/capabilities with each server. Use stdio transport for local MCP servers and Streamable HTTP for remote MCP servers; do not add MCP to internal Helena component communication, which remains Protobuf/gRPC, QLocalSocket JSON-RPC and the renderer WebSocket bridge.
+
+**MCP is an adapter protocol, not the plugin sandbox or permission authority.** A server's tool names, descriptions, annotations, prompts, resources and outputs are untrusted. Convert discovered tools into internal capability descriptors, show publisher/source and requested access, then require installation/connection and capability grants as separate owner-controlled steps. Existing grants may permit routine operations without repeated prompts, but sensitive/high-impact actions still require confirmation. Every call is re-authorised by the Rust permission engine at execution time. Validate JSON Schema, arguments, response size, timeouts, concurrency and cancellation. Treat all returned text/files as untrusted data and defend against prompt injection.
+
+**Local servers:** launch out-of-process in the selected Wasmtime/Bubblewrap isolation model. Use a sanitized environment and no general credential variables. Do not mount the whole home directory, session bus or display socket by default. Local MCP server access to network is denied unless a destination-scoped capability is granted. The server cannot access the credential store directly.
+
+**Remote servers:** connect only through the Rust network policy and user-approved endpoint. Use the current MCP Streamable HTTP authorization requirements when OAuth is used, with secure token storage, short-lived access tokens, refresh-token protection and PKCE where required. Store credentials in the OS keyring and scope them to the specific integration. Do not expose remote MCP servers to the LAN or create inbound listeners by default.
+
+**MCP capabilities:** For 1.0, support tools and selected resources. Disable server-initiated sampling and other capabilities that could create hidden model calls or additional authority unless a separately reviewed use case and explicit policy permits them. Helena may later expose a limited MCP server to other local tools, but this is not required for 1.0 and must receive a separate security review.
+
+Research references:
+- MCP specification and current release: https://modelcontextprotocol.io/specification/2026-07-28
+- Official Rust SDK (rmcp): https://github.com/modelcontextprotocol/rust-sdk
+- MCP authorization: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- MCP security and trust principles: https://modelcontextprotocol.io/specification/2025-03-26/index
+
+**Status:** MCP client integration using official Rust SDK selected for 1.0; it does not replace the WASM/native sandbox, internal IPC or Rust permission engine.
