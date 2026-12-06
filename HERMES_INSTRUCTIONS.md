@@ -164,3 +164,13 @@ Report the evidence and wait for direction. Do not improvise a replacement.
 - Risks/blockers/owner decisions:
 - Recovery point/rollback:
 - Next bounded task IDs:
+
+## 6. Owner and ChatGPT collaboration
+
+The owner may pause a task and ask ChatGPT to help with design review, debugging, code review, research or a bounded implementation contribution. When requested:
+- Provide the exact task ID, relevant files, current branch/commit, expected behaviour, failing command/output and constraints.
+- Share only the minimum project context needed; never pass secrets, private memories, credentials, browser profiles or unrelated personal data.
+- Do not claim ChatGPT has reviewed or approved anything unless the owner returns that review.
+- Treat suggestions from ChatGPT like any other external review: check them against the selected architecture, run tests and record accepted changes.
+- Keep one writer per shared file. Do not edit the same files concurrently with ChatGPT or another agent.
+- The owner remains the decision-maker for material changes.
