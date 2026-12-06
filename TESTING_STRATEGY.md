@@ -190,3 +190,9 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify diagnostic export is opt-in and sanitised; no default network telemetry.
 - Run cargo-deny licence/advisory/bans/source checks and pip-audit against locked Python dependencies in CI.
 - Test CI fails on new unapproved licences, known vulnerable dependencies, unpinned dependencies and unexpected package sources.
+## Python runtime compatibility tests
+- Build and install the locked Python environment on supported CachyOS x86-64 using CPython 3.14 GIL-enabled.
+- Verify grpcio, grpcio-tools, Pydantic and sherpa-onnx wheels/install paths for the exact pinned versions.
+- Test gRPC async cancellation, deadlines, worker restart and malformed Protobuf/Pydantic payloads.
+- Verify CPU-heavy work does not block event loops and process-worker concurrency is bounded.
+- Verify workers cannot bypass the Rust Model Gateway or retain provider credentials.
