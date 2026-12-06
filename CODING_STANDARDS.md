@@ -226,3 +226,13 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Enforce resource budgets and priority scheduling in Rust, not in AI models or plugins.
 - Bound concurrency, queues, memory/VRAM, CPU, deadlines and retries; support cancellation and pause/resume.
 - Keep telemetry local and avoid transmitting process/system inventory by default.
+## Database and durable job standards
+- Use SQLx as the single Rust SQLite access layer; do not add rusqlite alongside it without an explicit dependency/linkage review.
+- Use bounded pools, WAL mode, short transactions and controlled write concurrency.
+- Never hold a database write transaction while awaiting model/network/tool work.
+- Require FTS5 and test the actual bundled SQLite build.
+- Use versioned migrations; keep SQLx offline query metadata synchronised when using macros.
+- Use Apalis SQLite for durable jobs, but keep task meaning, policy and permissions in Helena's Rust core.
+- Job payloads must be typed/versioned and contain IDs/references rather than credentials.
+- All retried external side effects require idempotency keys and duplicate-suppression safeguards.
+- Back up SQLite databases consistently with WAL state and canonical Markdown records.
