@@ -581,3 +581,24 @@ Research references:
 - If any policy boundary cannot be enforced, do not use FreeLLMAPI as a runtime backend; retain native provider adapters and optionally use its public catalogue as research input only.
 
 **Status:** Promising optional integration candidate; not selected as a production dependency. A dedicated feasibility/security task is required before any implementation decision.
+
+
+## Account and service integrations — selected authorization architecture
+**Standards:** Use OAuth 2.0 Authorization Code flow with PKCE S256 for native desktop delegated access, following IETF RFC 8252 and RFC 9700. Open the authorization and consent page in the system's external browser; never embed provider login pages in Qt WebEngine/WebView. Use a loopback callback on 127.0.0.1 with an ephemeral port and one-time listener, exact callback path, cryptographically random single-use `state`, PKCE verifier bound to that transaction, strict callback parsing and immediate listener shutdown. Bind the callback to the expected issuer/provider to prevent mix-up attacks. Do not use the implicit grant or resource-owner-password grant. Do not use a device-code flow unless a specific provider requires it and a separate security review approves it.
+
+**Rust implementation:** Use the maintained `oauth2` crate (5.x) for OAuth protocol primitives and `openidconnect` (4.x) only where OpenID Connect authentication/identity is needed. Reuse Helena's Tokio + reqwest HTTP stack with redirects disabled for token/JWKS/metadata requests; apply strict HTTPS, host allowlists, timeouts, response-size limits and issuer/audience/nonce/signature/expiry validation. Do not dynamically trust arbitrary discovery URLs supplied by plugins or model output. Pin compatible versions and audit transitive dependencies before implementation.
+
+**Credential lifecycle:** Store access/refresh tokens in the OS Secret Service/keyring through the existing Rust credential abstraction. Never put tokens in URLs, QML state, logs, crash reports, model context or plugin environment variables. Use the narrowest scopes; separate read-only access from write/send/publish scopes. Refresh tokens are rotated/replaced when providers issue new ones; support provider revocation where available. Revoking a connector deletes local tokens, cancels refresh jobs and disables its capabilities. Do not collect account passwords, import browser cookies or use the user's default browser profile as an authentication shortcut.
+
+**Connector model:** Each service adapter declares publisher, official API base URLs, OAuth issuer/client registration method, allowed scopes, data categories, read/write actions, age/audience/region terms, retention and rate limits. Every connector passes D-043 eligibility review and an explicit owner grant before it can be enabled. OAuth consent does not grant Helena permission to perform every action the API supports. Default to read-only; each write capability is separately granted. Sending messages, posting, publishing, contacting people or other consequential external actions require owner confirmation at the point of action. Never autonomously create external accounts or social profiles in Desktop 1.0. Any future Helena-owned identity requires a separate owner-approved design, transparent AI disclosure and provider-specific eligibility review.
+
+**Fallbacks and unsupported providers:** Use official APIs only. Do not scrape websites, automate login forms, collect passwords or bypass platform restrictions. If a provider has no supported OAuth/API path, mark that connector unsupported rather than silently falling back to browser-cookie or password access. Connector installation, OAuth account authorization and capability grants are three separate user actions.
+
+Research references:
+- IETF OAuth 2.0 Security BCP (RFC 9700): https://www.rfc-editor.org/rfc/rfc9700.html
+- IETF OAuth 2.0 for Native Apps (RFC 8252): https://www.rfc-editor.org/rfc/rfc8252.html
+- OpenID Connect Core 1.0: https://openid.net/specs/openid-connect-core-1_0.html
+- Rust OAuth2 crate: https://docs.rs/oauth2/latest/oauth2/
+- Rust OpenID Connect crate: https://docs.rs/openidconnect/latest/openidconnect/
+
+**Status:** OAuth Authorization Code + PKCE S256 with external browser and loopback callback is selected for native desktop connectors. Use OIDC only when authenticating/verifying account identity. Provider-specific connector allowlist and scopes remain subject to D-043 and owner approval.
