@@ -69,3 +69,7 @@ Official research links:
 - Tauri Linux graphics: https://tauri.app/develop/debug/linux-graphics/
 - GTK Wayland/opacity: https://docs.gtk.org/gtk4/wayland.html and https://docs.gtk.org/gtk4/method.Widget.set_opacity.html
 - Slint API/licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
+
+
+## Owner decision — 2026-12-06
+The owner approved Qt 6 with Qt Quick/QML as the leading desktop-shell implementation candidate. This approval authorises prototype work and detailed implementation planning around Qt; it does not waive the required CachyOS/NVIDIA/compositor acceptance tests or exact Qt-module/dependency licence audit. Keep ADR-003 open until those checks are evidenced. Retain at least one alternative for comparative prototype testing.
