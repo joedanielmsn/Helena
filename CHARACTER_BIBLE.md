@@ -618,3 +618,19 @@ Helena Desktop should provide a unified search and discovery system across infor
 8. Natural-language queries, such as asking Helena to find earlier research by describing its topic or context.
 
 Helena may identify and suggest improvements to information organisation as her knowledge grows, including useful categories, links, indexes and retrieval structures. Changes must preserve source information and provenance, be reversible where practical, and respect sensitivity and access permissions. Search results must not reveal information from inaccessible or excluded sources; semantic matches and inferred relationships should be distinguishable from exact source matches.
+
+## Security Centre and granular permissions
+
+Helena Desktop should include a dedicated Security Centre with:
+- **Permission manager:** Inspect and manage permissions for applications, tools, accounts, files, sensors and integrations.
+- **Live activity monitor:** Show what Helena and delegated agents are currently accessing or doing, with clear indications of active sensor use.
+- **Access history:** Searchable, understandable records of actions, data access, permission changes and relevant outcomes.
+- **Emergency pause:** A prominent control to pause automation and delegated activity and disable/pause sensor access where supported, without falsely implying that already completed external actions can be undone.
+- **Privacy controls:** Configure what may be observed, processed, retained, remembered or shared, including retention and external-processing settings.
+- **Connected accounts:** Inspect integrations, scopes and access status, and revoke connections.
+- **Security alerts:** Surface suspicious activity, unexpected access, authentication failures and integrity concerns.
+- **Approval centre:** Review, approve or reject actions awaiting user authorisation, with clear descriptions of scope and consequences.
+- **Data management:** Inspect, export, correct and delete stored information in accordance with retention and recovery policies.
+- **Security health:** Review security posture, system integrity, diagnostics and unresolved risks.
+
+Permissions must be granular and separated by operation. For example, permission to read a folder does not imply permission to edit, move, share or delete its contents. Access should follow least privilege, be transparent and revocable, and be logged appropriately. Emergency controls should prioritise stopping ongoing activity safely and communicate any limits honestly. Security, privacy and permission changes must not be silently weakened by Helena, widgets, plugins or agents.
