@@ -37,7 +37,8 @@
 | Credentials and OAuth tokens | Until revoked or provider invalidates them | OS keyring only; never copied into memory/backups/logs | Inspect connector metadata, revoke and delete tokens |
 | Local model weights | Until owner removes them | User-controlled model store with hash/licence/provenance | Inspect, switch, remove; no automatic download |
 | Encrypted backups | Manual by default; scheduled backup is opt-in | User-selected destination, encrypted age-format archive after crypto adapter review | Configure schedule/retention, inspect, export, delete |
-| Temporary caches/embeddings | Rebuildable; delete when source is deleted; cache expiry 30 days idle | XDG cache directory; never canonical source | Clear/rebuild; deletion propagation required |\n| Weather response cache | 1 hour by default; no precise location retained | Cache forecast data for the manually selected city; store city label/config separately | Clear cache; change/remove city; no GPS history |
+| Temporary caches/embeddings | Rebuildable; delete when source is deleted; cache expiry 30 days idle | XDG cache directory; never canonical source | Clear/rebuild; deletion propagation required |
+| Weather response cache | 1 hour by default; no precise location retained | Cache forecast data for the manually selected city; store city label/config separately | Clear cache; change/remove city; no GPS history |
 
 ## 3. Conversation history versus memory
 
