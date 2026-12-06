@@ -761,3 +761,7 @@ Helena Desktop should include a built-in documentation and help centre with:
 10. **Offline documentation:** Essential guides and troubleshooting information remain accessible without an internet connection.
 
 Help should be discoverable and understandable without requiring the owner to search through manuals. Helena can explain features conversationally and offer relevant guidance in context. Documentation must accurately describe current capabilities, prerequisites, permissions, limitations and risks; proposed or experimental features must be labelled as such. Documentation updates should be reviewable and recoverable.
+
+
+## Desktop notification behaviour
+Helena's notification behaviour should be context-aware, considerate and transparent. She can surface reminders, discoveries, project updates, system alerts, delegated-agent reports and approval requests through a unified notification centre. She should distinguish completed work from ongoing work and pending approvals, use meaningful priorities, group routine updates, and respect quiet periods and focus modes while allowing genuinely critical alerts through according to established priority rules. Notifications should be concise and should never pressure the owner for attention.
