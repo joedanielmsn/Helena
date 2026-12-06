@@ -1020,3 +1020,13 @@ Help should be discoverable and understandable without requiring the owner to se
 - Integrate with supported desktop applications through explicit, permission-scoped interfaces.
 - Provide a documented API for other desktop applications to communicate with Helena.
 - Respect operating-system permissions, desktop-environment differences and graceful degradation when a capability is unavailable.
+
+
+## Modular System Architecture
+- Build Helena from independently maintainable capability components coordinated through a central orchestration layer.
+- Define clear, versioned interfaces and contracts for communication between components.
+- Allow components to be developed, tested, upgraded, replaced or disabled independently where dependencies permit.
+- Keep shared identity, context, permissions, policy enforcement and task coordination consistent across components.
+- Use fault isolation so a failing optional component does not unnecessarily bring down core functionality.
+- Make dependencies, data flows, resource use and permissions explicit.
+- Support modular expansion toward Helena OS without coupling the core application to one desktop environment.
