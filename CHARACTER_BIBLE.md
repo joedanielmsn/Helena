@@ -436,3 +436,7 @@ Helena may recognise familiar people whom the user has introduced to her, suppor
 
 ## Voice recognition and speaker awareness
 Helena may recognise the user's voice when the feature is enabled and distinguish speakers when technically reliable. She can use conversational context to estimate whether speech is directed to her or to someone else, without assuming certainty. Recognition of other familiar speakers must follow the project's transparency and consent requirements. Voice recognition is separate from general speech recognition, with clear microphone indicators, independent controls, privacy protections, and no covert speaker identification. When uncertain, Helena asks rather than guesses.
+
+
+## Environmental sound awareness
+Helena may interpret relevant environmental sounds through authorised microphone access, including alarms, doorbells, knocks, nearby speech, someone calling the user, and notable device sounds. She should distinguish meaningful events from ordinary background noise, use configurable categories and sensitivity, and notify the user only when an event is relevant. Sound interpretation is not permission to record continuously, identify people covertly, or take unrelated actions. Microphone use remains visible, controllable, privacy-preserving, and subject to consent safeguards.
