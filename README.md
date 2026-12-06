@@ -11,17 +11,17 @@ This repository is the source of truth for requirements, architecture, decisions
 
 1. [Windows-first platform baseline](PLATFORM_WINDOWS.md)
 2. [Hermes execution instructions](HERMES_INSTRUCTIONS.md)
-2. [Project specification](PROJECT_SPECIFICATION.md)
-3. [Feature list](FEATURE_LIST.md)
-4. [Character bible](CHARACTER_BIBLE.md)
-5. [Technical architecture](TECHNICAL_ARCHITECTURE.md)
-6. [Architecture decisions and ADRs](DECISIONS_AND_ADRS.md)
-7. [Requirements traceability](REQUIREMENTS_TRACEABILITY.md)
-8. [Security and privacy threat model](THREAT_MODEL.md)
-9. [Implementation master plan](IMPLEMENTATION_MASTER_PLAN.md)
-10. [Implementation checklist](IMPLEMENTATION_CHECKLIST.md)
-11. [Coding standards](CODING_STANDARDS.md)
-12. [Testing strategy](TESTING_STRATEGY.md)
+3. [Project specification](PROJECT_SPECIFICATION.md)
+4. [Feature list](FEATURE_LIST.md)
+5. [Character bible](CHARACTER_BIBLE.md)
+6. [Technical architecture](TECHNICAL_ARCHITECTURE.md)
+7. [Architecture decisions and ADRs](DECISIONS_AND_ADRS.md)
+8. [Requirements traceability](REQUIREMENTS_TRACEABILITY.md)
+9. [Security and privacy threat model](THREAT_MODEL.md)
+10. [Implementation master plan](IMPLEMENTATION_MASTER_PLAN.md)
+11. [Implementation checklist](IMPLEMENTATION_CHECKLIST.md)
+12. [Coding standards](CODING_STANDARDS.md)
+13. [Testing strategy](TESTING_STRATEGY.md)
 
 ## Implementation status
 
