@@ -288,4 +288,11 @@ Use PERMISSION_CATALOG.md as the authoritative capability inventory. Build posit
 
 
 ## Plugin system conformance
-Use PLUGIN_SYSTEM_SPEC.md as the authoritative plugin contract. Test manifest validation, publisher signature/provenance, licence/SBOM metadata, API/ABI compatibility, permission-diff approval, quarantine, update rollback, uninstall cleanup, resource limits and per-plugin audit. Verify WASM, TypeScript UI, native and Python plugin types each receive only their declared capabilities. Confirm no plugin can access keyring secrets, inherit parent grants, load into the Rust core or silently enable network access.
+Use PLUGIN_SYSTEM_SPEC.md as the authoritative plugin contract. Test manifest validation, publisher signature/provenance, licence/SBOM metadata, API/ABI compatibility, permission-diff approval, quarantine, update rollback, uninstall cleanup, resource limits and per-plugin audit. Verify WASM, TypeScript UI (Node.js worker), native and Python plugin types each receive only their declared capabilities. Confirm no plugin can access keyring secrets, inherit parent grants, load into the Rust core or silently enable network access.
+
+
+## TypeScript UI plugin tests
+- Verify the Node.js 26 LTS worker is not started unless a TypeScript UI plugin is enabled.
+- Verify the worker has no home, session bus, display, keyring or network access and can communicate only through bounded stdio JSON-RPC.
+- Test malformed/oversized UI trees, excessive nesting/node counts, event floods, invalid action requests and worker crashes.
+- Verify the QML host renders only allowlisted declarative components and Rust re-authorises every action request.
