@@ -28,7 +28,7 @@ Product requirements are not optional suggestions. Do not reduce the approved fe
 - Godot 4 is the selected separate-process holographic renderer direction; GDScript is the default renderer language.
 - Qt ↔ Rust uses QLocalSocket + JSON-RPC 2.0. Godot ↔ Rust uses authenticated loopback WebSocket + JSON-RPC 2.0.
 - llama.cpp/llama-server with GGUF is the initial local inference engine. Granite 4.2 3B Q4_K_M is the primary benchmark candidate; Qwen3.5 2B is the comparison candidate. No production model is locked until evaluation.
-- Rust owns the Model Gateway, provider routing, credentials access and fail-closed zero-spend enforcement.
+- Rust owns the Model Gateway, provider routing, credentials access and fail-closed zero-spend enforcement. Each remote provider/model must pass a dated, source-linked age, application-audience, regional, pricing, quota, retention and training-use review. Unknown or incompatible terms block requests before network transmission; no age-check workaround, paid fallback, auto-recharge or billing activation. Private memory and sensor data remain local-only by default.
 - Markdown is canonical memory; SQLx 0.9.x + bundled SQLite/FTS5 stores derived indexes and metadata. fastembed-rs + multilingual-e5-small is the initial embedding direction. No separate vector database in 1.0 unless measured evidence justifies it.
 - Apalis SQLite + SQLx provides durable jobs. Helena's Rust core retains task graph, policy and result authority.
 - sherpa-onnx is the speech toolkit; CPAL 0.18.x is audio I/O. Zipformer/Whisper, Silero VAD and Kokoro/Matcha are the initial speech-model shortlist.
