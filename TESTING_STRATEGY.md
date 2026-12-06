@@ -84,3 +84,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test brokered destination-scoped network capabilities and credential non-disclosure.
 - Test CPU/memory/process/file-descriptor/output exhaustion, cancellation, timeout, worker crash, restart, revocation and quarantine.
 - Verify systemd user-unit restrictions actually applied; do not assume unsupported directives are enforced.
+## Packaging, update and release verification
+- Build PKGBUILD in a clean supported CachyOS/Arch environment and verify dependency closure and package contents.
+- Verify source checksums/signatures and release artifact attestations against the expected repository/workflow identity.
+- Generate and inspect the SBOM; check for untracked bundled assets, model weights, secrets and private data.
+- Test fresh install, upgrade, downgrade/rollback, uninstall and reinstall while preserving user data/configuration.
+- Verify desktop autostart and systemd user services follow the desktop session; confirm lingering is not enabled by default.
+- Verify update checks cannot silently install packages or perform privileged changes.
