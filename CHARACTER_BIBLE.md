@@ -858,3 +858,20 @@ Helena will support a hybrid, language- and process-flexible extension ecosystem
 10. **Lifecycle management:** Support installation, updates, enable/disable, removal, version pinning and rollback, with integrity checks and change history.
 
 Installation must not imply blanket trust. Extensions cannot override Helena's core identity, privacy, security or permission policy. Network access, sensitive data, account access, external disclosure, protected system changes and chargeable operations require their own explicit permission and safeguards. Treat extension output and bundled instructions as untrusted. Native code and sandbox limitations must be explained honestly; no sandbox is assumed perfect. Plugin licences and distribution must be compatible with Helena's chosen copyleft licence and all third-party terms.
+
+
+## Decentralised Extension Discovery and Trust (Confirmed)
+
+Helena's extension ecosystem will support multiple discovery and distribution channels:
+1. An official Helena extension repository/catalogue maintained under project governance.
+2. Independent community repositories.
+3. Third-party extension registries.
+4. Direct installation from Git repositories.
+5. Local extension development, packaging and importing.
+6. Cryptographic signing and integrity verification where supported, with clear publisher identity and key provenance.
+7. Automated security, dependency, licence and compatibility checks.
+8. Community ratings, reviews, issue reports and maintainer responses, treated as signals rather than proof of safety.
+9. Maintainer and extension history, including release provenance, maintenance activity and reported vulnerabilities.
+10. Warnings for abandoned, vulnerable, unverified, incompatible or suspicious extensions.
+
+Helena may independently discover extensions, research their purpose and provenance, compare alternatives, inspect source and permissions, run permitted static checks, and test them in isolated environments. She may recommend findings and explain evidence, uncertainty, licence, requested permissions and limitations. Discovery, download, testing and recommendation do not authorise installation or activation in the live environment; those require owner approval. No paid extension or chargeable service may be used without explicit approval. Signatures and automated scans reduce risk but do not guarantee that an extension is safe. Community reviews and reputation must never replace permission checks, source/provenance review or isolation.
