@@ -19,7 +19,7 @@
 |---|---|---|
 | §1 Identity and experience | P3-08..P3-09, P4-06, P6-07..P6-08 | Character Bible behaviour and presentation evaluations; consistent identity across text, voice and hologram |
 | §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
-| §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
+| §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16, D-051 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
 | §4 Listening and interaction | P0-07, P4-15..P4-19, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
 | §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-23, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
 | §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
@@ -127,7 +127,7 @@
 | Hybrid memory engine | P4-09..P4-14 |
 | Hierarchical agent architecture | P4-06..P4-08, P6-06 |
 | Hybrid tool execution and sandboxing | P2-03..P2-12, P5-05..P5-07, P6-01..P6-04 |
-| Copyleft and licence compliance | D-025, P1-07, P0-10, P7-07 |
+| Copyleft and licence compliance | D-025, D-051, P1-07, P0-10, P7-07, P7-13 |
 | Community contribution model | P1-06, P7-09 |
 | Plugin/extension architecture and trust | D-023, D-033, P6-01..P6-05 |
 | Stable and Experimental channels | D-007, P7-06..P7-10 |
@@ -158,7 +158,7 @@
 | §13 Reliability, performance and user experience | P2-01..P2-16, P3-05, P7-04..P7-05 |
 | §14 Testing and acceptance | P1-06..P1-08, P7-01..P7-05 |
 | §15 Suggested implementation roadmap | Superseded by IMPLEMENTATION_MASTER_PLAN.md |
-| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-050 |
+| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-051 |
 | §17 Coding-agent instructions | Superseded by HERMES_INSTRUCTIONS.md |
 | §18 Definition of success | Gate G7 and owner 1.0 acceptance |
 
@@ -255,3 +255,11 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 | Age-format encrypted backups | D-026, D-050, P2-17 | Independent interoperability, key-recovery, corrupted-archive and no-plaintext-fallback tests |
 | Restore preview and rollback | P2-17 | Staged restore, schema/integrity validation and recovery to prior state |
 | Portable memory/config export | P7-12 | Markdown/JSON round trip, stable IDs/provenance, credentials excluded |
+
+
+### D-051 character and creative-asset provenance
+| Capability | Decision/task mapping | Acceptance evidence |
+|---|---|---|
+| Original astral character design and 3D assets | D-051, P3-08 | Asset manifest records creator, source, hash, licence, attribution and redistribution rights |
+| Original synthetic voice and licensed speech assets | D-051, D-049, P0-07, P4-15..P4-16 | No cloned voice; each model/voice pack independently reviewed |
+| Public-release brand/IP clearance | D-051, P7-07, P7-13 | Written rights/provenance checklist; unresolved rights block Stable release |
