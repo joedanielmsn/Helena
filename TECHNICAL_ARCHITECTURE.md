@@ -68,7 +68,8 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Audio devices | CPAL 0.18.x; PipeWire preferred on Linux |
 | Resource monitoring | sysinfo + optional NVML backend |
 | Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
-| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |\n| Browser | Playwright Python + dedicated Chromium profile |
+| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |
+| Browser | Playwright Python + dedicated Chromium profile |
 | Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
 | Credentials | Secret Service via Rust keyring abstraction |
 | Encrypted backups | age-format archives, implementation subject to maturity review |
