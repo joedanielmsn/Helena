@@ -300,3 +300,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Validate each connector's age/audience/region/terms/privacy manifest under D-043 before enabling it.
 - Require owner confirmation at the point of sending messages, publishing, contacting people or other consequential external actions.
 - Do not autonomously create external accounts or social profiles in Desktop 1.0.
+
+
+## Backup and recovery standards
+- Never copy only the main SQLite database file while WAL state may be active.
+- Use a documented consistent snapshot method; verify completion and integrity before promotion.
+- Keep incomplete backup files in a temporary state and discard them after interruption.
+- Encrypt backups using the approved age-format adapter; never invent custom cryptography or silently fall back to plaintext.
+- Keep credentials, OAuth tokens, browser profiles and API keys out of backups by default.
+- Restore into staging, validate, preview and retain a rollback point before replacing live data.
