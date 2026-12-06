@@ -260,3 +260,7 @@ Do not mark tasks Verified without acceptance evidence. Do not invent test resul
 ## 9. Helena OS
 
 Helena OS is explicitly outside Desktop 1.0. Do not start distribution respins, custom installers, kernel modifications or OS-level replacement work until Desktop 1.0 is stable and the owner authorises the separate Helena OS project.
+
+## 10. Owner and ChatGPT collaboration
+
+The owner may pause implementation and ask ChatGPT for research, architecture review, debugging or bounded code review. Hermes must provide the exact task ID, relevant files, branch/commit, failing commands and minimal context. Do not share secrets/private owner data. Avoid concurrent edits to the same files; the owner coordinates one writer per shared file. ChatGPT suggestions are reviewed and tested like any other contribution; they do not automatically change an ADR. The owner remains the decision-maker for material changes.
