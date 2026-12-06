@@ -30,6 +30,8 @@
 - Users can inspect project details and activity, pause/resume work, and cancel projects; controls must stop the associated background work reliably.
 - Project status must distinguish proposed, in progress, tested, completed, and approval pending; unverified outcomes must never be presented as complete.
 - The dashboard provides useful transparency into background activity and resource use while respecting privacy and avoiding unnecessary exposure of sensitive information.
+- The dashboard includes a user-invoked conversational activity briefing (for example, “What have you been up to?”) in which Helena summarises recent work, discoveries, progress, completed prototypes, new ideas, setbacks, unfinished experiments, and items needing the user's attention.
+- Briefings distinguish verified accomplishments from experiments, plans, and incomplete work; they are grounded in the activity record and respect privacy settings.
 
 ## 3. 3D character and persistent desktop presence
 - Real-time 3D character with visible depth; not a static flat image.
