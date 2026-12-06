@@ -202,7 +202,45 @@ Click-through mode is desired so the character can remain visible without interc
 
 There is a technical tension: a fully click-through window normally does not receive the click. Do not fake this requirement or assume it is universally possible. Investigate platform-specific input transparency, hit-testing, global input observation, and accessibility/security constraints. If a platform cannot reliably detect the click while passing it through, document the limitation and offer a practical alternative, such as a temporary interactive mode or configurable click-through toggle.
 
-### 5.5 Accessibility and comfort
+
+### 5.6 Contextual desktop awareness
+
+With explicit, granular user permission, Helena may use desktop context to understand the user's current activity and adapt her assistance. Potential signals include the foreground application, window title or app-provided context. Screen-content analysis or screenshots must be a separately permissioned capability, not an assumed consequence of knowing the active application.
+
+Expected behaviours:
+- Recognise broad activity contexts such as coding, gaming, browsing, writing, or working in a project when available signals support that inference.
+- Adapt timing, presentation, and suggestions to the current context.
+- Notice relevant application or task transitions where permitted.
+- Avoid interruptions during full-screen, focused, or explicitly excluded activities.
+- Offer contextually relevant help without assuming she knows the user's intent or what is on screen.
+
+Privacy and control:
+- Make observed signals understandable and controllable, with pause/disable controls and application exclusions.
+- Prefer minimal metadata over continuous screen capture; screenshots or visual analysis require separate permission and a clear need.
+- Keep processing local by default where practical; disclose external processing before data leaves the device.
+- Do not covertly record, capture, or transmit screen content.
+- Passive observation never grants permission to act.
+- Treat window titles and visible content as potentially sensitive; do not retain them unless an authorised task requires it.
+
+### 5.7 Desktop application operation and automation
+
+A major product capability is for Helena to operate desktop applications and complete multi-step workflows on the user's behalf, subject to permissions and confirmation policies. The action layer should be modular and use the safest reliable interface available for each task, such as documented application APIs, accessibility interfaces, command-line tools, or graphical interaction where appropriate.
+
+Capabilities may include launching and switching applications; navigating interfaces and interacting with controls; typing user-approved information; managing windows; creating, searching, reading, editing, moving, renaming, and organising files within granted locations; and coordinating workflows across multiple applications.
+
+Execution policy:
+- Break complex requests into understandable steps and report meaningful progress.
+- Verify important outcomes rather than assuming a click, command, or save succeeded.
+- Recover safely from errors; stop and ask when the target or next step is ambiguous.
+- Ask before destructive, externally visible, financial, security-sensitive, or otherwise consequential actions, and before acting outside granted permissions.
+- Use least privilege and scoped file/application access.
+- Maintain an understandable action history without unnecessarily logging private content.
+- Never claim completion for an action that was not executed and verified.
+- Passive desktop awareness does not itself grant permission to operate applications or change data.
+
+The exact automation framework and supported application set remain engineering decisions to research and validate. Prefer reliable, documented interfaces over brittle coordinate-only automation when available.
+
+### 5.8 Accessibility and comfort
 
 - Animation should be subtle during normal work.
 - Provide a way to pause or reduce motion.
