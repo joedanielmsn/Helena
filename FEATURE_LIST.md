@@ -295,3 +295,11 @@ These exploratory ideas should be researched and validated before becoming hard 
 - Allow Helena to propose and gradually evolve categories, subcategories, collections, links, and organisational conventions as her memory grows.
 - Preserve existing information, relationships, and links when reorganising; avoid unnecessary restructuring.
 - Make significant changes transparent and reversible, with user oversight; obtain approval for consequential migrations or destructive changes.
+
+### Conversation memory and retention windows
+- Store concise summaries and useful context from conversations in long-term memory, not every full transcript by default.
+- Preserve meaningful decisions and their reasoning, commitments, preferences, unresolved questions, significant experiences, and relevant project context; link them to related memories.
+- Keep the complete conversation history in short-term memory for approximately one day to support recent continuity.
+- Expire full conversation history from short-term working memory after that window while retaining useful summaries and separately approved information in long-term memory.
+- Distinguish explicit decisions from inferred summaries; link newer decisions to older ones and clearly mark when a decision supersedes an earlier one.
+- Govern any separate full-transcript archive or backup through explicit retention and privacy settings.
