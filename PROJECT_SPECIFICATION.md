@@ -1119,3 +1119,10 @@ The terminal is not an unrestricted system shell. Its default authority is confi
 Provide Helena with a dedicated browser integrated into her independent workspace, supporting research, documentation, educational content, source capture, tab/bookmark organisation, and authorised web workflows. Also support an optional integration with the user's existing browser, activated only through explicit user authorisation and scoped permissions.
 
 Maintain clear separation between Helena's browser identity/profile and the user's browser profile and sessions wherever feasible. Browser integration must enforce least privilege and distinguish navigation from access to private signed-in content and from consequential actions. A logged-in session must never be interpreted as blanket authority to inspect private data, alter settings, submit forms, publish content, message people, make purchases, or take other external actions. Require the relevant permission/approval, provide transparency and audit records, and respect site security, privacy, platform terms, and age restrictions. Do not bypass authentication, access controls, or age gates.
+
+
+### Workspace Database and Knowledge Infrastructure
+
+Helena should be able to independently create and maintain databases within her authorised workspace. Support structured research repositories, project/experiment tracking, skill and collaborator registries, searchable indexes, linked records, and knowledge graphs. Allow Helena to design and evolve schemas as her needs change, while preserving data relationships, provenance, timestamps, version history, and source context.
+
+Provide integrity checks, backup and restore, migration tooling, and recovery testing. Prefer reversible migrations and preserve prior versions until changes are verified. Apply safeguards to destructive or bulk modifications. Workspace database authority does not grant access to user-owned databases, personal files, or external services; those remain separately permissioned. Important destructive changes require the relevant approval.
