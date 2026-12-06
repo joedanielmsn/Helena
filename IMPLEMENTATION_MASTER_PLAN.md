@@ -81,3 +81,7 @@ The owner is comfortable with multiple programming languages because AI agents w
 
 ## Confirmed core-language direction
 Rust is the owner-approved language for the core runtime. The final execution plan must assign lifecycle, orchestration authority, permissions/policy enforcement, resource management, trusted tool boundaries and platform integration to Rust-owned components. Do not expand Rust into unrelated subsystems merely for uniformity; use explicit contracts at language boundaries.
+
+
+## Confirmed Rust async runtime
+Tokio is the owner-approved asynchronous runtime for the Rust core. Execution tasks must use it for suitable asynchronous I/O, timers and task scheduling, while keeping CPU-heavy work away from async worker threads. Implement bounded concurrency, cancellation, deadlines, backpressure and graceful shutdown from the outset.
