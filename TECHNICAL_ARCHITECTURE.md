@@ -92,3 +92,7 @@ Record measured results, exact OS/desktop/compositor/driver versions, test code 
 - Slint window API and licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
 
 **Status:** Qt 6/QML approved as the leading implementation candidate, subject to prototype acceptance tests and exact-module licence audit. Alternative comparison remains required before final lock-in.
+
+
+## Core runtime language — owner-approved
+**Rust is selected for Helena's core runtime.** Responsibilities include application lifecycle, central orchestration authority, permission/policy enforcement, resource management, trusted tool execution boundaries, typed contracts and platform integration. Rust is not a requirement to rewrite every subsystem in Rust: Python remains the candidate for AI/model adapters and intelligence workflows; Qt/QML remains the desktop UI; the holographic renderer remains independently replaceable. Choose async runtime, IPC, bindings and crate ecosystem in separate evidence-backed decisions. Avoid unsafe Rust except where strictly necessary, isolated, documented and reviewed. Enforce formatting, linting, dependency audits and tests in CI.
