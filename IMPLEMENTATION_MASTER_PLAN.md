@@ -11,7 +11,7 @@ Read and follow these files in order:
 2. FEATURE_LIST.md — full feature inventory and intended 1.0 baseline.
 3. CHARACTER_BIBLE.md — Helena's identity, behaviour and visual direction.
 4. TECHNICAL_ARCHITECTURE.md — selected stack, component boundaries and validation gates.
-5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-046 and their status.
+5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-049 and their status.
 6. REQUIREMENTS_TRACEABILITY.md — feature-to-task mapping and release coverage.
 7. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
 8. CODING_STANDARDS.md — mandatory engineering rules.
@@ -32,7 +32,7 @@ Product requirements are not optional suggestions. Do not reduce the approved fe
 - Account connectors use OAuth Authorization Code + PKCE S256 through the system browser and a one-time loopback callback; OIDC is used only when identity verification is required. Tokens stay in the OS keyring, scopes are minimal and revocable, and read/write/send/publish capabilities are distinct. Every connector must pass D-043 provider eligibility review. No embedded login, password collection, browser-cookie import, autonomous external account creation or unconfirmed messaging/publishing. Each remote provider/model requires a dated, source-linked review of account age, application audience, region, model terms, pricing/charge triggers, quotas, retention and training use. Unknown, stale or incompatible terms block requests before network transmission. FreeLLMAPI is an optional candidate upstream router behind this gateway, not a policy authority or guaranteed quota; P4-21 must pass its security and eligibility feasibility review before runtime use. No age-check workaround, paid fallback, auto-recharge or billing activation. Private memory and sensor data remain local-only by default.
 - Markdown is canonical memory; SQLx 0.9.x + bundled SQLite/FTS5 stores derived indexes and metadata. fastembed-rs + MIT-licensed multilingual-e5-small produces normalised 384-dimension vectors (passage/query prefixes, chunks below the 512-token limit). Store float32 vectors in SQLite and use exact in-process cosine ranking plus FTS5/BM25 combined by Reciprocal Rank Fusion. Indexes/embeddings are derived and rebuildable; no vector extension or separate vector DB in 1.0 unless measured evidence justifies it.
 - Apalis SQLite + SQLx provides durable jobs, scheduling and reminders. Helena's Rust core retains task graph, policy and result authority. A separate backup/restore service produces consistent, integrity-checked age-encrypted archives and documented portable exports.
-- sherpa-onnx is the speech toolkit; CPAL 0.18.x is audio I/O. Zipformer/Whisper, Silero VAD and Kokoro/Matcha are the initial speech-model shortlist.
+- sherpa-onnx is the speech toolkit; CPAL 0.18.x is audio I/O. Benchmark streaming Zipformer English ASR, multilingual Whisper fallback, Silero VAD, Kokoro multilingual v1.0 TTS (English v0.19 comparison) and Matcha alternative. Exact voice packs/phonemiser assets require independent licence review; voice selection is owner-controlled.
 - Wasmtime/WASM is preferred for portable third-party plugins. Native/Python workers use Bubblewrap, Landlock and reviewed seccomp profiles where supported. Fail closed if required isolation cannot be established.
 - External tools use the official Rust rmcp MCP client. MCP is not an internal IPC protocol or permission system.
 - Linux desktop awareness uses XDG ScreenCast/RemoteDesktop portals, PipeWire/EIS, AT-SPI and cap-std.
