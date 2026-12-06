@@ -56,6 +56,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-048 | Markdown canonical memory + SQLite FTS5/BM25 and exact local vector ranking; RRF hybrid retrieval; no vector DB/extension by default | Selected direction; recall/rebuild evaluation pending |
 | D-049 | sherpa-onnx audio stack; Kokoro multilingual TTS primary benchmark, English Kokoro comparison, Matcha alternative; voice assets individually licensed | Selected direction; pronunciation/voice and target tests pending |
 | D-050 | SQLx-executed SQLite VACUUM INTO snapshots; age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto validation pending |
+| D-051 | Original Helena character/voice/creative assets with complete provenance; no redistributed game assets or voice cloning | Confirmed release policy; final brand/IP review pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -387,3 +388,12 @@ Research references:
 - https://www.sqlite.org/backup.html
 - https://www.sqlite.org/lang_vacuum.html
 - https://docs.rs/age/latest/age/
+
+
+## D-051 — Original character, voice and asset provenance
+| ID | Decision | Status |
+|---|---|---|
+| D-051 | Public Helena releases use original or explicitly licensed character, voice and creative assets; no redistributed ARK assets, dialogue, music or voice cloning | Confirmed release policy; final brand/IP review pending |
+
+### D-051 rationale and boundaries
+The ARK Helena reference is a broad private creative direction reference, not a licence to reproduce or redistribute protected game expression. Keep the broad astral/holographic aesthetic, but create an original character design, 3D model, textures, rig, animation, writing and synthetic voice. Do not extract, trace, bundle or closely recreate ARK game assets, dialogue, music, logos or voice recordings; do not clone or closely imitate the original voice actor. Every asset must have documented creator, source, version/hash, licence, attribution and redistribution rights. Unknown or incompatible rights block inclusion in Stable releases. Conduct a project-name/brand and character/IP review before public 1.0.
