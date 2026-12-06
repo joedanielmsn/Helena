@@ -429,3 +429,13 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Retain only appropriate, consented details from introductions and interactions.
 - Do not covertly identify or profile strangers.
 - Ask for clarification rather than guessing when recognition is uncertain.
+
+
+## Voice recognition and speaker awareness
+- Optional recognition of the user's voice when enabled.
+- Distinguish speakers when technically reliable and appropriately consented.
+- Use context to infer whether someone is addressing Helena, while avoiding overconfident assumptions.
+- Support familiar-speaker recognition under the same transparency and consent safeguards as visual recognition.
+- Keep voice recognition separately configurable from ordinary speech recognition.
+- Provide clear microphone indicators, pause/revoke controls, privacy protections, and no covert speaker identification.
+- Ask for clarification when speaker identity or conversational intent is uncertain.
