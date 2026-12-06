@@ -359,3 +359,7 @@ Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract.
 - Verify search results cannot reveal titles/snippets/counts from inaccessible files, memories or account sources.
 - Test FTS/semantic ranking, source provenance, stale/deleted item invalidation, pagination and empty/error states.
 - Verify result actions re-check permissions at click/execution time.
+
+
+## Licensing and provenance verification
+Use LICENSING_POLICY.md as the release contract. Verify SPDX identifiers, Qt module licences, transitive dependency notices, SBOM completeness, model/voice/dataset provenance, plugin licence metadata, original character asset provenance and contributor declarations. Any unknown or incompatible licence blocks Stable packaging.
