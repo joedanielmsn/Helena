@@ -243,3 +243,11 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Generate Rust with tonic-prost-build and Python with grpcio-tools using pinned versions.
 - Never manually edit generated code; CI must detect stale generated outputs.
 - Version durable job payloads independently from RPC message schemas.
+## Logging and dependency-security standards
+- Use structured logs with task/correlation IDs; redact secrets and private content at source.
+- Never log raw prompts/responses, memory text, credentials, auth headers, raw audio or sensor payloads.
+- Use non-blocking rolling file output with bounded retention.
+- Keep diagnostic logs separate from activity timeline and security audit records.
+- Diagnostic export is opt-in and sanitised; no external telemetry by default.
+- Run cargo-deny and pip-audit in CI; pin lockfiles and use frozen installs.
+- Treat dependency scanners as known-issue detectors, not proof of package trustworthiness.
