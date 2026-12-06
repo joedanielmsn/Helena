@@ -11,7 +11,7 @@ Read and follow these files in order:
 2. FEATURE_LIST.md — full feature inventory and intended 1.0 baseline.
 3. CHARACTER_BIBLE.md — Helena's identity, behaviour and visual direction.
 4. TECHNICAL_ARCHITECTURE.md — selected stack, component boundaries and validation gates.
-5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-042 and their status.
+5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-046 and their status.
 6. REQUIREMENTS_TRACEABILITY.md — feature-to-task mapping and release coverage.
 7. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
 8. CODING_STANDARDS.md — mandatory engineering rules.
@@ -27,7 +27,7 @@ Product requirements are not optional suggestions. Do not reduce the approved fe
 - Qt 6.12.x with a thin C++17 host and Qt Quick/QML is the selected desktop-shell direction. The GTK4 challenger and target-machine prototype are validation gates, not permission to redesign.
 - Godot 4 is the selected separate-process holographic renderer direction; GDScript is the default renderer language.
 - Qt ↔ Rust uses QLocalSocket + JSON-RPC 2.0. Godot ↔ Rust uses authenticated loopback WebSocket + JSON-RPC 2.0.
-- llama.cpp/llama-server with GGUF is the initial local inference engine. Granite 4.2 3B Q4_K_M is the primary benchmark candidate; Qwen3.5 2B is the comparison candidate. No production model is locked until evaluation.
+- llama.cpp/llama-server with GGUF is the selected initial local inference engine (D-046). Rust supervises it and remains the only policy gateway; the inference subprocess has no credentials or direct tool authority, binds loopback only, and has no production web UI. Begin at 4K context/one generation with adaptive partial GPU offload and CPU fallback. Granite 4.2 3B Q4_K_M is the primary benchmark candidate; Qwen3.5 2B is the smaller comparison candidate. No production model is locked until the target-laptop evaluation passes.
 - Rust owns the Model Gateway, provider routing, credentials access and fail-closed zero-spend enforcement.
 - Account connectors use OAuth Authorization Code + PKCE S256 through the system browser and a one-time loopback callback; OIDC is used only when identity verification is required. Tokens stay in the OS keyring, scopes are minimal and revocable, and read/write/send/publish capabilities are distinct. Every connector must pass D-043 provider eligibility review. No embedded login, password collection, browser-cookie import, autonomous external account creation or unconfirmed messaging/publishing. Each remote provider/model requires a dated, source-linked review of account age, application audience, region, model terms, pricing/charge triggers, quotas, retention and training use. Unknown, stale or incompatible terms block requests before network transmission. FreeLLMAPI is an optional candidate upstream router behind this gateway, not a policy authority or guaranteed quota; P4-21 must pass its security and eligibility feasibility review before runtime use. No age-check workaround, paid fallback, auto-recharge or billing activation. Private memory and sensor data remain local-only by default.
 - Markdown is canonical memory; SQLx 0.9.x + bundled SQLite/FTS5 stores derived indexes and metadata. fastembed-rs + multilingual-e5-small is the initial embedding direction. No separate vector database in 1.0 unless measured evidence justifies it.
