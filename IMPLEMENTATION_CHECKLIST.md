@@ -144,7 +144,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 
 ## Phase 7 — Helena Desktop 1.0 release
 
-- [ ] P7-01 Requirements traceability — every feature maps to implementation and tests. Depends: G6. Accept: Every 1.0 requirement in all three source documents maps to implementation tasks and tests; no unmapped requirement remains without an owner-approved exception.
+- [ ] P7-01 Requirements traceability — every feature maps to implementation and tests. Depends: G6. Accept: Every 1.0 requirement across FEATURE_LIST.md, PROJECT_SPECIFICATION.md, CHARACTER_BIBLE.md, REQUIREMENTS_TRACEABILITY.md, THREAT_MODEL.md, PERMISSION_CATALOG.md and PLUGIN_SYSTEM_SPEC.md maps to implementation tasks and tests; no unmapped requirement remains without an owner-approved exception.
 - [ ] P7-02 Full regression/E2E — core, UI, renderer, AI, memory, voice, tools and integrations. Depends: P7-01. Accept: Full automated regression/E2E suite passes across core, UI, renderer, AI, memory, voice, tools and integrations; failures are triaged and evidence archived.
 - [ ] P7-03 Security/privacy review — permissions, sandbox, data flows, credentials, plugins and every T-01..T-20 scenario in THREAT_MODEL.md. Depends: P7-02. Accept: each threat has tested controls or an owner-approved documented exception; all critical/high findings are resolved or explicitly blocked from release.
 - [ ] P7-04 Reliability — long-run, crash, recovery, duplicate-action, backup and restore tests. Depends: P7-02. Accept: Long-run, crash, restart, backup/restore and duplicate-side-effect tests pass; recovery preserves canonical data and reports unresolved failures.
