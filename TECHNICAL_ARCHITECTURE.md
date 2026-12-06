@@ -39,7 +39,7 @@ Operations should carry principal, task, requested capability, resource scope, p
 ## Communication
 - Rust ↔ Python/backend workers: proto3 Protobuf + gRPC (Tonic on Tokio; grpc.aio in Python) over private per-user UDS on Linux.
 - Qt/QML ↔ Rust: JSON-RPC 2.0 over QLocalSocket through a narrow Rust-owned gateway.
-- Godot ↔ Rust: JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint.
+- Godot ↔ Rust: JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint.\n- TypeScript UI plugin ↔ Rust: bounded JSON-RPC 2.0 over child-process stdio; no network listener.
 - External tool servers: MCP through the Rust integration layer; MCP is not internal IPC or a permission authority.
 - External model APIs: Rust-owned Model Gateway using reqwest/Tokio; Python workers cannot bypass it.
 - Durable jobs: Apalis SQLite backed by SQLx/SQLite. Important state is persisted; transient RPC streams are not durable queues.
@@ -47,14 +47,14 @@ Operations should carry principal, task, requested capability, resource scope, p
 All boundaries enforce versioning, validation, deadlines, cancellation, bounded payloads, idempotency, backpressure and audit correlation.
 
 ## Data boundaries
-Keep separate: public source/docs; app config; private memories/conversation records; credentials/keys; user files/account data; model weights/datasets/voices/assets; logs/diagnostics; Helena-owned workspace. Never commit secrets or private categories. Define data directories, retention, encryption, backups and migrations.
+Keep separate: public source/docs; app config; private memories/conversation records; credentials/keys; user files/account data; model weights/datasets/voices/assets; logs/diagnostics; Helena-owned workspace. Never commit secrets or private categories. Follow DATA_RETENTION_POLICY.md for retention, PERMISSION_CATALOG.md for access scopes and THREAT_MODEL.md for trust boundaries. Define XDG data/config/state/cache/runtime directories, encryption, backups and migrations.
 
 ## Selected technology stack
 | Area | Selected direction |
 |---|---|
 | Core runtime | Rust + Tokio |
 | Python workers | CPython 3.14 GIL-enabled, uv, asyncio/grpc.aio, Pydantic 2.x |
-| Desktop shell | Qt 6.12.x prototype target, C++17 thin host, Qt Quick/QML |
+| Desktop shell | Qt 6.12.x prototype target, C++17 thin host, Qt Quick/QML; Qt Widgets only for QSystemTrayIcon/QMenu |
 | Hologram | Godot 4 separate process, GDScript |
 | Backend contracts | Protobuf/gRPC, Tonic, grpcio; Buf governance |
 | UI bridge | QLocalSocket + JSON-RPC 2.0 |
@@ -70,7 +70,7 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
 | Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |
 | Browser | Playwright Python + dedicated Chromium profile |
-| Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
+| Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |\n| TypeScript UI plugins | Optional Node.js 26 LTS worker, Bubblewrap-isolated, stdio JSON-RPC and declarative UI tree |
 | Credentials | Secret Service via Rust keyring abstraction |
 | Encrypted backups | age-format archives, implementation subject to maturity review |
 | Packaging | CachyOS/Arch PKGBUILD; systemd user services |
@@ -96,7 +96,7 @@ Every 1.0 requirement maps to a component/contract; trust boundaries and permiss
 
 
 ## Language strategy — selected
-Use Rust for the trusted core, orchestration authority, permissions, process supervision, resource management and platform integration. Use Python for specialist AI/ML and skill workers. Use C++ only as a thin Qt host/adapter. Use QML for desktop presentation and GDScript for Godot renderer behaviour. Do not introduce TypeScript, Go, Java or additional languages without an approved ADR. Every language boundary uses generated/versioned contracts and has a named build/test owner.
+Use Rust for the trusted core, orchestration authority, permissions, process supervision, resource management and platform integration. Use Python for specialist AI/ML and skill workers. Use C++ only as a thin Qt host/adapter. Use QML for desktop presentation and GDScript for Godot renderer behaviour. TypeScript is permitted only for UI plugins compiled to JavaScript and executed in the isolated optional Node.js 26 LTS worker defined by D-052; it is not a core/service language and cannot load QML or run inside the trusted process. Do not introduce Go, Java or additional languages without an approved ADR. Every language boundary uses generated/versioned contracts and has a named build/test owner.
 
 ## Desktop framework research and validation gate — 2026-12-06
 ### Current recommendation
