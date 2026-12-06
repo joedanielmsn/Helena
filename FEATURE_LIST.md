@@ -1259,3 +1259,21 @@ Helena's voice and speech capabilities must be modular, replaceable and integrat
 10. Independently replaceable speech recognition and speech synthesis engines, avoiding dependence on a single provider or runtime.
 
 Voice components must report language and capability limitations honestly, distinguish uncertain recognition from verified speech, and support graceful fallback when local or online engines are unavailable. Prefer local processing for private audio. Microphone access must remain separately permissioned, visibly indicated while active, easy to pause or revoke, and governed by clear retention controls. Do not retain raw audio by default or perform covert recording or speaker identification. External audio processing or disclosure requires appropriate permission and transparency. Voice and speaker awareness do not grant permission for unrelated actions.
+
+
+## Technical Architecture — Holographic Rendering System
+
+Helena's astral holographic presence is a core part of her identity and must be rendered by a dedicated, modular visual system. Include:
+
+1. A dedicated 3D rendering component, independent of the main desktop interface and core intelligence. Godot is an initial candidate to benchmark on CachyOS, not a final engine selection.
+2. Skeletal animation supporting expressive full-body movement, gestures, posture and fluid transitions.
+3. Facial animation for expressions, eye movement, gaze direction and other nuanced nonverbal cues.
+4. Real-time lip synchronisation coordinated with generated speech and conversational timing.
+5. GPU-accelerated particle, shader and lighting effects for astral energy, luminous hair, glow and related visual effects, with sensible performance fallbacks.
+6. Transparent holographic window rendering and desktop composition, validated across supported Linux compositors and multi-monitor setups.
+7. Efficient GPU rendering and resource management, with graceful reduced-quality or CPU-compatible fallback modes where practical.
+8. Environmental adaptation of brightness, glow and visual intensity, respecting user settings, accessibility and reduced-motion preferences.
+9. A coordinated animation-state system linking expressions, gaze, gestures, posture, idle behaviour, speech and conversational context without repetitive or contradictory presentation.
+10. A replaceable renderer interface so the rendering engine can be upgraded or replaced without rebuilding Helena's core intelligence, memory or orchestration systems.
+
+The renderer must preserve Helena's established astral identity and expressive character. It must remain responsive, avoid obstructing desktop work, and adapt to hardware constraints. Rendering and sensor-derived environmental adaptation must respect separate permissions and privacy controls. Validate transparency, input behaviour, accessibility, compositor compatibility, multi-monitor operation, startup time and idle/active resource use before selecting a production engine.
