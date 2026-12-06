@@ -75,3 +75,12 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify microphone indicators, separate permission, pause/revoke, no raw-audio retention by default and speaker-recognition consent gates.
 - Audit each speech model, voice and dataset licence independently; test required notices/model cards in packaging.
 - Benchmark whisper.cpp as an alternative transcription implementation before finalising the primary streaming ASR path.
+## Plugin/tool sandbox validation
+- Verify Wasmtime component isolation, host capability allow-lists, memory/fuel/time/output limits and ABI compatibility.
+- Verify Bubblewrap namespace setup and effective filesystem/process/network isolation on the supported CachyOS kernel.
+- Test Landlock availability and enforcement; test reviewed seccomp profiles where supported.
+- Test sandbox setup failure: untrusted code must be refused, never run unsandboxed by fallback.
+- Attempt path traversal, symlink escapes, undeclared file access, home/session-bus/display access and network access; all must be denied unless specifically granted.
+- Test brokered destination-scoped network capabilities and credential non-disclosure.
+- Test CPU/memory/process/file-descriptor/output exhaustion, cancellation, timeout, worker crash, restart, revocation and quarantine.
+- Verify systemd user-unit restrictions actually applied; do not assume unsupported directives are enforced.
