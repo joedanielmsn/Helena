@@ -123,3 +123,10 @@ Select llama.cpp as the initial local inference runtime, using its standalone ll
 
 ### D-020 rationale and boundaries
 Use private, human-readable Markdown records as the canonical portable memory representation; SQLite is a rebuildable index and metadata/query store, not the only copy of memory. The Rust memory service owns writes and index consistency. Use FTS5 for lexical search and WAL for local reader/writer concurrency, with one controlled writer queue. Store embeddings in SQLite with model/version metadata and start with exact similarity search for a bounded corpus; add a vector extension or dedicated vector store only when benchmarks justify it. Obsidian may be used as an optional external editor but is not a runtime dependency. Preserve provenance, confidence, sensitivity, importance, retention, version/supersession links and deletion propagation. Do not save full conversation transcripts by default. Backups include the Markdown tree and a consistent SQLite backup, including WAL state as appropriate.
+
+| ID | Decision | Status |
+|---|---|---|
+| D-021 | sherpa-onnx is the initial local audio inference toolkit; speech models/voices remain individually selectable | Confirmed |
+
+### D-021 rationale and boundaries
+Use sherpa-onnx for the first local audio pipeline because it covers streaming/non-streaming ASR, TTS, VAD and related tasks, supports Linux and Rust/Python APIs, and is Apache-2.0. Keep audio capture, permission indicators and retention policy in Helena's own trusted layers. Do not select specific speech models or voice assets until quality, latency, language coverage, resource use and individual licences are evaluated. whisper.cpp remains an alternative transcription benchmark/fallback. Piper is not selected as the default engine: its current code is GPL-3.0-or-later, its maintainers are seeking help, and each voice has separate dataset/licence obligations. Speaker recognition remains off by default and requires explicit informed consent.
