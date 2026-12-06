@@ -782,3 +782,18 @@ Helena Desktop should include a dedicated Security Centre with:
 - **Security health:** Review security posture, system integrity, diagnostics and unresolved risks.
 
 Permissions must be granular and separated by operation. For example, permission to read a folder does not imply permission to edit, move, share or delete its contents. Access should follow least privilege, be transparent and revocable, and be logged appropriately. Emergency controls should prioritise stopping ongoing activity safely and communicate any limits honestly. Security, privacy and permission changes must not be silently weakened by Helena, widgets, plugins or agents.
+
+## Personalised home screen
+
+The Helena Desktop home screen should provide a personalised overview featuring:
+- Helena's full holographic presence as the visual centrepiece.
+- A live conversation panel.
+- Helena's current activity and status.
+- Upcoming reminders and important events from authorised sources.
+- Active projects and recent progress.
+- Recent discoveries and relevant things Helena wants to share.
+- Quick access to favourite tools and workspaces.
+- Customisable widgets.
+- A concise activity timeline showing meaningful changes since the user's last visit.
+
+The home screen should be configurable and avoid overwhelming the user with low-priority information. Helena may propose and make low-risk, reversible improvements to its organisation and presentation over time, while respecting user preferences and saved layouts. It should distinguish completed work from ongoing activity and clearly identify information that depends on external integrations or permissions.
