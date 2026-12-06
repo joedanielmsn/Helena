@@ -1,5 +1,8 @@
 # Helena Coding Standards
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 ## General
 - Follow approved specifications, architecture contracts and ADRs. If ambiguous or contradictory, stop and ask.
 - Prefer simple modular designs; avoid premature abstractions and unnecessary microservices.
@@ -329,3 +332,7 @@ DATA_RETENTION_POLICY.md is authoritative for default retention, storage locatio
 
 ## Licensing and contribution requirements
 LICENSING_POLICY.md is authoritative for code, documentation, dependency, model, voice, dataset, plugin and creative-asset licensing. Use SPDX identifiers, preserve upstream notices, pin dependencies and block unknown/incompatible provenance. Do not relicense user data or third-party model assets under Helena's code licence. Contributions require a rights/provenance declaration but no copyright assignment or CLA.
+
+## Windows-first coding requirements
+
+For Desktop 1.0, all new platform code must target Windows 11 x64 and remain behind explicit platform interfaces. Use Rust MSVC, PowerShell-compatible scripts, native path APIs, Windows ACLs, Job Objects and Windows process APIs as appropriate. Do not add Linux-only dependencies to the Windows core path. Use Windows UI Automation, user-authorized capture, CPAL/WASAPI, Windows media-session APIs and Credential Manager/DPAPI adapters as specified in PLATFORM_WINDOWS.md. Never assume POSIX permissions, XDG paths, UDS, systemd or shell syntax. Security isolation must be verified on Windows; do not claim Bubblewrap/Landlock/seccomp coverage on Windows.

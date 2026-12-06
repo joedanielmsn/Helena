@@ -1,5 +1,8 @@
 # Helena Implementation Checklist
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Status:** Execution checklist derived from the selected architecture and approved product baseline. All tasks begin Not Started. Hermes does not perform architecture planning. See REQUIREMENTS_TRACEABILITY.md for feature-to-task coverage.
 
 ## Status definitions
@@ -167,3 +170,7 @@ For every task, attach requirement links, branch/commit, changed files, commands
 
 ## Helena OS
 Helena OS is not part of this checklist. It begins only after Helena Desktop 1.0 is stable and the owner explicitly authorises a separate project.
+
+## Windows-first checklist override
+
+All platform-specific checklist items must be interpreted through PLATFORM_WINDOWS.md. Replace CachyOS/Arch/PKGBUILD, Linux kernel, systemd, XDG portal, PipeWire, AT-SPI, MPRIS, Bubblewrap, Landlock, seccomp, Secret Service and Linux UDS acceptance criteria with the Windows 11 equivalents and gates in that document. Do not mark an item complete based on a Linux-only test. Keep product-level requirements and phase IDs; report any task whose acceptance criteria cannot be mapped safely.

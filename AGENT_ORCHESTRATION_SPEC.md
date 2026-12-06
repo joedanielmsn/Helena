@@ -1,5 +1,8 @@
 # Helena Desktop — Agent Orchestration Specification
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Version:** 1.0 planning baseline  
 **Date:** 2026-12-06  
 **Status:** Selected architecture; provider allowlist, model performance and target reliability validation pending.
@@ -123,3 +126,7 @@ Research references:
 - Model Context Protocol specification: https://modelcontextprotocol.io/specification/2026-07-28
 - Apalis background job framework: https://docs.rs/apalis/latest/apalis/
 - Tokio cancellation and task supervision: https://docs.rs/tokio/latest/tokio/
+
+## Windows execution environment
+
+Agent workers execute under Windows 11 x64 for Desktop 1.0. The Rust coordinator remains the sole authority for delegation, capabilities, resource budgets and execution. Worker process isolation and filesystem/network boundaries must use validated Windows profiles described in PLATFORM_WINDOWS.md; Linux Bubblewrap or namespace assumptions do not apply. Shell tasks use executable-plus-argv and explicit PowerShell/CMD selection, never model-interpolated command strings.

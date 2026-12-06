@@ -1,5 +1,8 @@
 # Helena Desktop — Plugin System Specification
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Version:** 1.0 planning baseline  
 **Date:** 2026-12-06  
 **Status:** Selected security architecture; ABI, SDK and target sandbox validation pending.
@@ -150,3 +153,7 @@ Research references:
 - WASI filesystem capability design: https://docs.wasmtime.dev/api/wasmtime_wasi/p2/filesystem/index.html
 - Bubblewrap project: https://github.com/containers/bubblewrap
 - MCP specification: https://modelcontextprotocol.io/specification/2026-07-28
+
+## Windows worker isolation
+
+The plugin manifest, capability model, review, versioning and fail-closed requirements remain unchanged. Windows Desktop 1.0 must use Wasmtime/WASM where appropriate and validate native worker containment with AppContainer/LPAC, restricted tokens, Job Objects, ACL-scoped workspaces, process mitigations and network restrictions. Bubblewrap, Landlock, seccomp and Linux namespaces are not Windows controls. If the required profile is unavailable, refuse the plugin rather than running it unsandboxed. See PLATFORM_WINDOWS.md.

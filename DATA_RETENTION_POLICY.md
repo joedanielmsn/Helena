@@ -1,5 +1,8 @@
 # Helena Desktop — Data Retention and Lifecycle Policy
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Version:** 1.0 planning baseline  
 **Date:** 2026-12-06  
 **Status:** Default policy selected; user-facing controls and implementation pending.
@@ -110,3 +113,7 @@ Media-player identity, track title and playback state are transient widget data 
 
 ## Quick notes
 Quick notes are stored locally in a separate note collection and remain until the owner deletes them or sets an expiry. They are not automatically promoted into semantic long-term memory or sent to external models. Promotion to long-term memory is an explicit user action that records provenance and sensitivity. Expired notes are deleted with confirmation/recovery rules appropriate to their content.
+
+## Windows storage mapping
+
+Retention periods, deletion propagation, canonical Markdown memory and SQLite index policy remain unchanged. For Windows Desktop 1.0, use documented per-user LocalAppData/RoamingAppData locations as appropriate, restrictive NTFS ACLs, Windows Credential Manager/DPAPI for secrets and a clearly documented export/delete workflow. Do not use XDG directories as a Windows runtime requirement. See PLATFORM_WINDOWS.md.

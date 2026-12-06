@@ -1,5 +1,8 @@
 # Helena Testing Strategy
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 ## Goals
 Verify functional correctness, security, privacy, reliability, resource use and usability on the supported CachyOS environment. A green unit suite alone is not release readiness.
 
@@ -363,3 +366,7 @@ Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract.
 
 ## Licensing and provenance verification
 Use LICENSING_POLICY.md as the release contract. Verify SPDX identifiers, Qt module licences, transitive dependency notices, SBOM completeness, model/voice/dataset provenance, plugin licence metadata, original character asset provenance and contributor declarations. Any unknown or incompatible licence blocks Stable packaging.
+
+## Windows 11 test baseline
+
+The supported Desktop 1.0 test platform is Windows 11 x64. The Linux/CachyOS test plan is superseded for the initial release. Add and run the Windows acceptance gates in PLATFORM_WINDOWS.md, including MSVC build/deployment, Qt/QML and Godot overlay, IPC authentication, UIA/capture permissions, WASAPI, camera, worker isolation, credential vault, NTFS ACL/path handling, installer/uninstaller/update/rollback and target-hardware performance. Keep platform-neutral unit/integration tests. A Linux-only passing test does not satisfy Windows release acceptance.

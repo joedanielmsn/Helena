@@ -1,5 +1,8 @@
 # Helena — Product and Engineering Specification
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 
 > **Current authority note (2026-12-06):** This specification remains authoritative for product requirements and constraints. Its historical roadmap, open-decision list, coding-agent guidance and provisional stack research are superseded by IMPLEMENTATION_MASTER_PLAN.md, IMPLEMENTATION_CHECKLIST.md, HERMES_INSTRUCTIONS.md, TECHNICAL_ARCHITECTURE.md, DECISIONS_AND_ADRS.md and REQUIREMENTS_TRACEABILITY.md. Do not follow superseded instructions to ask Hermes to plan or select the stack.
 
@@ -1681,3 +1684,7 @@ The owner reports the primary development/target machine is an ASUS TUF A15 lapt
 - Operating system target: CachyOS/Linux.
 
 These are owner-reported specifications, not yet independently verified. The first environment-audit task must collect exact CPU/GPU model identifiers, available RAM/VRAM, driver and CUDA/Vulkan support, storage capacity/free space, kernel and desktop/compositor details, thermals/power constraints, and current CachyOS configuration. Architecture and model recommendations must be sized conservatively for a 16 GB RAM / 4 GB VRAM laptop, preserve responsiveness and thermal headroom, and distinguish hardware facts from assumptions. Do not assume large local models or high-concurrency workloads will fit; benchmark candidate configurations on the actual machine before selection.
+
+## Platform direction supersession
+
+The previous CachyOS/Linux-first Desktop target and the CachyOS-based future OS direction are superseded. Helena Desktop 1.0 starts on Windows 11 x64. The feature set and single-user product scope remain unchanged. PLATFORM_WINDOWS.md defines the platform implementation baseline. Linux is a possible later port; WSL2 is optional and must not be required. Any future Helena OS initiative is deferred and requires separate planning and approval.

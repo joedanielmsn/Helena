@@ -1,5 +1,8 @@
 # Helena Desktop — Permission and Capability Catalogue
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Version:** 1.0 planning baseline  
 **Date:** 2026-12-06  
 **Status:** Owner-approved policy design; implementation and UI validation pending.
@@ -124,3 +127,7 @@ The Security Centre must support:
 ## 9. Release acceptance
 
 P2-03 must implement this catalogue in the Rust core and make it authoritative for all processes. P7-03 must verify every capability family with positive and negative tests. No UI, model, plugin, worker or agent may bypass the permission engine. Any capability not explicitly covered here is denied until the owner approves a documented update.
+
+## Windows platform permission mappings
+
+Permission IDs and default-deny behavior remain unchanged. Their Windows implementations are: semantic desktop access through UI Automation; screen/window pixels through user-authorized Windows Graphics Capture; keyboard/pointer automation through a separate interactive-session capability; files through scoped NTFS paths and ACLs; process/terminal execution through restricted worker profiles and Job Objects; audio through separately granted WASAPI devices; camera through an explicitly permissioned Windows capture adapter; media through per-session Windows media controls; credentials through Credential Manager/DPAPI. No permission may silently map to broader OS access. See PLATFORM_WINDOWS.md.

@@ -1,5 +1,8 @@
 # Helena Decisions and Architecture Decision Records
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 ## Governance
 Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md and CHARACTER_BIBLE.md. Technical selections and their validation gates are recorded below. The owner delegated research and technical selection to ChatGPT during planning; Hermes is an implementation executor and must not reopen or replace selected architecture without evidence and owner approval. Each ADR records rationale, trade-offs, licence/security/privacy impact, validation evidence and reversal path. Keep superseded decisions and link replacements.
 
@@ -59,7 +62,8 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-051 | Original Helena character/voice/creative assets with complete provenance; no redistributed game assets or voice cloning | Confirmed release policy; final brand/IP review pending |
 | D-052 | TypeScript UI plugins run as isolated Node.js 26 LTS workers; WASM components remain a separate portable plugin runtime | Selected direction; worker/sandbox/UI conformance pending |
 | D-053 | Weather widget uses local world clock and optional Open-Meteo non-commercial API adapter with manual city selection and CC BY attribution | Selected direction; current terms and offline/cache tests pending |
-| D-054 | Use MPRIS 2.2 over the session D-Bus for opt-in local media metadata and basic playback controls | Selected direction; player compatibility and permission tests pending |
+| D-054 | Use MPRIS 2.2 over the session D-Bus for opt-in local media metadata and basic playback controls | Superseded for Windows Desktop 1.0; retained as historical Linux-port decision |
+| D-055 | Windows 11 x64 first platform; preserve Rust/Qt/Godot architecture and use Windows-native adapters | Confirmed; see PLATFORM_WINDOWS.md and Windows prototype gates |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -448,3 +452,17 @@ Sources:
 MPRIS 2.2 is the standard D-Bus interface for discovering compliant media players, reading playback metadata/state and issuing basic playback controls. Use it rather than app-specific integrations. The 1.0 widget is per-player opt-in and limited to metadata plus Play/Pause/Next/Previous and optional seek. Do not expose OpenUri, Quit, playlist modification or media-file access in 1.0. Keep all operations local; never send track metadata to remote models unless separately authorised as personal data.
 
 Source: https://specifications.freedesktop.org/mpris/latest/
+
+## D-055 — Windows 11 x64 first platform — 2026-12-06
+
+**Status:** Owner-directed and confirmed as the new initial platform baseline. Supersedes D-001/D-002 only where they designate CachyOS/Linux as the first Desktop target. Historical ADRs remain preserved for traceability.
+
+- Helena Desktop 1.0 targets Windows 11 x64 first.
+- The future Linux port is optional and follows a successful Windows Desktop release.
+- The separate CachyOS-based Helena OS concept is deferred; no base distribution is selected.
+- Preserve Rust/Tokio, Qt/QML, Godot separate renderer, Python workers, Protobuf/gRPC and the Rust-owned permission authority.
+- Replace Linux-only system integrations with the Windows-native mappings in PLATFORM_WINDOWS.md.
+- Do not replace Qt with Tauri without a new evidence-based ADR and owner approval.
+- Validate Windows named-pipe/loopback IPC, AppContainer/restricted-token sandbox profiles, UIA/capture, WASAPI, camera, media-session, credential vault, packaging and Godot overlay behavior before marking those areas complete.
+
+This decision does not change product features, single-user scope, local-first privacy, zero-spend policy, licensing direction or Stable/Experimental channels.

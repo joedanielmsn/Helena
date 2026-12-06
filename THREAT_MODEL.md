@@ -1,5 +1,8 @@
 # Helena Desktop — Security and Privacy Threat Model
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Version:** 1.0 planning baseline  
 **Date:** 2026-12-06  
 **Status:** Owner-approved architecture baseline; implementation evidence and target-machine validation remain pending.
@@ -113,3 +116,7 @@ Stable 1.0 is blocked until:
 - OAuth, sensor, plugin, browser, terminal, IPC, backup/restore and update security tests pass.
 - The threat model, data-flow diagrams, permission inventory, SBOM, asset provenance and known residual risks are included in release documentation.
 - The owner explicitly approves G7.
+
+## Windows-specific threat-model additions
+
+The Desktop 1.0 threat environment is Windows 11 x64. Add explicit tests for named-pipe ACL misconfiguration, loopback IPC exposure, AppContainer/restricted-token escape assumptions, Job Object lifecycle gaps, reparse-point/path traversal, UIA provider spoofing or incomplete trees, Graphics Capture consent/indicator behavior, secure-desktop/UAC refusal, Windows Credential Manager/DPAPI failure, installer/update signature validation and same-user process access. The Windows-native controls and limitations in PLATFORM_WINDOWS.md supersede Linux-specific controls for the initial release.

@@ -1,5 +1,8 @@
 # Helena — Detailed Implementation Plan
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Document type:** Engineering execution plan  
 **Status:** Initial implementation roadmap  
 **Product:** Helena Desktop, followed by Helena OS  
@@ -1088,3 +1091,7 @@ Helena OS is successful when it provides a coherent Helena-oriented experience o
 ### Final engineering principle
 
 **Build the smallest real version of Helena, prove it works, and then expand it.** Do not confuse a large codebase with progress. Every milestone should make the product more usable, more reliable, or better understood.
+
+## Windows-first platform migration
+
+Windows 11 x64 is the first deployment and development target. PLATFORM_WINDOWS.md supersedes the former Linux/CachyOS-specific build, desktop integration, sandbox, IPC, packaging and service assumptions. Retain the existing feature and milestone scope, but execute platform tasks with Windows-native APIs and validation. Linux support and any future Helena OS are deferred until separately planned and approved.

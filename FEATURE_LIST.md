@@ -1,5 +1,8 @@
 # Helena — Feature List
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 > **Implementation authority (2026-12-06):** This file remains the feature inventory and product-scope source of truth. Implementation task mappings are in REQUIREMENTS_TRACEABILITY.md; selected technologies and validation gates are in TECHNICAL_ARCHITECTURE.md and DECISIONS_AND_ADRS.md. Preserve any feature's explicitly exploratory status; do not silently omit confirmed features.
 
 > Consolidated feature inventory for the fresh Helena repository. This records the product direction agreed in planning conversations. See [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md) for detailed behaviour, boundaries, architectural guidance, and delivery order, and [CHARACTER_BIBLE.md](CHARACTER_BIBLE.md) for Helena's evolving character and presentation decisions.
@@ -1352,3 +1355,7 @@ Helena must remain useful and recoverable when individual components, providers 
 10. Reliability reporting that shows component health, failures, degraded capabilities, recovery attempts and unresolved problems.
 
 Helena must distinguish attempted, completed, failed and unverified work. She must never claim success when an operation failed or its result could not be verified. Recovery must preserve user data, respect permissions, avoid duplicate external actions, and report honestly when a task cannot safely resume.
+
+## Platform direction supersession
+
+All platform-neutral feature requirements remain valid. The former CachyOS/Linux-first implementation target is superseded: Desktop 1.0 starts on Windows 11 x64. Platform integrations must use PLATFORM_WINDOWS.md. Linux is an optional future port, not a prerequisite. The former CachyOS-based Helena OS work is deferred.

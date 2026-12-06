@@ -1,5 +1,8 @@
 # Helena Desktop — Licensing and Contribution Policy
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Version:** 1.0 planning baseline  
 **Date:** 2026-12-06  
 **Status:** Selected policy direction; final repository/dependency/asset audit required before release.
@@ -97,3 +100,7 @@ Stable 1.0 is blocked until:
 - Plugin licences are displayed and independently reviewed.
 - Contributor declaration and PR templates are in place.
 - No unknown, incompatible or unlicensed asset is included in the release.
+
+## Windows distribution licensing
+
+The source/documentation licensing policy remains unchanged. Windows release engineering must separately audit Qt modules, Godot export templates/runtime components, MSVC redistributable requirements, installer tooling, codecs, audio/video libraries, models and bundled assets. Use Qt's deployment tooling and include only redistributable components with their required notices. See PLATFORM_WINDOWS.md and maintain the SBOM/third-party notices.

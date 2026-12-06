@@ -1,5 +1,8 @@
 # Hermes Instructions — Helena Desktop Implementation Executor
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 ## 0. Project identity and starting context
 
 You are receiving this project with **no assumed prior conversation, memory, repository knowledge or planning context**. Do not pretend to know the owner, project history or machine state. Everything you need for the initial assignment must be established from the repository and the owner-approved facts below.
@@ -7,7 +10,7 @@ You are receiving this project with **no assumed prior conversation, memory, rep
 - **Project:** Helena — a feature-rich, single-user AI desktop companion.
 - **Canonical repository:** https://github.com/joedanielmsn/Helena
 - **Git remote:** `https://github.com/joedanielmsn/Helena.git`
-- **Initial product:** Helena Desktop 1.0, CachyOS/Linux first. Helena OS is a separate future project and is explicitly out of scope.
+- **Initial product:** Helena Desktop 1.0, Windows 11 x64 first. Linux is a possible later port; the former CachyOS-based Helena OS direction is deferred.
 - **Your role:** engineering executor. Product planning and architecture decisions are already recorded in the repository. You are not being asked to invent a new architecture.
 - **Owner-reported target laptop:** ASUS TUF A15; Ryzen 7 170 (the exact CPU model string is uncertain and must be read from the machine); 16 GB RAM; NVIDIA RTX 3050 Laptop GPU with 4 GB VRAM. These are planning constraints, not verified machine facts. Capture exact hardware and software details in P0-02.
 - **No-spend rule:** no paid APIs, subscriptions, purchases, paid fallbacks, billing activation or chargeable actions without explicit owner approval. Unknown pricing is treated as potentially chargeable and blocked.
@@ -27,6 +30,8 @@ You are receiving this project with **no assumed prior conversation, memory, rep
 **Start condition:** Do not begin implementation until the owner explicitly authorises the build. Once authorised, start with P0 preflight. Planning and technology selection have already been completed in the Helena planning conversation.
 
 ## 1. Read first
+
+Read PLATFORM_WINDOWS.md completely before any platform setup or implementation.
 
 Read in full:
 - PROJECT_SPECIFICATION.md
@@ -204,3 +209,17 @@ The owner may pause a task and ask ChatGPT to help with design review, debugging
 - Treat suggestions from ChatGPT like any other external review: check them against the selected architecture, run tests and record accepted changes.
 - Keep one writer per shared file. Do not edit the same files concurrently with ChatGPT or another agent.
 - The owner remains the decision-maker for material changes.
+
+## Windows-first platform override — mandatory
+
+Before executing any task, read PLATFORM_WINDOWS.md completely. It supersedes every earlier Linux/CachyOS-first target statement and every Linux-specific setup, packaging, IPC, desktop-awareness, sandbox, audio, media, credential and service instruction in the older planning documents.
+
+- Target Windows 11 x64 first; use Rust MSVC, PowerShell 7 and native Windows paths.
+- Keep the selected Rust/Tokio core, Qt/QML shell, Godot renderer, Python workers, Protobuf/gRPC contracts and Rust-owned policy authority unless a documented Windows prototype proves a blocker.
+- Do not replace Qt with Tauri. Tauri was not selected by the repository's approved architecture.
+- Do not require WSL2, Docker, a Linux VM, CachyOS, pacman, systemd, XDG, PipeWire, AT-SPI, MPRIS, Bubblewrap, Landlock or seccomp.
+- Use Windows-native UI Automation, capture, audio, media, credentials, process and packaging adapters as specified in PLATFORM_WINDOWS.md.
+- Treat transport and sandbox items explicitly marked as prototype gates as unresolved; do not invent support or silently fall back to unsandboxed execution.
+- Preserve the zero-spend rule, privacy rules, user approvals, repository history and existing user changes.
+
+The first assignment remains repository/environment preflight. Inspect the actual Windows machine and repository, then report evidence and stop at the owner approval gate. Do not begin product implementation merely because this platform migration has been documented.

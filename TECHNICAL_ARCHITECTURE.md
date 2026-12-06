@@ -1,5 +1,8 @@
 # Helena Technical Architecture
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Status:** Selected implementation architecture for Helena Desktop 1.0. Qt/Godot/model/voice choices have explicit target-machine prototype or benchmark gates; these are validation tasks, not open-ended architecture planning. Hermes must not redesign the stack without reporting evidence and obtaining owner approval.
 
 ## Principles
@@ -659,3 +662,19 @@ World-clock calculations are local using the IANA timezone database; no location
 
 ## Local media controls
 Use the standard MPRIS 2.2 D-Bus interface for local player discovery, metadata and playback state. The 1.0 widget exposes only opt-in metadata and basic Play/Pause/Next/Previous/optional seek operations. It does not open arbitrary URIs, quit players, alter playlists or access media files. Each player has a separate capability grant. Keep metadata local; do not send track names or listening history to remote workers by default. Source: https://specifications.freedesktop.org/mpris/latest/
+
+## Windows 11 platform architecture override
+
+PLATFORM_WINDOWS.md is authoritative for all Windows-specific implementation choices. The logical architecture and selected cross-platform stack remain: Rust/Tokio trusted core, Python specialist workers, Qt 6/QML desktop shell, separate Godot renderer, Protobuf/gRPC backend contracts, Rust-owned policy gateway, Markdown/SQLite memory and replaceable AI providers.
+
+The platform adapters change:
+- Linux UDS is not the Windows backend transport. Validate named-pipe support across the exact Rust/Python gRPC stack; otherwise use authenticated loopback-only ephemeral TCP with a one-time secret delivered through a private inherited channel.
+- Qt local-socket UI transport must use Windows named-pipe semantics and restrictive ACLs.
+- Replace XDG portals/AT-SPI with separately permissioned Windows UI Automation and Windows Graphics Capture adapters.
+- Replace PipeWire assumptions with CPAL/WASAPI validation.
+- Replace MPRIS/D-Bus with Windows media-session APIs.
+- Replace Bubblewrap/Landlock/seccomp with Wasmtime plus validated Windows AppContainer/restricted-token/Job Object/ACL isolation profiles.
+- Replace Secret Service/KWallet with Windows Credential Manager/DPAPI-backed storage.
+- Replace PKGBUILD/systemd packaging and lifecycle with a Windows installer and user-controlled startup integration.
+
+Qt remains selected; do not switch to Tauri. Godot remains a separate renderer candidate and must pass Windows transparent-overlay, click-through, DPI and multi-monitor tests. No platform component is complete until its Windows acceptance evidence is recorded.

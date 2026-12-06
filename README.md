@@ -1,12 +1,16 @@
 # Helena
 
-Helena is a feature-rich, single-user AI desktop companion. The first release target is **Helena Desktop 1.0 on CachyOS/Linux**. Helena OS is a separate future project and is not part of Desktop 1.0.
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
+Helena is a feature-rich, single-user AI desktop companion. The first release target is **Helena Desktop 1.0 on Windows 11 x64**. Linux is a possible later port; the former CachyOS-based Helena OS direction is deferred.
 
 ## Start here
 
 This repository is the source of truth for requirements, architecture, decisions and implementation. A coding agent must assume it has no prior project context and read these documents before acting:
 
-1. [Hermes execution instructions](HERMES_INSTRUCTIONS.md)
+1. [Windows-first platform baseline](PLATFORM_WINDOWS.md)
+2. [Hermes execution instructions](HERMES_INSTRUCTIONS.md)
 2. [Project specification](PROJECT_SPECIFICATION.md)
 3. [Feature list](FEATURE_LIST.md)
 4. [Character bible](CHARACTER_BIBLE.md)
@@ -33,3 +37,7 @@ Planning and architecture are documented. **Product implementation must not begi
 - Public releases must use original or appropriately licensed creative assets and voices.
 
 See [HERMES_INSTRUCTIONS.md](HERMES_INSTRUCTIONS.md) for the complete executor contract.
+
+## Platform baseline
+
+Windows 11 x64 is the initial target for Helena Desktop 1.0. Read PLATFORM_WINDOWS.md for the authoritative Windows toolchain, architecture mappings, security model and acceptance gates. Linux is a possible later port, not a prerequisite. The previous CachyOS-based Helena OS direction is deferred.

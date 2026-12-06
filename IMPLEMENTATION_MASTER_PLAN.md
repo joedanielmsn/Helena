@@ -1,5 +1,8 @@
 # Helena Implementation Master Plan
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Status:** Execution-ready plan. Product and architecture planning is performed in the Helena planning conversation; Hermes is the implementation executor.  
 **Target:** Feature-rich Helena Desktop 1.0 on CachyOS/Linux. Helena OS is a later project.  
 **Start condition:** Hermes must not begin implementation until the owner explicitly authorises the build. Once authorised, Hermes starts with Phase 0 preflight and validation—not architecture planning.
@@ -310,3 +313,9 @@ For ambient sound events, benchmark a provenance-verified YAMNet ONNX model thro
 
 ## Original character and asset release rule
 Helena's broad astral aesthetic may be inspired by the supplied ARK Helena reference, but all public-release art, 3D models, textures, rigs, animation, written material and voice assets must be original or explicitly licensed for redistribution. Do not extract, trace, bundle or closely reproduce game assets, dialogue, music, logos or voice recordings; do not clone/closely imitate the original voice actor. P3-08 and P7-07 record asset provenance; P7-13 completes the public-release IP/brand review. Any unresolved rights issue blocks Stable 1.0.
+
+## Windows-first migration override
+
+The initial implementation target is Windows 11 x64. PLATFORM_WINDOWS.md defines the authoritative platform stack, native APIs, development environment, packaging, sandboxing, IPC and release gates. This override replaces Linux-first assumptions in earlier phases. The implementation sequence and feature scope remain intact.
+
+Phase 0 must now verify the Windows toolchain, Qt/Godot prototypes, Rust/Python IPC, Windows desktop integrations, sandbox feasibility, credentials and installer. No CachyOS/Arch package build is part of Desktop 1.0.

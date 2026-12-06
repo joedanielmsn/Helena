@@ -1,5 +1,8 @@
 # Helena Requirements Traceability Matrix
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 **Purpose:** Connect the approved product requirements to implementation tasks and release acceptance. This document prevents features from disappearing between the product specification, architecture and Hermes checklist.
 
 **Authority:** PROJECT_SPECIFICATION.md, FEATURE_LIST.md and CHARACTER_BIBLE.md remain the product source of truth. IMPLEMENTATION_MASTER_PLAN.md and IMPLEMENTATION_CHECKLIST.md define delivery. If a requirement is not represented below, add a traceability row and task before treating it as complete.
@@ -298,3 +301,7 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 | Capability | Decision/task mapping | Acceptance evidence |
 |---|---|---|
 | Cross-source search | P6-16, P4-10, P4-12, P5-05, P6-05, P6-08 | Permission-filtered results across authorised sources with provenance and source links |
+
+## Windows platform traceability
+
+The product requirement mappings remain valid; platform acceptance evidence for Desktop 1.0 must be produced on Windows 11 x64. Map former Linux deployment tasks to the Windows build, IPC, UIA/capture, WASAPI, camera, sandbox, credential, filesystem, media, installer and update gates in PLATFORM_WINDOWS.md. Do not mark a requirement verified using only CachyOS/Linux evidence.

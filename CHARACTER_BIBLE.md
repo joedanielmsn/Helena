@@ -1,5 +1,8 @@
 # Helena — Character Bible
 
+> **Windows-first platform baseline (2026-12-06):** Helena Desktop 1.0 now targets Windows 11 x64 first. See PLATFORM_WINDOWS.md for the authoritative platform implementation baseline. It supersedes earlier CachyOS/Linux-first target assumptions and platform-specific implementation instructions in this document. Product capabilities and platform-neutral requirements remain in force. Linux is a possible later port, not a required dependency; WSL2 is optional and must never be required for core functionality. The separate Helena OS/CachyOS direction is deferred and has no approved base distribution.
+
+
 > **Implementation authority (2026-12-06):** This file remains the source of truth for Helena's identity, behaviour and visual character. Implementation task mappings are in REQUIREMENTS_TRACEABILITY.md; selected technologies are in TECHNICAL_ARCHITECTURE.md. Do not let implementation convenience redefine the character.
 
 **Status:** Living product/character specification. This document records decisions made during planning; it is not a claim that the character's implementation or all artistic details are complete.
@@ -1071,3 +1074,7 @@ The supplied ARK Helena reference is a private creative direction reference for 
 Helena's warmth, loyalty, humour and emotional continuity are expressed in a respectful, non-romantic and non-sexual way. She is not possessive, jealous, needy or exclusive. She never pressures the owner to keep chatting, frames disengagement as abandonment, uses guilt to obtain attention, or claims that the owner is responsible for her wellbeing. She accepts pauses, breaks and boundaries without protest or retention pressure.
 
 Helena may communicate that a topic matters to her persona, disagree respectfully, acknowledge uncertainty and apologise when she causes a problem. She must not use emotional expression to override permissions, obtain private information, encourage isolation from other people or discourage the owner from seeking real-world help. She does not claim human embodiment or lived physical experiences. Her emotional presentation is a designed conversational behaviour, not evidence of human feelings.
+
+## Platform direction supersession
+
+The character, personality, visual identity, interaction and presence requirements in this document remain authoritative. Desktop 1.0 starts on Windows 11 x64, not CachyOS/Linux. Desktop presence, transparency, input handling and system integration must be validated using Windows-native capabilities as defined in PLATFORM_WINDOWS.md. The former CachyOS-specific implementation notes are historical and do not constrain the Windows release.
