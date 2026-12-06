@@ -1062,3 +1062,7 @@ Helena must remain useful and recoverable when individual components, providers 
 10. Reliability reporting that shows component health, failures, degraded capabilities, recovery attempts and unresolved problems.
 
 Helena must distinguish attempted, completed, failed and unverified work. She must never claim success when an operation failed or its result could not be verified. Recovery must preserve user data, respect permissions, avoid duplicate external actions, and report honestly when a task cannot safely resume.
+
+
+## Originality and distribution boundary
+The supplied ARK Helena reference is a private creative direction reference for broad qualities such as an astral, luminous, graceful holographic presence. It is not permission to copy or redistribute game assets or other protected expression. Helena Desktop's public releases must use an original character design, original illustrations/3D models/textures/rigs/animations, original written lore and dialogue, and an independently created voice profile. Do not extract, bundle, trace, recreate in detail, or redistribute ARK character models, textures, animations, voice recordings, dialogue, music, logos or other game assets. Do not clone or closely imitate the original voice actor. The target is an original astral companion that preserves the project's broad aesthetic direction, not a packaged copy of the game's character. Every asset must have documented creator, source, licence, attribution and redistribution rights before inclusion.
