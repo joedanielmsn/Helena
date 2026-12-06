@@ -23,6 +23,14 @@
 - Planned Windows distribution through a conventional `.exe` installer that automates required setup.
 - Architecture should allow deeper integration with a future Helena OS.
 
+## 2. Desktop application
+- The desktop app includes a built-in Personal Projects Dashboard; it is not a separate website or required external service.
+- The dashboard shows Helena's active projects, ambitions, research, learning, plans, prototypes, completed work, priorities, progress, milestones, blockers, and next steps.
+- It clearly identifies work awaiting user input or approval and explains what approval would allow.
+- Users can inspect project details and activity, pause/resume work, and cancel projects; controls must stop the associated background work reliably.
+- Project status must distinguish proposed, in progress, tested, completed, and approval pending; unverified outcomes must never be presented as complete.
+- The dashboard provides useful transparency into background activity and resource use while respecting privacy and avoiding unnecessary exposure of sensitive information.
+
 ## 3. 3D character and persistent desktop presence
 - Real-time 3D character with visible depth; not a static flat image.
 - Helena's chosen visual identity is her luminous, astral/Ascended-style form inspired by the supplied ARK Helena reference—not the robotic HLNA form.
