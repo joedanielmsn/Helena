@@ -48,7 +48,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-040 | Playwright Python dedicated Chromium; Tokio process + Bubblewrap/cap-std | Selected direction; profile validation pending |
 | D-041 | XDG Camera portal + PipeWire; MediaPipe Tasks for local pose/hand/face landmarks | Selected direction; target validation pending |
 | D-042 | YAMNet ONNX + ONNX Runtime CPU for opt-in ambient sound classification | Selected direction; model/provenance validation pending |
-| D-043 | Dated provider eligibility/data-use manifests; fail-closed age, audience, region, pricing and privacy policy | Confirmed; compliant provider allowlist pending review |
+| D-043 | Dated provider eligibility/data-use manifests; fail-closed age, audience, region, pricing and privacy policy | Confirmed; compliant provider allowlist pending review |\n| D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -363,3 +363,32 @@ Research checked 2026-12-06:
 Accordingly, Gemini API, Groq Cloud and OpenRouter are not approved for the current project configuration. Keep their adapters disabled; do not configure credentials or route requests to them. An adult account/API key is not a workaround for an application-audience restriction. Do not automate account creation, misstate age, bypass access controls or use proxies to evade provider restrictions. Reconsider only after a fresh terms review establishes compatibility. No paid fallback, automatic billing activation, auto-recharge or over-quota charge is permitted.
 
 Private memory, credentials, files, account content and sensor data remain local-only by default. External context requires minimisation, explicit disclosure permission and provider-specific data-use compatibility. A provider that may use unpaid prompts for product improvement or human review must not receive sensitive, confidential or personal data.
+
+
+## FreeLLMAPI integration evaluation — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-044 | Evaluate FreeLLMAPI as an optional local routing backend behind Helena's Rust Model Gateway | Candidate only; no production dependency or provider route approved yet |
+
+### D-044 evidence and assessment
+The upstream project is MIT-licensed and self-hosted. Its current README reports approximately 87 providers, 1,313 provider/model endpoints and 10.1 billion tokens/month of aggregate listed free-tier capacity. That is the sum of catalogue-listed provider capacities, not a per-user guarantee or quota. Actual access depends on eligible provider keys/keyless routes and each provider's changing limits. The router exposes an OpenAI-compatible API and supports routing, fallback chains, per-key rate tracking, streaming and tool calls.
+
+The project explicitly describes itself as intended for personal experimentation rather than a production SLA. Its documentation warns that quotas and availability change without notice, latency varies, and effective model quality can fall as stronger models exhaust daily caps. Free catalogue updates lag the live feed by 30 days; paid Premium access is excluded by Helena's zero-spend policy. Its privacy policy says prompts/completions are sent to configured upstream providers, not to FreeLLMAPI's own servers. Its router stores provider keys encrypted in a separate SQLite database, creating a credential-store duplication that needs review.
+
+Sources checked 2026-12-06:
+- Official repository and README: https://github.com/tashfeenahmed/freellmapi
+- Official privacy policy: https://freellmapi.co/privacy
+- Official Premium terms/pricing (paid live catalogue excluded): https://freellmapi.co/terms
+- Architecture and limitations overview: https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/architecture/00-high-level-index.md
+
+### Required conditions before selection
+1. Rust Model Gateway remains the sole authority for provider eligibility, privacy, routing and zero-spend.
+2. Every actual upstream provider/model must be approved using current first-party terms; aggregator metadata or third-party ToS summaries are not sufficient.
+3. Provider/model pinning and fallback chains must be constrained so no unapproved provider receives data. Every fallback is re-authorised before dispatch.
+4. Local service binds to loopback only; dashboard/API/MCP/admin surfaces are not exposed to LAN or internet.
+5. Audit upstream code, pinned release/commit, MIT licence, dependencies, security, update-signature verification, authentication, CSRF/origin protections and local port ownership.
+6. Review duplicate credential storage; confirm key encryption, key derivation, backup and deletion behaviour.
+7. No paid Premium feed, paid endpoints, paid fallback, auto-recharge or over-quota charges.
+8. Benchmark against native Rust provider adapters. If provider identity cannot be controlled before dispatch, FreeLLMAPI cannot be used as a runtime backend.
+
+Until all conditions pass, FreeLLMAPI remains an optional research/prototype candidate, not a production dependency.
