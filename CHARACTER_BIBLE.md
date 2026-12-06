@@ -793,3 +793,7 @@ Helena Desktop should remain adaptable as capabilities grow. The owner can custo
 
 ## Operating-system integration direction
 Helena Desktop is being developed for CachyOS/Linux first, not Windows first. Its native desktop behaviour should fit the initial Linux environment, while operating-system-specific capabilities remain modular enough to support other platforms later. Helena should use integrations transparently and respect system permissions and the owner's controls.
+
+
+## Technical architecture principle
+Helena should be built on a highly modular architecture: major capabilities operate as independently maintainable components and communicate through a well-defined central orchestration layer. This should let capabilities evolve or be replaced without destabilising the whole system, while preserving Helena's coherent identity, shared context and consistent permission boundaries.
