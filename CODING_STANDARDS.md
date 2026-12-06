@@ -325,3 +325,7 @@ PERMISSION_CATALOG.md is authoritative for capability names, risk levels, defaul
 
 ## Data retention and deletion
 DATA_RETENTION_POLICY.md is authoritative for default retention, storage location, raw sensor handling, backups and deletion propagation. Do not persist raw audio/video/screen frames by default. Separate conversation history from long-term memory. Sensitive memory requires explicit permission. Canonical-record deletion must invalidate SQLite/FTS/embeddings/caches and report copies that remain in backups or external services.
+
+
+## Licensing and contribution requirements
+LICENSING_POLICY.md is authoritative for code, documentation, dependency, model, voice, dataset, plugin and creative-asset licensing. Use SPDX identifiers, preserve upstream notices, pin dependencies and block unknown/incompatible provenance. Do not relicense user data or third-party model assets under Helena's code licence. Contributions require a rights/provenance declaration but no copyright assignment or CLA.
