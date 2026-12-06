@@ -11,7 +11,7 @@ Read and follow these files in order:
 2. FEATURE_LIST.md — full feature inventory and intended 1.0 baseline.
 3. CHARACTER_BIBLE.md — Helena's identity, behaviour and visual direction.
 4. TECHNICAL_ARCHITECTURE.md — selected stack, component boundaries and validation gates.
-5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-051 and their status.
+5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-052 and their status.
 6. REQUIREMENTS_TRACEABILITY.md — feature-to-task mapping and release coverage.
 7. THREAT_MODEL.md — security/privacy assets, trust boundaries, threat scenarios and required controls.
 8. PERMISSION_CATALOG.md — exact capabilities, scopes, risk levels, defaults and confirmation rules.
