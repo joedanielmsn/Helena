@@ -574,3 +574,17 @@ Helena Desktop should support these presence and notification modes:
 - **Custom positioning:** Allow users to choose and adjust Helena's position, including across multiple monitors.
 
 Transitions between presence modes should be smooth and preserve conversational/task context. Helena may adapt her position and presentation to avoid covering important content, while respecting user placement preferences. Notifications should be prioritised, concise, configurable and non-intrusive. Presence and notification features must not imply observation or sensor access that has not been authorised.
+
+## Personalisation and interface customisation
+
+Helena Desktop should provide extensive user-facing personalisation:
+- Customisable interface themes, colours and backgrounds, while preserving Helena's defining astral identity.
+- Controls for hologram size, brightness, glow and visual effects.
+- Configurable animations and notification presentation.
+- Multiple saved interface layouts and activity-specific preferences.
+- Customisable keyboard shortcuts and interaction preferences.
+- Voice controls, including volume, speaking speed and available voice options.
+- Different settings and layouts for different activities and contexts.
+- Helena may identify usability improvements and suggest interface changes based on observed usage where authorised.
+
+Helena may independently propose and make low-risk, reversible organisational improvements within her own interface, but must respect the user's explicit settings, preferences and chosen layouts. User-controlled preferences take precedence. Changes that affect privacy, security, permissions, accessibility or important system behaviour require the appropriate explicit approval. Provide clear ways to preview, undo and restore prior configurations.
