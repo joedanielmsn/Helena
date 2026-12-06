@@ -57,6 +57,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-049 | sherpa-onnx audio stack; Kokoro multilingual TTS primary benchmark, English Kokoro comparison, Matcha alternative; voice assets individually licensed | Selected direction; pronunciation/voice and target tests pending |
 | D-050 | SQLx-executed SQLite VACUUM INTO snapshots; age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto validation pending |
 | D-051 | Original Helena character/voice/creative assets with complete provenance; no redistributed game assets or voice cloning | Confirmed release policy; final brand/IP review pending |
+| D-052 | TypeScript UI plugins run as isolated Node.js 26 LTS workers; WASM components remain a separate portable plugin runtime | Selected direction; worker/sandbox/UI conformance pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -401,3 +402,19 @@ Research references:
 
 ### D-051 rationale and boundaries
 The ARK Helena reference is a broad private creative direction reference, not a licence to reproduce or redistribute protected game expression. Keep the broad astral/holographic aesthetic, but create an original character design, 3D model, textures, rig, animation, writing and synthetic voice. Do not extract, trace, bundle or closely recreate ARK game assets, dialogue, music, logos or voice recordings; do not clone or closely imitate the original voice actor. Every asset must have documented creator, source, version/hash, licence, attribution and redistribution rights. Unknown or incompatible rights block inclusion in Stable releases. Conduct a project-name/brand and character/IP review before public 1.0.
+
+
+## D-052 — TypeScript UI plugin runtime
+| ID | Decision | Status |
+|---|---|---|
+| D-052 | TypeScript UI plugins run as isolated Node.js 26 LTS workers; WASM components remain a separate portable plugin runtime | Selected direction; worker/sandbox/UI conformance pending |
+
+### D-052 rationale and boundaries
+Research found that AssemblyScript is a TypeScript-like subset and does not compile all ordinary TypeScript. Javy's current documentation states that its output is a core WebAssembly module, not a WebAssembly Component Model component. Do not promise that arbitrary TypeScript can compile directly to Helena's WASM component plugin ABI.
+
+Use TypeScript -> JavaScript in the SDK build pipeline and execute it in a separate Node.js 26 LTS worker under Bubblewrap. The worker communicates over bounded JSON-RPC 2.0 on stdio and returns a validated declarative UI tree plus typed action requests. It has no home/session-bus/display/keyring access, no network, no inbound listener and no direct QML/Qt API. Rust remains the permission authority; the QML host renders only an allowlisted component vocabulary. Node runtime permissions are defence in depth, not a sandbox boundary. Node 26 is current LTS as of 2026-12-06; pin a reviewed patch and load this runtime only when a TypeScript plugin is enabled.
+
+Sources:
+- AssemblyScript limitations: https://www.assemblyscript.org/concepts.html
+- Javy output format: https://bytecodealliance.github.io/javy/using/exports/
+- Node.js releases: https://nodejs.org/en/about/previous-releases
