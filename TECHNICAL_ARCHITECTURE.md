@@ -297,3 +297,27 @@ Research references:
 - Qwen3.5 2B model card and intended use: https://huggingface.co/Qwen/Qwen3.5-2B
 
 **Status:** Granite 4.2 3B Q4_K_M is the primary benchmark candidate; Qwen3.5 2B is a comparison candidate. Production model selection is pending target-hardware and Helena-specific quality evaluation.
+## Initial speech model profiles — benchmark shortlist
+The speech runtime remains sherpa-onnx; this section selects initial model candidates, not a universal language promise.
+
+**Streaming ASR primary candidate:** `csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26`, INT8 ONNX encoder/decoder/joiner. It is an English-only streaming transducer trained on LibriSpeech and supports microphone recognition. Because its training domain is read English speech, test conversational speech, varied accents, room noise and microphone quality; do not assume equal accuracy for every speaker. Keep partial transcripts revisable until endpoint/finalisation.
+
+**Multilingual ASR fallback:** sherpa-onnx Whisper multilingual, beginning with a tiny/base-size model selected by benchmark. Whisper integration is non-streaming, so run it on bounded completed utterances or as an explicit multilingual mode rather than pretending it has the same streaming latency. Model identifiers ending in `.en` are English-only; select a multilingual checkpoint for fallback.
+
+**VAD:** Silero VAD through sherpa-onnx, initially INT8 where supported. VAD runs locally, uses bounded ring buffers and only segments speech; it does not itself grant permission to record or retain audio.
+
+**TTS primary candidate:** Kokoro 82M English v0.19 through sherpa-onnx, with one user-selected speaker ID saved in the voice profile. It has multiple speakers and Apache-2.0 model weights/voicepacks. The model's eSpeak NG phonemisation dependency has separate GPLv3 licensing; audit the exact sherpa model archive and its bundled `espeak-ng-data`, include correct notices, and prefer a verified system dependency/separate data package if supported by the pinned sherpa version. Do not mislabel the entire archive as Apache-2.0 without auditing all contents.
+
+**TTS fallback candidate:** Matcha English LJSpeech through sherpa-onnx for lower-resource operation; benchmark quality and latency against Kokoro. It has a smaller model footprint but a limited speaker choice. The voice remains user-selectable; do not hardcode a gender or personality stereotype. Do not clone a real person's voice.
+
+**Audio pipeline:** Rust owns microphone permission, visible recording state, device selection, audio buffering, VAD gating, ASR lifecycle, barge-in, playback cancellation, TTS queue and shutdown. Keep raw audio in short-lived bounded buffers; no raw-audio retention by default. Voice activity or speaker recognition never grants identity certainty; speaker identification remains off unless explicitly enabled with informed consent.
+
+Research references:
+- sherpa-onnx streaming Zipformer English and LibriSpeech domain: https://k2-fsa.github.io/sherpa/onnx/pretrained_models/online-transducer/zipformer-transducer-models.html
+- sherpa-onnx Whisper multilingual/non-streaming support: https://k2-fsa.github.io/sherpa/onnx/pretrained_models/whisper/index.html
+- Silero VAD models: https://k2-fsa.github.io/sherpa/onnx/vad/silero-vad.html
+- Kokoro sherpa-onnx model variants and speaker IDs: https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html
+- Kokoro model licence and eSpeak NG dependency: https://huggingface.co/hexgrad/Kokoro-82M
+- Matcha sherpa-onnx model catalogue: https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/matcha.html
+
+**Status:** Zipformer INT8 + Whisper multilingual fallback, Silero VAD, Kokoro English TTS + Matcha fallback are the 1.0 benchmark shortlist. Exact default voice and model pack are selected after quality, accent, language, latency, licensing and resource tests.
