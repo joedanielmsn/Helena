@@ -22,7 +22,7 @@
 | §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16, D-051 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
 | §4 Listening and interaction | P0-07, P4-15..P4-19, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
 | §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-23, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
-| §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
+| §6 AI model and runtime | AGENT_ORCHESTRATION_SPEC.md; P0-06, P2-14, P4-01..P4-08, P4-20..P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
 | §7 Privacy, memory and local-first operation | DATA_RETENTION_POLICY.md; P2-03, P2-09, P2-13, P2-15, P2-17, P4-09..P4-14, P5-10, P5-14..P5-17, P7-04, P7-12 | Permission, retention, deletion, external-disclosure, export, backup and restore evidence |
 | §8 Operating-system direction | Helena OS is post-1.0; Desktop OS integration: P5-08, P7-06 | Desktop uses standard integration and remains independently installable; no OS respin before separate approval |
 | §9 Engineering principles | P1-01..P1-12, P2-01..P2-17, P7-01..P7-13 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
