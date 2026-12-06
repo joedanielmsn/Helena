@@ -251,3 +251,10 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Diagnostic export is opt-in and sanitised; no external telemetry by default.
 - Run cargo-deny and pip-audit in CI; pin lockfiles and use frozen installs.
 - Treat dependency scanners as known-issue detectors, not proof of package trustworthiness.
+## Python worker standards
+- Pin CPython 3.14 GIL-enabled and commit uv.lock.
+- Use asyncio/grpc.aio for internal service concurrency; never block the event loop with CPU-heavy work.
+- Validate worker/model payloads with Pydantic 2.x while keeping Protobuf as the cross-language contract.
+- Do not create parallel FastAPI endpoints for internal gRPC services.
+- Keep worker processes few, supervised and fault-isolated; bound CPU/process pools.
+- Python workers must call remote models through the Rust Model Gateway and cannot store general provider credentials.
