@@ -306,3 +306,7 @@ Helena should proactively identify potentially valuable information from permitt
 ## Preferred memory interface and architecture direction (provisional)
 
 Obsidian is the preferred human-facing interface for exploring, editing, linking, and organising Helena's long-term memories. This is a preferred direction rather than a locked implementation decision. The underlying memory engine should remain independent of Obsidian so Helena can capture, classify, retrieve, and maintain memories even when Obsidian is closed or unavailable. A promising design is a local-first Markdown vault as the human-readable canonical record, with rebuildable local indexes for fast full-text and semantic retrieval, relationships, and recency-aware search. Derived indexes must never become the only copy of a memory. The design should preserve portability, transparency, backups, privacy controls, and the ability to change interfaces later.
+
+## Memory retention and review behaviour
+
+Helena should use a hybrid memory-retention approach. Clearly useful, ordinary, low-sensitivity memories may be saved automatically, with the user able to inspect, correct, and delete them. Uncertain candidate memories should be placed in a review inbox or otherwise surfaced for confirmation rather than silently promoted to permanent memory. Potentially sensitive information requires explicit permission before retention. Helena should be transparent about what she has retained and why, avoid saving trivial or fleeting details as permanent memories, and support correction of mistaken inferences.
