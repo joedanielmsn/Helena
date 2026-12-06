@@ -69,7 +69,9 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Audio devices | CPAL 0.18.x; PipeWire preferred on Linux |
 | Resource monitoring | sysinfo + optional NVML backend |
 | Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
-| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |\n| Weather/world clock | Local IANA timezone database; optional Open-Meteo non-commercial adapter, manual city only, CC BY attribution |\n| Media controls | MPRIS 2.2 over session D-Bus, per-player capability grants |
+| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |
+| Weather/world clock | Local IANA timezone database; optional Open-Meteo non-commercial adapter, manual city only, CC BY attribution |
+| Media controls | MPRIS 2.2 over session D-Bus, per-player capability grants |
 | Browser | Playwright Python + dedicated Chromium profile |
 | Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
 | TypeScript UI plugins | Optional Node.js 26 LTS worker, Bubblewrap-isolated, stdio JSON-RPC and declarative UI tree |
