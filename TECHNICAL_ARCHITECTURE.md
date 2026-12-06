@@ -64,11 +64,11 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Local coordinator model | Granite 4.2 3B Q4_K_M primary benchmark candidate; Qwen3.5 2B comparison |
 | Memory | Markdown canonical records; SQLx/SQLite FTS5; fastembed-rs + multilingual-e5-small |
 | Durable tasks | Apalis SQLite + SQLx |
-| Voice | sherpa-onnx; Zipformer/Whisper ASR shortlist; Kokoro/Matcha TTS shortlist |
+| Voice | sherpa-onnx; Zipformer/Whisper ASR; Kokoro/Matcha TTS; Silero VAD; CPAL audio I/O |
 | Audio devices | CPAL 0.18.x; PipeWire preferred on Linux |
 | Resource monitoring | sysinfo + optional NVML backend |
-| Desktop awareness | XDG portals + PipeWire/EIS; AT-SPI; cap-std |
-| Browser | Playwright Python + dedicated Chromium profile |
+| Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
+| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |\n| Browser | Playwright Python + dedicated Chromium profile |
 | Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
 | Credentials | Secret Service via Rust keyring abstraction |
 | Encrypted backups | age-format archives, implementation subject to maturity review |
