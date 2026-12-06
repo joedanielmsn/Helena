@@ -55,10 +55,10 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-003 | Qt desktop shell | D-032 selected direction; Qt/GTK4 target prototype pending |
 | ADR-004 | Holographic renderer | D-022 selected direction; Godot target prototype pending |
 | ADR-005 | Local inference and coordinator model | D-019 selected; D-028 model benchmark pending |
-| ADR-006 | Speech and audio | D-021, D-029, D-031 selected; model/voice and target tests pending |
+| ADR-006 | Speech and audio | D-021, D-029, D-031, D-042 selected; model/voice and target tests pending |
 | ADR-007 | Memory and Obsidian integration | D-020, D-030 selected; retrieval evaluation pending; Obsidian optional |
 | ADR-008 | IPC and schema governance | D-017, D-036 selected |
-| ADR-009 | Tool/plugin security and desktop control | D-023, D-033, D-039, D-040 selected; sandbox/portal tests pending |
+| ADR-009 | Tool/plugin security and desktop control | D-023, D-033, D-039, D-040, D-041 selected; sandbox/portal tests pending |
 | ADR-010 | Packaging, updates and rollback | D-024 selected direction; PKGBUILD validation pending |
 | ADR-011 | CI, dependency security and release integrity | D-024, D-036, D-037 selected; CI implementation pending |
 | ADR-012 | Credential storage and encrypted backups | D-026 selected direction; KWallet/restore validation pending |
