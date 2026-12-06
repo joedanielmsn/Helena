@@ -181,3 +181,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Never log secrets, auth headers, private memory payloads or decrypted backup contents.
 - Use age-format encryption for backups containing private data; store recovery keys/passphrases separately and test restoration.
 - Do not implement cryptographic primitives or key derivation manually; use vetted, maintained implementations and reviewed parameters.
+## AI provider and zero-spend requirements
+- All remote model calls pass through the Rust-owned Model Gateway.
+- Python workers cannot independently route to providers or persist general provider credentials.
+- Default-deny remote calls; allow only explicitly reviewed providers/models whose cost is verified as zero for the intended use.
+- Unknown/ambiguous pricing, changed terms, missing usage data, quota exhaustion or policy failure must block before network transmission.
+- Enforce local request/token/concurrency quotas; do not trust provider-reported costs as the sole spend control.
+- No model, agent, tool or plugin may change spending policy or approve chargeable use.
+- Apply privacy filtering and provider eligibility/age terms before external disclosure.
+- Use strict TLS validation, bounded responses, timeouts, cancellation and redirect restrictions for provider HTTP.
