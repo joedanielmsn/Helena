@@ -265,10 +265,10 @@ Use CPAL as the cross-platform audio input/output abstraction. On CachyOS enable
 ## Qt desktop shell implementation direction — 2026-12-06
 | ID | Decision | Status |
 |---|---|---|
-| D-032 | Qt 6.12.x prototype with thin C++17 host, Qt Quick/QML, Quick Controls, Quick Layouts and QLocalSocket JSON-RPC bridge | Selected direction; target-machine prototype pending |
+| D-032 | Qt 6.12.x with thin C++17 host, Qt Quick/QML main UI, Qt Widgets QSystemTrayIcon/QMenu only, Quick Controls/Layouts and QLocalSocket JSON-RPC | Selected direction; target-machine prototype pending |
 
 ### D-032 rationale and boundaries
-Use Qt 6.12.x for the prototype. Keep C++17 limited to bootstrap, native desktop/window integration and the local IPC bridge. QML owns presentation and ephemeral view state only. Initial modules: Core, Gui, Qml, Quick, QuickControls2, QuickLayouts and Network. Use CMake and qt_add_qml_module. Avoid Qt Quick 3D (Godot is the renderer), Qt GRPC/HTTP Server/QML Compiler/Lottie/Timeline and unnecessary modules. QML talks only to a narrow typed C++ facade; QLocalSocket carries JSON-RPC 2.0 to Rust. Rust remains the sole permission/state authority.
+Use Qt 6.12.x for the prototype. Keep C++17 limited to bootstrap, native desktop/window integration and the local IPC bridge. QML owns presentation and ephemeral view state only. Initial modules: Core, Gui, Qml, Quick, QuickControls2, QuickLayouts, Network and Widgets. Qt Widgets is used only for the stable C++ QSystemTrayIcon/QMenu integration; the product UI remains QML. Use QApplication for the Qt host. Use CMake and qt_add_qml_module. Avoid Qt Quick 3D (Godot is the renderer), Qt GRPC/HTTP Server/QML Compiler/Lottie/Timeline and unnecessary modules. QML talks only to a narrow typed C++ facade; QLocalSocket carries JSON-RPC 2.0 to Rust. Rust remains the sole permission/state authority.
 
 Prefer Qt modules under LGPLv3, but audit each exact module/version; some Qt modules are GPLv3-only or offer GPLv2 choices. Do not assume the entire Qt distribution shares one licence. Prototype transparent windows, focus/taskbar/workspaces, DPI/multi-monitor, GPU use, accessibility and IPC reconnect on CachyOS/NVIDIA; compare an alternative before final ADR acceptance.
 ## External tool interoperability decision — 2026-12-06
@@ -463,3 +463,21 @@ Research references:
 - Behaviour boundary: TTS style/prosody is controlled by Helena's presentation-state system. A speech model cannot change identity, personality, memory, permissions or tool policy. Microphone capture, recording indicators, retention and consent remain Rust-owned and independent from model selection.
 - Acceptance: Compare naturalness, intelligibility, latency, interruption, multilingual pronunciation, CPU/RAM use, sustained operation and voice consistency on the target laptop. No default voice asset is shipped until the exact pack passes provenance/licence review.
 - Sources: https://github.com/k2-fsa/sherpa-onnx ; https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/c-api/docs/tts.dox ; https://huggingface.co/hexgrad/Kokoro-82M ; https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md ; https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md
+
+
+## D-046 — SQLite backup snapshot strategy
+| ID | Decision | Status |
+|---|---|---|
+| D-046 | Use SQLx-executed SQLite `VACUUM INTO` snapshots initially; keep age-format encryption behind a reviewed adapter | Selected direction; crash/WAL/performance and crypto implementation validation pending |
+
+### D-046 rationale and boundaries
+SQLite documents `VACUUM INTO` as an alternative to the Online Backup API for producing a consistent snapshot of a live database. It produces a compact copy and purges deleted-content remnants, but an interrupted operation may leave an incomplete/corrupt destination. Use a unique temporary destination, never treat it as valid until the command completes, run integrity checks, fsync/atomically promote it, and discard incomplete files. Set an explicit durability policy. Benchmark against the Online Backup API if performance or concurrency is unacceptable.
+
+Keep SQLx as the sole SQLite driver unless measured evidence justifies a separate driver. Backup the memory/runtime databases, canonical Markdown and approved attachments using a manifest. Credentials/keyring secrets and browser profiles are excluded by default. Restore into staging, validate, preview and preserve rollback.
+
+The age file format remains the selected encryption direction from D-026, but the current Rust `age` crate documentation warns that pre-1.0 versions are beta. Do not select that crate for production without a security review; use a narrow crypto adapter and require interoperability, recovery and failure-mode tests before 1.0.
+
+Research references:
+- https://www.sqlite.org/backup.html
+- https://www.sqlite.org/lang_vacuum.html
+- https://docs.rs/age/latest/age/
