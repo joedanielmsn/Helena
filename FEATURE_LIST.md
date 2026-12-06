@@ -86,6 +86,9 @@
 - The user can defer, dismiss, and adjust the frequency and kinds of proactive updates.
 - She has temporal awareness: date/time, time of day, elapsed time, continuity between conversations, project timelines, routines, and appropriate reminders.
 - Background activity is prioritised and resource-aware; she must not manufacture busywork or degrade the user's active workload.
+- She may continue approved self-directed projects while the user is actively using the computer, not only during idle periods.
+- The user's active work always takes priority: background tasks must yield CPU, memory, network, and other resources as needed, avoid disruptive notifications or interface changes, and pause or scale back automatically if they affect responsiveness or focus.
+- She should prefer quiet, non-intrusive tasks during active sessions and save announcements or requests for input until a suitable moment, unless a decision is genuinely needed to proceed.
 - Core principles remain stable even as personality, interests, goals, and style evolve.
 
 ## 6. AI model and runtime
