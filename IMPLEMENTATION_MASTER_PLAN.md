@@ -47,7 +47,7 @@ Product requirements are not optional suggestions. Do not reduce the approved fe
 - Linux desktop awareness uses XDG ScreenCast/RemoteDesktop portals, PipeWire/EIS, AT-SPI and cap-std.
 - Browser automation uses Playwright Python with a dedicated Helena Chromium profile. Terminal execution uses explicit executable/argv through Tokio, Bubblewrap and cap-std.
 - Credentials use Secret Service through the Rust keyring abstraction. Backups containing private data use age-format encryption with recovery material kept separately.
-- CachyOS/Arch-compatible PKGBUILD is the primary 1.0 distribution. Updates are package-manager-led and require explicit user action.
+- A Windows installer is the primary 1.0 distribution. Updates are verified, user-visible and recoverable; Linux package formats are deferred.
 - Diagnostics use Rust tracing and Python structlog. CI uses cargo-deny, pip-audit, Buf checks, lockfile verification, tests, SBOM and release attestations.
 - Project code direction is GPL-3.0-or-later; project documentation CC BY-SA 4.0; all third-party models/assets/voices have independent licences and provenance.
 
