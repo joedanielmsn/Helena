@@ -9,8 +9,8 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 ## Confirmed decisions index
 | ID | Decision | Status |
 |---|---|---|
-| D-001 | Helena Desktop first; Helena OS later, CachyOS-based direction | Confirmed |
-| D-002 | CachyOS/Linux first target | Confirmed |
+| D-001 | Helena Desktop first; future OS exploration deferred, no base distribution selected | Superseded in part by D-055; Desktop-first remains |
+| D-002 | CachyOS/Linux first target | Superseded by D-055 for Desktop 1.0; historical Linux-port direction retained |
 | D-003 | Modular architecture and explicit versioned interfaces | Confirmed |
 | D-004 | One local central coordinator; online specialist models/agents | Confirmed |
 | D-005 | Hybrid local-first memory; Markdown canonical records, SQLite indexes; Obsidian optional | Selected direction |
@@ -31,15 +31,15 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-020 | Markdown canonical memory + SQLx/SQLite FTS5; no separate vector DB by default | Selected |
 | D-021 | sherpa-onnx local speech toolkit | Selected |
 | D-022 | Godot 4 separate-process holographic renderer | Selected direction; prototype pending |
-| D-023 | Wasmtime/WASM plus Bubblewrap/Landlock/seccomp layered isolation | Selected direction; kernel validation pending |
-| D-024 | CachyOS/Arch PKGBUILD; signed release provenance/attestations | Selected direction; packaging validation pending |
+| D-023 | Wasmtime/WASM plus Bubblewrap/Landlock/seccomp layered isolation | Wasmtime retained; Linux sandbox layers superseded for Windows Desktop 1.0 by D-055 |
+| D-024 | CachyOS/Arch PKGBUILD; signed release provenance/attestations | Superseded for Windows Desktop 1.0; retained only as a possible future Linux packaging direction |
 | D-025 | GPL-3.0-or-later source; CC BY-SA 4.0 docs; contributor copyright retained | Selected direction; full audit pending |
-| D-026 | Secret Service/keyring credentials; age-format encrypted backups | Selected direction; KWallet validation pending |
+| D-026 | Secret Service/keyring credentials; age-format encrypted backups | Linux keyring direction superseded for Windows Desktop 1.0; use Windows vault adapter per D-055 |
 | D-027 | Rust Model Gateway; fail-closed zero-spend policy | Selected |
 | D-028 | Granite 4.2 3B Q4_K_M primary benchmark; Qwen3.5 2B comparison | Shortlist; production model pending benchmark |
 | D-029 | Zipformer streaming ASR, multilingual Whisper fallback, Silero VAD; Kokoro multilingual TTS primary benchmark and Matcha alternative | Selected direction; exact voice/model licence and pronunciation tests pending |
 | D-030 | fastembed-rs + multilingual-e5-small embeddings | Selected direction; retrieval evaluation pending |
-| D-031 | CPAL 0.18.x audio I/O; PipeWire preferred on Linux | Selected direction; target validation pending |
+| D-031 | CPAL 0.18.x audio I/O; PipeWire preferred on Linux | CPAL retained; Windows WASAPI backend is the Desktop 1.0 target per D-055 |
 | D-032 | Qt 6.12.x + thin C++17 host + Qt Quick/QML; Qt Widgets only for QSystemTrayIcon/QMenu | Selected direction; target/GTK4 comparison pending |
 | D-033 | Official Rust rmcp MCP client for external tool servers | Selected |
 | D-034 | sysinfo + optional NVML; Rust-owned resource scheduler | Selected direction; target validation pending |
@@ -47,9 +47,9 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-036 | Buf schema governance; Tonic/Prost and grpcio-tools generation | Selected |
 | D-037 | tracing/structlog diagnostics; cargo-deny/pip-audit security checks | Selected |
 | D-038 | CPython 3.14 GIL-enabled + uv lockfile | Selected |
-| D-039 | XDG portals + PipeWire/EIS; AT-SPI; cap-std | Selected direction; CachyOS validation pending |
-| D-040 | Playwright Python dedicated Chromium; Tokio process + Bubblewrap/cap-std | Selected direction; profile validation pending |
-| D-041 | XDG Camera portal + PipeWire; MediaPipe Tasks for local pose/hand/face landmarks | Selected direction; target validation pending |
+| D-039 | XDG portals + PipeWire/EIS; AT-SPI; cap-std | Superseded for Windows Desktop 1.0; Windows UIA/capture adapters per D-055 |
+| D-040 | Playwright Python dedicated Chromium; Tokio process + Bubblewrap/cap-std | Playwright retained; Windows worker isolation replaces Linux sandbox layers for Desktop 1.0 |
+| D-041 | XDG Camera portal + PipeWire; MediaPipe Tasks for local pose/hand/face landmarks | Superseded for Windows Desktop 1.0; permissioned Windows capture adapter required |
 | D-042 | YAMNet ONNX + ONNX Runtime CPU for opt-in ambient sound classification | Selected direction; model/provenance validation pending |
 | D-043 | Dated provider eligibility/data-use manifests; fail-closed age, audience, region, pricing and privacy policy | Confirmed; compliant provider allowlist pending review |
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
