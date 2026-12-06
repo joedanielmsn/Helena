@@ -1089,3 +1089,20 @@ Help should be discoverable and understandable without requiring the owner to se
 - Allow tools to be discovered, developed, tested, versioned and added dynamically through controlled processes.
 - Maintain auditable execution records for important operations, including tool identity, task, permissions, outcome and relevant provenance.
 - Verify consequential results before reporting completion; do not claim success based only on a tool invocation.
+
+
+## Layered Core Application Architecture
+Adopt the following initial logical layers, with explicit interfaces and dependencies:
+1. **Core Runtime:** Application lifecycle, component loading, health and coordination foundations.
+2. **Intelligence Layer:** Primary local model, online model orchestration and reasoning workflows.
+3. **Memory Layer:** Memory engine, knowledge graph, retrieval and databases.
+4. **Agent Layer:** Delegation, collaboration, task coordination and agent lifecycle.
+5. **Tool Layer:** Tool registry, execution, permissions and capability management.
+6. **Interface Layer:** Holographic presence, desktop UI, voice and user interaction.
+7. **Integration Layer:** APIs, applications, browser and external services.
+8. **Security Layer:** Authentication, authorisation, auditing, policy enforcement and isolation.
+9. **Resource Manager:** CPU, GPU, memory, storage, network and workload scheduling.
+10. **Communication Bus:** Reliable, versioned communication between layers and components.
+- Keep these as logical boundaries rather than prematurely fixed deployment processes; validate the appropriate process/service split during implementation.
+- Define explicit interfaces, dependency direction and versioning to support independent testing, replacement and evolution.
+- Keep the interface replaceable independently of the intelligence and memory core, enabling future interfaces and Helena OS to reuse proven capabilities.
