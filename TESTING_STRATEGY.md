@@ -329,3 +329,11 @@ Use the reported 16 GB RAM / 4 GB VRAM laptop as the initial constraint, then re
 
 ## Agent orchestration conformance
 Use AGENT_ORCHESTRATION_SPEC.md as the authoritative worker/delegation contract. Test coordinator authority, typed task lifecycle, task-scoped context, data-class filtering, D-043 checks before network dispatch, zero-spend fallback, non-transitive grants, bounded parallelism, deadlines, cancellation, idempotency, evidence validation and failure recovery. Verify remote agents cannot invoke local tools, receive secrets, change memory/policy or widen permissions.
+
+
+## Weather and world-clock tests
+- Verify world-clock calculations use the local IANA timezone database and work fully offline.
+- Verify weather is disabled until the owner enables the widget and selects a city manually.
+- Verify no GPS/precise location permission is requested and no precise coordinates are persisted.
+- Test Open-Meteo rate limits, attribution, response validation, cache expiry, stale-data labels, provider outage and offline fallback.
+- Verify the adapter is disabled when non-commercial terms are incompatible or no longer current; no paid fallback or account creation.
