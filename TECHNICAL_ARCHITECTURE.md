@@ -54,3 +54,41 @@ Every 1.0 requirement maps to a component/contract; trust boundaries and permiss
 
 ## Language strategy — owner-approved direction
 A multi-language implementation is acceptable. The fact that AI coding agents will perform much of the implementation means we need not force a single language solely to simplify human coding, but language count must still be justified by clear component responsibilities. Each language boundary must have documented interfaces, schemas, build/test ownership and error semantics. Avoid gratuitous language proliferation and cross-language calls on hot paths. Rust, Python and TypeScript remain candidates for evaluation, not final selections; C/C++ should be limited to justified native/library/performance needs. Final stack requires research, prototypes and owner-approved ADRs.
+
+
+## Desktop framework research — 2026-12-06 (recommendation, not final decision)
+### Current recommendation
+Qt 6 with Qt Quick/QML is the leading candidate for the primary desktop shell. Keep the holographic renderer as a separate replaceable component (Godot remains a candidate). Do not lock the framework until a small CachyOS prototype passes the acceptance tests below.
+
+### Comparison
+- **Qt 6 / Qt Quick / QML:** Strong fit for custom, animated desktop interfaces; QML and C++ integration are first-class. Qt Quick provides visual components, animation, input, models/views and delayed instantiation. Licensing is module-specific: Qt Quick is available under LGPLv3 or GPLv2 terms, while modules including Qt Quick 3D, Qt Quick 3D Physics and Qt Quick Timeline are GPLv3-only in the current licensing documentation. Helena's intended copyleft licensing may be compatible, but the exact selected module/dependency inventory must be audited.
+- **Tauri 2:** Attractive Rust + web UI architecture and exposes transparent-window and always-on-top APIs. On Linux it uses WebKitGTK; Tauri documents NVIDIA/WebKitGTK graphics issues including blank windows, flicker and resize crashes on some configurations. Window effects such as blur are documented as unsupported on Linux. This is a material risk for the reported NVIDIA laptop and persistent hologram use; it is not proof Tauri cannot work.
+- **GTK 4:** Native Linux toolkit with Wayland backend support. GTK documents widget opacity and notes toplevel transparency depends on window-system capabilities; opacity is documented to work on Wayland. Strong Linux integration, but custom high-motion UI polish may require more bespoke work.
+- **Slint:** Declarative UI with Rust/C++/JavaScript/Python integration. GPLv3 and royalty-free desktop/mobile/web licensing options exist, with attribution requirements for the royalty-free option. Its documented window API includes always-on-top, but available evidence is insufficient to assume it meets Helena's complete transparent-window, input, multi-monitor and compositor requirements. Prototype before considering selection.
+
+### Why Qt currently leads
+Helena's main shell is a highly custom, animated, multi-section desktop application. Qt Quick/QML is a mature fit for that workload and avoids making the primary UI dependent on a browser engine. A Rust core can remain a separate authority and communicate through a documented local interface. This adds a language boundary, so the IPC/in-process design must be deliberately chosen and tested.
+
+### Required CachyOS prototype before ADR acceptance
+Build minimal equivalent prototypes for Qt Quick/QML and at least one alternative (Tauri or GTK; Slint can be a lightweight challenger). Test on the actual target desktop session/compositor and NVIDIA driver:
+1. Transparent floating window with correct alpha compositing and no opaque/white flash.
+2. Always-on-top and normal-window modes; focus, taskbar and workspace behaviour.
+3. Click-through/interactive-region switching, dragging and resizing.
+4. Multi-monitor placement, scaling/DPI, hot-plug and display changes.
+5. Smooth animation and GPU usage at idle and during activity.
+6. Keyboard navigation, screen-reader semantics and reduced-motion support.
+7. Startup, shutdown, crash recovery and memory footprint.
+8. Packaging and runtime dependencies on CachyOS.
+9. Licence/SBOM audit of exact modules and bundled assets.
+
+Record measured results, exact OS/desktop/compositor/driver versions, test code and screenshots/logs. Do not infer success from documentation alone.
+
+### Research sources
+- Qt Quick and QML: https://doc.qt.io/qt-6/qtquick-index.html and https://doc.qt.io/qt-6/qtqml-index.html
+- Qt licensing and third-party inventory: https://doc.qt.io/qt-6/licensing.html and https://doc.qt.io/qt-6/licenses-used-in-qt.html
+- Tauri Linux runtime and graphics issues: https://v3.tauri.app/develop/webview-runtime/ and https://tauri.app/develop/debug/linux-graphics/
+- Tauri window API: https://v2.tauri.app/reference/javascript/api/namespacewindow/
+- GTK Wayland and opacity: https://docs.gtk.org/gtk4/wayland.html and https://docs.gtk.org/gtk4/method.Widget.set_opacity.html
+- Slint window API and licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
+
+**Status:** Qt 6/QML recommended for prototyping; no framework selected or approved yet.
