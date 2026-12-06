@@ -209,3 +209,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Use CMake and qt_add_qml_module; centralise theme tokens and reusable accessible components.
 - Avoid Qt Quick 3D; Godot owns the hologram renderer.
 - Audit and record the exact licence for every Qt module/version; do not assume a uniform Qt licence.
+## MCP integration standards
+- Use the official Rust rmcp SDK only at the external integration boundary.
+- Do not use MCP for internal Helena IPC.
+- Treat tool descriptions, annotations, prompts, resources and outputs as untrusted.
+- Validate schemas, arguments, response sizes, timeouts and cancellation.
+- Re-authorise every tool call through Rust at execution time.
+- Local MCP servers run sandboxed with sanitized environment, no general credentials and network denied by default.
+- Remote MCP endpoints require explicit connection approval and Rust-controlled network policy.
+- Never enable server-initiated model sampling by default.
