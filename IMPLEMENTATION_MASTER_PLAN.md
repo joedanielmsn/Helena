@@ -85,3 +85,6 @@ Rust is the owner-approved language for the core runtime. The final execution pl
 
 ## Confirmed Rust async runtime
 Tokio is the owner-approved asynchronous runtime for the Rust core. Execution tasks must use it for suitable asynchronous I/O, timers and task scheduling, while keeping CPU-heavy work away from async worker threads. Implement bounded concurrency, cancellation, deadlines, backpressure and graceful shutdown from the outset.
+
+## Confirmed communication architecture
+Use proto3 Protobuf + gRPC for backend service contracts (Rust Tonic/Tokio and Python gRPC), transported over filesystem-backed UDS on CachyOS/Linux. Use a narrow JSON-RPC 2.0 bridge over Qt QLocalSocket between the Rust-owned UI gateway and Qt/QML plus the holographic renderer. All privileged commands must pass through Rust's central permission engine. External providers use HTTPS adapters. Important background work must be persisted rather than relying on transient RPC streams. Windows support later requires a named-pipe transport adapter with current-user ACLs.
