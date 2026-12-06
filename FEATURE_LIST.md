@@ -988,3 +988,19 @@ Help should be discoverable and understandable without requiring the owner to se
 - Provide selective exports and complete migration packages.
 - Handle credentials and sensitive information separately and securely; never include secrets in ordinary exports by default.
 - Verify imports and migrations, report omissions or incompatibilities, and preserve originals until the owner confirms success.
+
+
+## Extensibility and Customisation
+- Allow custom sections and pages within Helena Desktop.
+- Support custom dashboards and workspace layouts.
+- Allow users to create, import and manage custom widgets.
+- Support third-party extensions and plugins through a controlled extension system.
+- Provide custom commands, keyboard shortcuts and command-palette actions.
+- Support themes and visual components while preserving Helena's core astral identity.
+- Allow reusable automation workflows with clear permission scopes.
+- Support custom integrations and connectors for authorised services.
+- Track extension versions, dependencies and compatibility.
+- Provide an extension manager for inspection, permission review, testing, enabling, disabling and removal.
+- Allow Helena to design, prototype, test and document her own extensions in an isolated workspace.
+- Require review and appropriate owner approval before installing or activating self-created or third-party extensions.
+- Treat extensions as untrusted: enforce least privilege, sandboxing where feasible, provenance checks and security boundaries; extensions cannot override core principles or permissions.
