@@ -48,7 +48,8 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-040 | Playwright Python dedicated Chromium; Tokio process + Bubblewrap/cap-std | Selected direction; profile validation pending |
 | D-041 | XDG Camera portal + PipeWire; MediaPipe Tasks for local pose/hand/face landmarks | Selected direction; target validation pending |
 | D-042 | YAMNet ONNX + ONNX Runtime CPU for opt-in ambient sound classification | Selected direction; model/provenance validation pending |
-| D-043 | Dated provider eligibility/data-use manifests; fail-closed age, audience, region, pricing and privacy policy | Confirmed; compliant provider allowlist pending review |\n| D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
+| D-043 | Dated provider eligibility/data-use manifests; fail-closed age, audience, region, pricing and privacy policy | Confirmed; compliant provider allowlist pending review |
+| D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -67,7 +68,6 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | ADR-012 | Credential storage and encrypted backups | D-026 selected direction; KWallet/restore validation pending |
 | ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
 | ADR-014 | Account connector OAuth/OIDC architecture | D-045 selected; service-specific API/terms reviews pending |
-| ADR-013 | Remote model-provider eligibility, audience and privacy | D-027 and D-043 confirmed; compliant provider allowlist empty pending review |
 
 ## ADR template
 ### ADR-NNN: [Title]
