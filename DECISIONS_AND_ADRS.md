@@ -283,3 +283,12 @@ Run cargo-deny for Rust licences/advisories/bans/sources and pip-audit for Pytho
 
 ### D-038 rationale and boundaries
 Use CPython 3.14 GIL-enabled because published Linux x86-64 wheels are available for grpcio and sherpa-onnx, and Pydantic/uv support the baseline. Pin the patch version and lock dependencies with uv. Use asyncio/grpc.aio for internal workers and Pydantic 2.x for payload validation. Protobuf remains the cross-language contract. Do not add FastAPI for internal APIs already served by gRPC. Do not use free-threaded Python by default. Keep worker process count small and isolate native speech/ML workloads where appropriate. PydanticAI is optional experimental tooling only; it cannot own provider routing, permissions or spend policy.
+## Linux desktop awareness and control decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-039 | XDG ScreenCast + PipeWire for capture; RemoteDesktop + EIS for input; AT-SPI for semantic UI; cap-std for scoped filesystem | Selected direction; CachyOS validation pending |
+
+### D-039 rationale and boundaries
+Prefer standard desktop permission/accessibility systems. Screen capture uses XDG ScreenCast and PipeWire with a user-authorised session, visible indicator, selected sources, opt-in persistence and immediate revocation. Semantic UI access uses AT-SPI via Rust `atspi`; prefer accessible names/roles/actions over screenshots. Input uses XDG RemoteDesktop and EIS, with user authorisation; viewing and input control are separate capabilities. Clipboard is separately authorised.
+
+Use cap-std directory capabilities for scoped filesystem operations; no unrestricted paths for plugins or model-generated tool code. Validate symlink/path traversal and re-check access at execution time. Prefer XDG standards; a KDE/KWin adapter is allowed only behind a replaceable window-manager interface for operations not covered by standards. No hidden input injection or silent screen capture.
