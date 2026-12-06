@@ -383,3 +383,20 @@ Research references:
 - MCP security and trust principles: https://modelcontextprotocol.io/specification/2025-03-26/index
 
 **Status:** MCP client integration using official Rust SDK selected for 1.0; it does not replace the WASM/native sandbox, internal IPC or Rust permission engine.
+## Hardware telemetry and resource manager — selected implementation
+**General telemetry:** Use Rust `sysinfo` 0.40.x for CPU usage, memory, process, disk, network and component sensor information. Keep a long-lived `System` instance and refresh only required metrics at a bounded interval; do not repeatedly recreate it or poll at unnecessarily high frequency. Use optional component data and report unavailable sensors as unavailable, never fabricate values.
+
+**NVIDIA telemetry:** Use `nvml-wrapper` 0.13.x as an optional runtime-loaded NVIDIA backend for VRAM, utilisation, temperature, power and clock metrics. NVML ships with the NVIDIA driver; the CUDA toolkit is not required for monitoring. Use read-only telemetry methods only. If NVML is absent or the driver is unavailable, degrade gracefully and retain general CPU/RAM monitoring.
+
+**Future GPU backends:** Keep a vendor-neutral `GpuTelemetryProvider` interface. Add AMD SMI as an optional Linux adapter when AMD hardware is supported; basic device discovery can use DRM/sysfs. Do not add AMD dependencies to the initial NVIDIA-first build. Intel and Apple backends are future platform adapters. Thermal/battery metrics use available sysinfo components and OS interfaces such as Linux sysfs/UPower; missing sensor data is represented explicitly.
+
+**Resource scheduling:** Implement policy in Rust, not in monitoring libraries. Maintain priority lanes: (1) core/active conversation and permission checks, (2) owner foreground work, (3) active voice and hologram, (4) delegated/background tasks, (5) maintenance/indexing. Enforce bounded concurrency, memory/VRAM headroom, CPU budgets, queue limits, deadlines, cancellation and cooperative pause/resume. Start with one local model generation at a time. Pause or throttle background embedding, learning and agent work under memory/thermal/battery pressure. Unload idle model workers when required, with checkpoints and safe reload. Never sacrifice permission enforcement or data integrity to meet a performance target.
+
+**Telemetry privacy:** Collect only local operational metrics needed for scheduling and the dashboard. Do not transmit system inventory or process names externally by default. Avoid retaining detailed process histories unless the user explicitly enables diagnostics. The dashboard must distinguish measured, estimated and unavailable values.
+
+Research references:
+- sysinfo API and refresh/performance guidance: https://docs.rs/sysinfo/latest/sysinfo/
+- nvml-wrapper API and runtime loading: https://docs.rs/nvml-wrapper/latest/nvml_wrapper/
+- AMD SMI (future backend): https://rocmdocs.amd.com/projects/amdsmi/en/latest/
+
+**Status:** sysinfo + optional NVML selected for 1.0; exact thermal/battery source availability and telemetry overhead must be verified on CachyOS. Resource scheduling policy remains Rust-owned and is validated under load.
