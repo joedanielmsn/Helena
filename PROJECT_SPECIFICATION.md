@@ -1,5 +1,8 @@
 # Helena — Product and Engineering Specification
 
+
+> **Current authority note (2026-12-06):** This specification remains authoritative for product requirements and constraints. Its historical roadmap, open-decision list, coding-agent guidance and provisional stack research are superseded by IMPLEMENTATION_MASTER_PLAN.md, IMPLEMENTATION_CHECKLIST.md, HERMES_INSTRUCTIONS.md, TECHNICAL_ARCHITECTURE.md, DECISIONS_AND_ADRS.md and REQUIREMENTS_TRACEABILITY.md. Do not follow superseded instructions to ask Hermes to plan or select the stack.
+
 **Document status:** Foundational specification for a fresh implementation  
 **Product:** Helena  
 **Primary first deliverable:** Helena Desktop  
