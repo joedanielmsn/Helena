@@ -1224,3 +1224,20 @@ Helena's local inference and compute stack will support hardware-aware accelerat
 10. Performance profiling and representative benchmarks to select and validate suitable model/backend/configuration combinations.
 
 Hardware and backend selection must be evidence-led and tested on the actual target system. Support depends on specific GPU generations, drivers, kernel versions and backend maturity; no universal compatibility is assumed. The owner’s active work takes priority over Helena’s workloads. Avoid destabilising the system, and clearly report when acceleration is unavailable or a fallback is being used.
+
+
+## Local Model Management (Confirmed)
+
+Helena will include a dedicated local model management system:
+1. A model library/catalogue recording model identity, versions, formats, capabilities, context limits, hardware requirements, provenance and licence terms.
+2. Hardware-aware recommendations based on the detected system and intended workload.
+3. Owner-controlled manual model selection, replacement and configuration.
+4. Benchmarking of speed, memory use, reliability and task-specific performance on the actual hardware.
+5. Support for suitable quantisation levels and formats, with documented quality, memory and performance trade-offs.
+6. Model profiles for balanced, faster-response and resource-efficient operation, subject to hardware support.
+7. Hot-swapping or controlled model replacement where the inference backend supports it, without requiring a full Helena reinstall; preserve safe transition and recovery behaviour.
+8. Model and configuration version tracking, with rollback to a previously validated model where available.
+9. Integrity and provenance verification, including checksums/signatures where available, source tracking and licence/usage review.
+10. Storage management for model files, including size reporting, duplicate detection and identification of unused downloads. Deletion of models that may be important to the owner requires confirmation.
+
+Helena may independently research newer models, compare documented capabilities and licences, benchmark candidates in an isolated environment, and recommend upgrades. She must not silently change the active central coordinator model: activation or replacement of that model requires owner approval. Model weights and datasets have licences separate from inference software; verify redistribution and usage terms. No paid downloads, subscriptions or chargeable inference without explicit approval. Do not commit model weights or private model data to the public source repository.
