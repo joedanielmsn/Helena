@@ -88,3 +88,8 @@ Tokio is the owner-approved asynchronous runtime for the Rust core. Execution ta
 
 ## Confirmed communication architecture
 Use proto3 Protobuf + gRPC for backend service contracts (Rust Tonic/Tokio and Python gRPC), transported over filesystem-backed UDS on CachyOS/Linux. Use a narrow JSON-RPC 2.0 bridge over Qt QLocalSocket between the Rust-owned UI gateway and Qt/QML plus the holographic renderer. All privileged commands must pass through Rust's central permission engine. External providers use HTTPS adapters. Important background work must be persisted rather than relying on transient RPC streams. Windows support later requires a named-pipe transport adapter with current-user ACLs.
+
+## Confirmed Python and local inference foundations
+Python intelligence workers use CPython + asyncio + stable gRPC AsyncIO (grpc.aio), with Protobuf contracts shared with Rust. Rust remains the only central coordinator and policy authority. Use uv-managed isolated environments with pyproject.toml and committed uv.lock; do not install project dependencies into system Python. Keep blocking/CPU-heavy work out of asyncio event loops. Avoid general-purpose agent frameworks owning orchestration or permissions.
+
+The initial local inference runtime is a separately supervised llama.cpp llama-server process using GGUF models. Rust owns lifecycle, health checks, resource limits and provider-neutral model routing. Keep the server local-only; use configurable CPU/GPU layer offload and benchmark model size, quantisation, context and concurrency on target hardware before choosing defaults. Audit each model's licence independently.
