@@ -918,3 +918,20 @@ Helena's initial deployment target is CachyOS/Linux, using a native-first, modul
 10. Provide a reproducible, documented portable development setup for contributors, including build instructions, test tooling and dependency information.
 
 The runtime topology should be evidence-led rather than forcing every logical layer into a separate service. Prioritise reliability, debuggability, startup speed, resource efficiency, least privilege and recoverability. Platform-specific deployment details should remain modular to support future operating systems without compromising the initial CachyOS experience.
+
+
+## Hardware Acceleration and Resource Adaptation (Confirmed)
+
+Helena's local inference and compute stack will support hardware-aware acceleration:
+1. NVIDIA CUDA support for compatible GPUs and supported inference backends.
+2. AMD ROCm support for compatible AMD GPUs and supported backends.
+3. Vulkan acceleration as a cross-vendor option where the hardware, drivers and backend support it.
+4. CPU inference fallback so core local capabilities remain usable without a supported GPU.
+5. Automatic hardware and driver detection during installation and startup, with clear reporting of supported and unavailable acceleration paths.
+6. Dynamic resource allocation based on available CPU, RAM, VRAM, thermals, battery and competing user workloads.
+7. Model quantisation and other supported optimisation techniques to fit local models to available hardware, while communicating quality/performance trade-offs.
+8. GPU memory management, including capacity checks, workload limits, graceful fallback and prevention of avoidable VRAM exhaustion.
+9. Multiple replaceable inference backends rather than a hard dependency on one engine.
+10. Performance profiling and representative benchmarks to select and validate suitable model/backend/configuration combinations.
+
+Hardware and backend selection must be evidence-led and tested on the actual target system. Support depends on specific GPU generations, drivers, kernel versions and backend maturity; no universal compatibility is assumed. The owner’s active work takes priority over Helena’s workloads. Avoid destabilising the system, and clearly report when acceleration is unavailable or a fallback is being used.
