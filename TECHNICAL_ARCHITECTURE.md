@@ -210,3 +210,23 @@ Research references:
 - systemd service sandboxing and user-service limitations: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
 
 **Status:** Selected security architecture for 1.0. Exact Wasmtime component ABI, Bubblewrap profiles, Landlock/seccomp availability and CachyOS behaviour must be prototyped and tested before release.
+## CachyOS deployment and release integrity — selected 1.0 direction
+**Primary packaging:** Native Arch-compatible PKGBUILD for CachyOS/Linux. Use standard package filesystem locations, explicit runtime/build dependencies, source checksums and upstream signature verification where available. Build in a clean, reproducible environment; pin toolchains and dependencies; generate an SBOM; retain build logs and artifact hashes. Do not bundle model weights, datasets or voice assets into the base package; their size, update cadence and independent licences require separate model/asset management.
+
+**Release provenance:** Use GitHub Actions for CI and release builds. Generate GitHub artifact attestations for distributable binaries/packages and SBOMs, using Sigstore-backed provenance. Consumers and Helena's updater must verify the expected repository/workflow identity and artifact digest before accepting a release. Attestations establish provenance, not absence of vulnerabilities. Do not execute downloaded update payloads before verification.
+
+**Installation/update model:** Initial installation and system package changes require explicit user action through the package manager. Helena may check for updates and present version/changelog/integrity information, but must not silently invoke privileged package installation or alter protected OS files. Prefer package-manager-managed updates; a future updater may prepare a verified package and hand it to the package manager for user approval. Maintain rollback guidance and preserve user data/configuration across upgrades.
+
+**Startup/services:** Launch the desktop application through a freedesktop desktop entry/autostart integration controlled by the user. Use systemd user units for supervised background components where useful, scoped to the logged-in desktop session by default. Do not enable user lingering automatically; persistent post-logout services are not needed for the desktop companion. Core and workers shut down cleanly with the session and persist task checkpoints as required.
+
+**Distribution scope:** CachyOS/Arch-compatible native package is the supported 1.0 route. Keep the application architecture portable and document future Windows/macOS adapters, but do not promise untested platforms. Consider AppImage or Flatpak only after the native 1.0 is stable and desktop integration, Qt/Godot runtime, sandbox requirements and update semantics are validated.
+
+Research references:
+- Arch package guidelines: https://wiki.archlinux.org/title/Arch_package_guidelines
+- PKGBUILD format: https://man.archlinux.org/man/PKGBUILD.5.en.html
+- systemd user service lifecycle/lingering: https://www.freedesktop.org/software/systemd/man/latest/loginctl.html
+- GitHub artifact attestations: https://docs.github.com/en/actions/concepts/security/artifact-attestations
+- GitHub attestation generation and verification: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
+- AppImage desktop integration (future option): https://docs.appimage.org/reference/desktop-integration.html
+
+**Status:** Selected CachyOS/Arch-native packaging and user-session service model for 1.0. Final PKGBUILD, dependency closure, signatures/attestations, upgrade/rollback and clean-install/uninstall tests remain release gates.
