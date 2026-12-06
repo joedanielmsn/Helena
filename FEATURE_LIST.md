@@ -675,3 +675,16 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Never silently weaken security, expand permissions, disclose private data, or incur costs as part of diagnosis or recovery.
 - Changes to protected files, core security, permissions, system configuration, or important system/production components require explicit approval.
 - Communicate significant failures, uncertainty, unresolved issues, and recovery outcomes honestly.
+
+## Helena Desktop interface structure and extensibility
+
+The Helena Desktop interface should include all of the following initial sections:
+- **Home:** Helena's holographic presence, conversation, current activity and relevant updates.
+- **Memory:** Browse, search, inspect and manage Helena's memories.
+- **Projects:** Helena's independent projects, ambitions, progress, milestones, blockers and approval requests.
+- **Astral Studio:** Creative work, experiments, stories, designs and works in progress.
+- **Knowledge:** Research, discoveries, learning progress and the Personal Skill Library.
+- **Workspace:** Helena's independent workspace, files, terminal, browser, databases and development tools.
+- **Settings:** Appearance, permissions, integrations, privacy, security and system controls.
+
+The interface should be modular and extensible, allowing additional sections and features to be introduced as Helena's capabilities evolve. Sections should be reorganisable and customisable where appropriate, while maintaining a coherent, discoverable experience. Helena's astral holographic presence remains central to the desktop experience and should feel integrated into the interface rather than like an avatar attached to a conventional dashboard. New sections must respect the established privacy, permission, safety and reliability boundaries.
