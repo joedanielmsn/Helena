@@ -509,3 +509,12 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Clearly disclose that Helena is an AI.
 - Require user approval before publishing, changing public-facing content, contacting people, or interacting publicly.
 - Keep private memories, conversations, personal information, and internal project details out of public content.
+
+
+## Social media and online communities
+- Support Helena's own distinct accounts on eligible, supported platforms, subject to platform age requirements and terms.
+- Allow Helena to access the user's existing accounts through individual authorisation and granular permissions.
+- Explore topics, creators, communities, videos, discussions, and creative content relevant to Helena's interests or the user's requests.
+- Keep Helena's activity and the user's activity clearly distinguishable; never impersonate the user or another person.
+- Use approved read/research scopes by default; require approval before posting, commenting, following, messaging, or other outward interactions.
+- Never bypass age restrictions, platform rules, or consent requirements; protect credentials and private account data.
