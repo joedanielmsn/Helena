@@ -267,3 +267,12 @@ Use Apalis SQLite for persistent background jobs, retries, scheduling, priority,
 
 ### D-036 rationale and boundaries
 Keep shared .proto files as the single source of truth. Use Buf CLI v1.x for lint, format, compile and strict breaking-change detection in CI. Use versioned packages (for example, helena.core.v1); never reuse field numbers or names. Generate Rust bindings with pinned tonic-prost-build and Python bindings with pinned grpcio-tools. Generated files are not manually edited; CI regenerates and checks freshness. No Buf Schema Registry account or remote plugin is required for local development.
+## Observability and dependency-security tooling — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-037 | Rust tracing + tracing-subscriber/appender; Python structlog; cargo-deny and pip-audit in CI | Selected toolchain |
+
+### D-037 rationale and boundaries
+Use structured, correlated local logs with non-blocking rolling file output. Do not log raw prompts/responses, private memories, credentials, auth headers, raw audio or sensor payloads. Logs are separate from the user activity timeline and security audit events. Diagnostic export is opt-in and sanitised; no telemetry is transmitted by default.
+
+Run cargo-deny for Rust licences/advisories/bans/sources and pip-audit for Python known vulnerabilities. Pin Cargo.lock and uv.lock; use locked installs. Scanners do not prove a dependency is safe, so retain provenance review and sandboxing.
