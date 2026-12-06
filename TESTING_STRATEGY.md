@@ -55,3 +55,13 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Benchmark several small/medium GGUF quantisations on the actual laptop, recording prompt processing, generation speed, RAM, VRAM, thermals, context size and UI responsiveness.
 - Test partial GPU offload and CPU-only fallback; reserve VRAM for the desktop compositor and holographic renderer.
 - Do not set a default model or claim a model size will fit until measured on the target machine.
+
+## Memory storage and retrieval validation
+- Test Markdown record parsing, stable IDs, metadata validation, atomic writes, revision/supersession and portable export.
+- Test rebuilding SQLite metadata and FTS5 indexes entirely from canonical Markdown records.
+- Test FTS5 lexical ranking, filters, Unicode and malformed-query handling.
+- Test SQLite WAL concurrent readers, single-writer queue, checkpointing, crash recovery and backup consistency.
+- Test embedding model/version mismatch rejection, exact similarity ranking and deterministic retrieval fixtures.
+- Benchmark memory retrieval at increasing corpus sizes; establish explicit latency and RAM thresholds before adopting sqlite-vec or a separate vector database.
+- Test sensitivity enforcement, consent boundaries, provenance display, correction/deletion propagation across all derived stores and backup restoration.
+- Verify no full transcripts or sensitive records enter backups, logs, external workers or Git without the required permission.
