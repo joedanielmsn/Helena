@@ -1784,3 +1784,10 @@ The designated coding implementer is Hermes. The owner confirms Hermes currently
 - Running applications, builds and tests.
 
 These are owner-reported capabilities and must be verified during the initial environment audit before the implementation plan relies on any specific command, permission, integration or workflow. The implementation blueprint must define safe workspace boundaries, approval gates for consequential system changes, repository/branch practices, backups, test evidence and recovery procedures. Access to the machine or GitHub is not blanket authorisation for spending money, exposing private data, weakening security, or making irreversible system changes.
+
+
+## Implementation Planning — Hermes Execution Workflow
+
+Hermes may execute multiple implementation tasks and milestones during a development run, provided it follows the approved, detailed implementation guide exactly. The guide is the controlling source of truth; Hermes must not improvise architecture, skip prerequisites, silently change scope or treat its own assumptions as approved requirements.
+
+The plan must explicitly define task dependencies, safe parallelisation boundaries, shared-file/resource conflict handling, milestone gates, required tests and evidence, and conditions that require stopping for owner review. Parallel work is permitted only for independent tasks whose dependencies and interfaces are already specified. Changes to shared interfaces, architecture, security, privacy, permissions, data migrations or protected system state require the defined review/approval gate. Hermes must report deviations, blockers and unresolved assumptions rather than conceal or guess.
