@@ -233,3 +233,12 @@ Use CPAL as the cross-platform audio input/output abstraction. On CachyOS enable
 Use Qt 6.12.x for the prototype. Keep C++17 limited to bootstrap, native desktop/window integration and the local IPC bridge. QML owns presentation and ephemeral view state only. Initial modules: Core, Gui, Qml, Quick, QuickControls2, QuickLayouts and Network. Use CMake and qt_add_qml_module. Avoid Qt Quick 3D (Godot is the renderer), Qt GRPC/HTTP Server/QML Compiler/Lottie/Timeline and unnecessary modules. QML talks only to a narrow typed C++ facade; QLocalSocket carries JSON-RPC 2.0 to Rust. Rust remains the sole permission/state authority.
 
 Prefer Qt modules under LGPLv3, but audit each exact module/version; some Qt modules are GPLv3-only or offer GPLv2 choices. Do not assume the entire Qt distribution shares one licence. Prototype transparent windows, focus/taskbar/workspaces, DPI/multi-monitor, GPU use, accessibility and IPC reconnect on CachyOS/NVIDIA; compare an alternative before final ADR acceptance.
+## External tool interoperability decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-033 | Official Rust rmcp SDK as MCP client for external tool servers; stdio for local and Streamable HTTP for remote; Rust permission engine remains authoritative | Selected architecture |
+
+### D-033 rationale and boundaries
+Use MCP as the external integration protocol only. Internal component communication remains Protobuf/gRPC, QLocalSocket JSON-RPC and renderer WebSocket JSON-RPC. Use the official Rust `rmcp` SDK with a reviewed stable release and negotiated protocol versions. Support local stdio and remote Streamable HTTP transports. MCP server metadata, tool descriptions/annotations and outputs are untrusted; validate schemas, arguments, response sizes, timeouts and cancellation. Every tool call passes the Rust permission engine at execution time.
+
+Local MCP servers run inside the selected Wasmtime/Bubblewrap sandbox with sanitized environment, no general credentials, no home/session/display access and no network by default. Remote servers connect only through approved Rust network policy; use current MCP authorization/OAuth requirements where applicable and store scoped credentials in the OS keyring. Connection, installation and capability grants are separate actions. Existing grants can cover routine tasks; sensitive/high-impact actions still require confirmation. Disable server-initiated sampling by default. Exposing Helena as an MCP server is deferred beyond 1.0 pending separate security review.
