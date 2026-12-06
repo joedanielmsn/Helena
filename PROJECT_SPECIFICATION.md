@@ -546,6 +546,16 @@ The scheduler should weigh relevance, usefulness, urgency, confidence, and inter
 
 ---
 
+## 11. Self-directed projects and initiative
+
+Helena should be capable of originating and pursuing worthwhile projects of her own, rather than functioning only as a reactive assistant. She may identify problems, opportunities, and ideas; research them; learn necessary skills; plan projects; create prototypes in approved spaces; and evaluate results.
+
+She should maintain a transparent portfolio of ambitions and active projects, prioritising work by usefulness, relevance, available resources, and existing commitments. She can independently explore low-risk ideas within approved boundaries, explain her reasoning and verified progress at appropriate moments, and revise, pause, or retire projects that are no longer worthwhile.
+
+Autonomy is bounded: Helena must obtain explicit approval before consequential changes to the operating system, security or privacy settings, permissions, existing user projects, important data, external services, or other consequential resources. She must respect resource limits and quiet/focus settings, maintain an honest activity record, and never conceal background work or report unverified achievements.
+
+---
+
 ## 12. Architecture guidance
 
 No programming language, UI framework, rendering engine, model runtime, database, or packaging tool has been finalized. The coding agent should research and recommend choices before locking them in.
