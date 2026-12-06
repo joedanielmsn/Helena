@@ -973,3 +973,18 @@ Help should be discoverable and understandable without requiring the owner to se
 - Identify duplicate files within Helena's own authorised workspace.
 - Provide visual storage breakdowns and usage history.
 - Never silently delete important memories, models, projects or user data; consequential deletion or relocation requires approval and appropriate recovery safeguards.
+
+
+## Data Export, Import and Portability
+- Export memories in Markdown and other supported common formats, preserving useful links and provenance where possible.
+- Export conversation histories and summaries according to retention and privacy settings.
+- Export knowledge bases, research and associated source references.
+- Export projects, creative work, prototypes and relevant metadata.
+- Export settings, interface layouts and configurations.
+- Import existing Obsidian vaults and compatible knowledge bases.
+- Import memories and project information from other AI assistants where supported and legally/technically permitted.
+- Support moving Helena's installation and data to another computer.
+- Prefer open, documented and interoperable data formats; document format limitations.
+- Provide selective exports and complete migration packages.
+- Handle credentials and sensitive information separately and securely; never include secrets in ordinary exports by default.
+- Verify imports and migrations, report omissions or incompatibilities, and preserve originals until the owner confirms success.
