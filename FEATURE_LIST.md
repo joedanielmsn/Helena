@@ -736,3 +736,19 @@ Helena Desktop should provide extensive user-facing personalisation:
 - Helena may identify usability improvements and suggest interface changes based on observed usage where authorised.
 
 Helena may independently propose and make low-risk, reversible organisational improvements within her own interface, but must respect the user's explicit settings, preferences and chosen layouts. User-controlled preferences take precedence. Changes that affect privacy, security, permissions, accessibility or important system behaviour require the appropriate explicit approval. Provide clear ways to preview, undo and restore prior configurations.
+
+## Live widgets and extensible widget system
+
+Helena Desktop should include a flexible widget system with movable, resizable and hideable widgets. Initial widget categories include:
+- **System monitor:** CPU, memory, GPU, storage, battery and network information where supported and authorised.
+- **Helena status:** Current task/activity, active model and resource usage.
+- **Calendar and reminders:** Upcoming events, tasks and reminders from authorised sources.
+- **Weather and world clocks:** Local weather and clocks for selected time zones, using configured location/data permissions.
+- **Project tracker:** Project milestones, progress, priorities and blockers.
+- **Learning tracker:** Subjects, skill development, discoveries and learning progress.
+- **Agent activity:** Delegated tasks, agent progress, results and blockers, without exposing unauthorised data.
+- **Quick notes:** Temporary notes, ideas and reminders, with clear controls for saving to long-term memory.
+- **Media controls:** Controls for supported media applications, subject to their permissions and capabilities.
+- **Custom widgets:** A system for creating, configuring and managing additional widgets.
+
+Helena may independently identify useful information needs and design, prototype, test and maintain her own widgets as her capabilities evolve. New widgets should be modular, documented, resource-aware and permission-scoped. Third-party or self-created widgets must run with least privilege, disclose data access, preserve privacy, and be safely testable and removable. Widgets must not silently alter protected settings, transmit private information or incur costs. Users should be able to inspect, rearrange, disable and remove widgets.
