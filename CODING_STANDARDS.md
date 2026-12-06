@@ -134,3 +134,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Deletion/correction must remove or update Markdown records, FTS entries, vectors, caches and derived summaries; provide integrity checks.
 - Importance never overrides sensitivity or consent. Preserve provenance, confidence and revision history. Do not retain full transcripts by default.
 - Backups must capture a consistent SQLite state and the complete Markdown memory tree; test restore and index rebuild.
+
+## Voice and audio standards
+- Keep microphone capture, playback, permissions, visible recording indicators and retention policy outside speech-model code.
+- Use sherpa-onnx behind a replaceable Rust-owned audio inference interface; do not couple application logic to one model architecture.
+- Use bounded audio buffers, streaming backpressure, cancellation, barge-in and explicit device lifecycle management.
+- Do not persist raw audio by default. Any optional recording/transcription retention must be visible, purpose-limited and permission-controlled.
+- Do not enable speaker identification/verification by default; require explicit informed consent and provide immediate pause/revocation.
+- Track model, voice, dataset provenance and licence separately from the engine licence. Preserve required model cards and attribution notices.
+- Do not bundle a speech model or voice until its licence and training-data provenance have been reviewed.
