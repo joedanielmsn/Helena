@@ -69,7 +69,7 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Audio devices | CPAL 0.18.x; PipeWire preferred on Linux |
 | Resource monitoring | sysinfo + optional NVML backend |
 | Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
-| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |
+| Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |\n| Weather/world clock | Local IANA timezone database; optional Open-Meteo non-commercial adapter, manual city only, CC BY attribution |
 | Browser | Playwright Python + dedicated Chromium profile |
 | Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
 | TypeScript UI plugins | Optional Node.js 26 LTS worker, Bubblewrap-isolated, stdio JSON-RPC and declarative UI tree |
@@ -649,3 +649,7 @@ For public/open-source distribution, the ARK Helena reference may inform broad a
 Do not compile arbitrary TypeScript directly to a WASM Component Model component. AssemblyScript is a TypeScript-like subset and explicitly does not support all ordinary TypeScript; Javy currently emits a core WASM module, not a Component Model component. For the TypeScript UI extension point, compile TypeScript to JavaScript in the SDK/build pipeline and run it in a separate Node.js 26 LTS worker process under Bubblewrap. Use bounded JSON-RPC 2.0 over stdio, no inbound listener, sanitized environment, read-only plugin package, per-plugin scratch directory, no home/session-bus/display/keyring access and network disabled. Node runtime permission flags are defense in depth only; OS sandboxing and Rust capability brokering remain the security boundary. The worker returns only a validated declarative UI tree and typed action requests; the Qt/QML host renders an allowlisted component vocabulary and Rust re-authorises every action.
 
 Node.js 26 is the current LTS line as of 2026-12-06. Pin a reviewed patch release in the optional plugin runtime package; do not install or start Node when no TypeScript plugin is installed/enabled. Sources: https://nodejs.org/en/about/previous-releases ; https://www.assemblyscript.org/concepts.html ; https://bytecodealliance.github.io/javy/using/exports/
+
+
+## Weather and world-clock service
+World-clock calculations are local using the IANA timezone database; no location or network permission is needed. Weather is a separate optional service adapter. Open-Meteo is the initial non-commercial candidate: its free API is non-commercial only, rate-limited and requires CC BY 4.0 attribution for returned data. The user selects a city manually; never request GPS/precise location. Cache conservatively, show provider and update timestamp, degrade to cached/unavailable state offline, and fail closed if current terms or intended use are incompatible. Do not add Open-Meteo source code to Helena; consume only the documented API. Sources: https://open-meteo.com/en/terms ; https://open-meteo.com/en/license
