@@ -154,7 +154,7 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P7-09 Documentation — setup, user guide, troubleshooting, developer guide, privacy and release notes. Depends: P7-01..P7-08.
 - [ ] P7-11 First-run installer/setup wizard — compatibility check, components, model/voice selection, permissions, API setup, self-test and guided introduction. Depends: P7-06/P7-09. Accept: optional permissions are separate, no automatic model download, no paid setup and recovery path exists.
 - [ ] P7-12 Data import/export and portability — documented Markdown/JSON export, validated import preview, provenance preservation, sensitive-data exclusions and encrypted full backup option. Depends: P2-17/P4-13/P7-03. Accept: round-trip tests preserve IDs/links/versions; secrets and credentials are never exported by default.
-- [ ] P7-10 Gate G7 — owner 1.0 acceptance and Stable release approval. Depends: P7-01..P7-11.
+- [ ] P7-10 Gate G7 — owner 1.0 acceptance and Stable release approval. Depends: P7-01..P7-12.
 
 ## Global completion evidence
 For every task, attach requirement links, branch/commit, changed files, commands, build/lint/type/security/test results, acceptance evidence, resource measurements, licence/privacy/security review, deviations and rollback point. Never mark Verified without review.
