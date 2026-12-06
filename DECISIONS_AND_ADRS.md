@@ -152,3 +152,14 @@ The Rust permission engine remains the sole authority. Prefer Wasmtime and a sma
 Native/Python plugins run out-of-process in Bubblewrap namespaces with minimal read-only runtime, task-scoped writable workspace, no home/session-bus/display access by default, and network disabled by default. Add Landlock where supported and reviewed seccomp filters where available. Probe and verify effective restrictions; if required isolation cannot be established, refuse untrusted execution rather than silently running unsandboxed. systemd user services may manage lifecycle/restarts/cgroups, but systemd documentation notes limitations for some sandbox features in user services; it is not the sole security boundary.
 
 All network use is brokered and destination-scoped; credentials remain in trusted connectors. File access is narrowly scoped and path-validated. Plugin signatures prove provenance/integrity, not safety. Install, enable, permission grant and update are separate operations. Plugins cannot load into the Rust core process. Prototype exact runtime/ABI, kernel support and sandbox profiles on CachyOS before release.
+## Deployment and release-integrity decision — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-024 | CachyOS/Arch-compatible PKGBUILD as primary 1.0 distribution; GitHub Actions + Sigstore-backed artifact attestations; package-manager-led updates | Selected direction; packaging/release validation pending |
+
+### D-024 rationale and boundaries
+CachyOS is the first supported target, so use native Arch-compatible packaging rather than making Flatpak or AppImage the primary route. Follow Arch packaging conventions for dependencies, filesystem layout, checksums and source signature verification where available. Keep model weights and voice/assets out of the base package and manage their licences/provenance separately.
+
+Use GitHub Actions for clean release builds, SBOM generation and GitHub artifact attestations. Verify expected repository/workflow identity and artifact digests. Attestations prove provenance, not security. Initial install and system package changes require explicit user action. Helena may notify and prepare verified updates but must not silently install packages or modify protected OS files. Use package-manager-managed updates and document rollback.
+
+Launch through user-controlled desktop autostart; supervise background components with systemd user services where appropriate. Do not enable lingering by default; background services should normally follow the desktop session. AppImage/Flatpak and other platforms remain future compatibility work after native 1.0 is stable.
