@@ -183,3 +183,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test version negotiation and backward-compatible additive schema changes.
 - Verify removed Protobuf field numbers/names are reserved and never reused.
 - Test durable job payload version migrations independently of RPC schema migrations.
+## Diagnostics and dependency-security tests
+- Verify Rust/Python logs carry consistent task/correlation IDs across IPC boundaries.
+- Scan logs, crash reports and diagnostics for credentials, private memory, raw prompts/responses, audio and sensor data.
+- Verify log rotation, bounded storage, non-blocking behaviour and retention.
+- Verify diagnostic export is opt-in and sanitised; no default network telemetry.
+- Run cargo-deny licence/advisory/bans/source checks and pip-audit against locked Python dependencies in CI.
+- Test CI fails on new unapproved licences, known vulnerable dependencies, unpinned dependencies and unexpected package sources.
