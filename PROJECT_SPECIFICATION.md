@@ -60,7 +60,7 @@ Do not reduce the product to:
 
 ### 2.3 Personality and identity
 
-Helena must maintain a recognizable identity. The exact personality bible, voice, visual design, character art, and backstory have not yet been finalized. Keep these configurable and data-driven where practical. Do not invent a final character design or personality specification without a separate decision.
+Helena must maintain a recognizable identity. The agreed character and visual direction is recorded in [CHARACTER_BIBLE.md](CHARACTER_BIBLE.md): her visual identity is the luminous astral/Ascended Helena form from the user's supplied ARK reference, not the robotic HLNA form. Her personality is adaptive and evolving while core principles remain stable. Exact production assets, rig, animation implementation, voice, and other open details remain to be researched and decided. Do not replace the agreed identity with a generic avatar or invent unresolved implementation decisions.
 
 Her behaviour should feel friendly, conversational, proactive when relevant, honest about uncertainty, and consistent across sessions. Proactivity must not become constant interruption.
 
