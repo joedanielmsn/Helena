@@ -1045,3 +1045,18 @@ Help should be discoverable and understandable without requiring the owner to se
 - Track usage, free quotas, rate limits, latency, resource use and provider availability.
 - Maintain an evolving, replaceable registry of available models and providers.
 - Enforce the zero-spend rule: no paid API calls, subscriptions, purchases or chargeable usage without explicit owner approval; respect free-tier terms and quotas.
+
+
+## Hybrid Memory Engine
+- **Working memory:** Immediate thoughts, active tasks and current conversational context.
+- **Short-term memory:** Recent conversation context, with the established target of approximately one day.
+- **Long-term memory:** Important facts, preferences, decisions, commitments, meaningful interactions and project history.
+- **Semantic memory:** General knowledge, concepts and learned information.
+- **Episodic memory:** Meaningful events and interaction history, retained according to privacy and importance.
+- **Procedural memory:** Learned task methods, workflows, skills and practical procedures.
+- **Associative memory:** Explicit and inferred relationships among people, events, ideas, projects and knowledge.
+- **Memory consolidation:** Identify and organise useful short-term context into appropriate longer-term memories under existing consent and sensitivity rules.
+- **Retrieval engine:** Combine semantic, keyword, temporal, contextual and associative retrieval with provenance, confidence and relevance.
+- **Memory evolution:** Allow Helena to improve categories, links, indexes and retrieval structures while preserving history, provenance and recoverability.
+- Maintain the proposed local-first approach: human-readable Markdown knowledge store, rebuildable structured/search indexes such as SQLite, and Helena's own independent memory engine.
+- Keep importance and sensitivity separate; privacy permissions govern capture, retention, retrieval and external disclosure.
