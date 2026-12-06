@@ -143,3 +143,18 @@ Research references:
 - Python threading/GIL and process guidance: https://docs.python.org/3.13/library/threading.html
 - Python free-threading status and extension compatibility: https://docs.python.org/3.13/howto/free-threading-python.html and https://docs.python.org/3.13/howto/free-threading-extensions.html
 - uv project management and lock/sync: https://docs.astral.sh/uv/guides/projects/ and https://docs.astral.sh/uv/concepts/projects/sync/
+
+## Memory persistence and retrieval — selected architecture
+**Canonical memory format:** Human-readable Markdown files are the canonical, portable memory records. Store them in Helena's private user-data directory, not in the source repository. Each record has a stable ID and structured frontmatter for type, timestamps, provenance, confidence, importance, sensitivity, retention/status, tags and supersession links. Keep records inspectable and editable; Helena's Memory interface is the primary management UI, with optional opening/editing through Obsidian or another Markdown editor. Obsidian is not a runtime dependency.
+
+**Index and query store:** Use SQLite as a rebuildable derived index and metadata/query store, implemented behind a Rust-owned memory service. Enable FTS5 for lexical search, filters and BM25 ranking. Use WAL mode for reader/writer concurrency, with one controlled writer queue and short transactions. Keep the Markdown files as source of truth so the index can be reconstructed. Backups must include the Markdown memory tree and a consistent SQLite backup; never copy only the main SQLite database while WAL state is active.
+
+**Semantic retrieval:** Define a vector-index interface, but do not add a separate vector database to 1.0 by default. Store embeddings and model/version metadata in SQLite, and begin with exact in-process similarity ranking for a bounded initial corpus. Establish measured thresholds for corpus size, query latency and memory use; only then enable a replaceable SQLite vector extension or dedicated vector store. This avoids prematurely adding another daemon, network surface and operational dependency. The embedding model is a separately replaceable component and its licence must be reviewed.
+
+**Memory safety and integrity:** Keep working, short-term, long-term, semantic, episodic, procedural and associative memory as logical categories, not separate databases. Importance and sensitivity are distinct fields. Sensitive records require explicit consent and stricter access; importance never overrides sensitivity. Every record retains provenance/confidence and revision/supersession history. User corrections and deletions must propagate to indexes and embeddings; deletion must remove derived copies and be verifiable. Do not store full conversation transcripts by default.
+
+Research references:
+- SQLite FTS5 lexical search and BM25 ranking: https://www.sqlite.org/fts5.html
+- SQLite WAL concurrency and checkpointing: https://www.sqlite.org/wal.html
+- SQLite durability trade-offs for synchronous modes: https://www.sqlite.org/pragma.html
+- SQLite vec1 documentation on exact versus approximate nearest-neighbour search: https://www.sqlite.org/vec1doc.html
