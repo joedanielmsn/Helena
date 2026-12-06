@@ -1,5 +1,7 @@
 # Helena — Character Bible
 
+> **Implementation authority (2026-12-06):** This file remains the source of truth for Helena's identity, behaviour and visual character. Implementation task mappings are in REQUIREMENTS_TRACEABILITY.md; selected technologies are in TECHNICAL_ARCHITECTURE.md. Do not let implementation convenience redefine the character.
+
 **Status:** Living product/character specification. This document records decisions made during planning; it is not a claim that the character's implementation or all artistic details are complete.
 
 ## 1. Core identity
