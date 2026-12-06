@@ -13,10 +13,11 @@ This repository is the source of truth for requirements, architecture, decisions
 5. [Technical architecture](TECHNICAL_ARCHITECTURE.md)
 6. [Architecture decisions and ADRs](DECISIONS_AND_ADRS.md)
 7. [Requirements traceability](REQUIREMENTS_TRACEABILITY.md)
-8. [Implementation master plan](IMPLEMENTATION_MASTER_PLAN.md)
-9. [Implementation checklist](IMPLEMENTATION_CHECKLIST.md)
-10. [Coding standards](CODING_STANDARDS.md)
-11. [Testing strategy](TESTING_STRATEGY.md)
+8. [Security and privacy threat model](THREAT_MODEL.md)
+9. [Implementation master plan](IMPLEMENTATION_MASTER_PLAN.md)
+10. [Implementation checklist](IMPLEMENTATION_CHECKLIST.md)
+11. [Coding standards](CODING_STANDARDS.md)
+12. [Testing strategy](TESTING_STRATEGY.md)
 
 ## Implementation status
 
