@@ -127,7 +127,7 @@
 | Hybrid memory engine | P4-09..P4-14 |
 | Hierarchical agent architecture | P4-06..P4-08, P6-06 |
 | Hybrid tool execution and sandboxing | P2-03..P2-12, P5-05..P5-07, P6-01..P6-04 |
-| Copyleft and licence compliance | D-025, D-051, P1-07, P0-10, P7-07, P7-13 |
+| Copyleft and licence compliance | LICENSING_POLICY.md; D-025, D-051, P1-07, P0-10, P7-07, P7-13 |
 | Community contribution model | P1-06, P7-09 |
 | Plugin/extension architecture and trust | D-023, D-033, P6-01..P6-05 |
 | Stable and Experimental channels | D-007, P7-06..P7-10 |
