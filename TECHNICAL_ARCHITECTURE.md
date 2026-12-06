@@ -418,3 +418,17 @@ Research references:
 - SQLite WAL: https://www.sqlite.org/wal.html
 
 **Status:** SQLx + bundled SQLite for app DB access and Apalis SQLite for durable jobs selected. Validate dependency compatibility, FTS5 availability, migrations, WAL backup/restore, crash recovery and duplicate-side-effect prevention before release.
+## Protobuf schema governance and code generation — selected toolchain
+Use **Buf CLI v1.x** (Apache-2.0) as the canonical Protobuf workspace tool for formatting, linting, compilation and breaking-change detection. Keep all shared `.proto` contracts in one versioned repository directory and use package namespaces such as `helena.core.v1`, `helena.memory.v1` and `helena.agent.v1`. Enforce strict compatibility checks against the main branch in CI. Never change/reuse a field number; reserve removed field numbers and names. Add fields compatibly and version service/package boundaries deliberately.
+
+**Generated bindings:** Generate Rust Tonic/Prost bindings using `tonic-prost-build` with pinned crate versions. Generate Python gRPC bindings using `grpcio-tools` from the exact same `.proto` sources. Buf is the schema governance tool; local language-specific generators are pinned in their respective build environments. Generated code is never manually edited. CI regenerates bindings and fails if committed/generated outputs are stale. Do not require Buf Schema Registry accounts or remote plugins for ordinary local development.
+
+**Schema evolution:** Every request/response has explicit protocol versioning and defined optional/default semantics. Use additive compatible changes; do not rename/remove fields or change wire types without a versioned migration plan. Keep serialized durable job payloads separately versioned from RPC messages; RPC compatibility does not automatically guarantee job-payload compatibility.
+
+Research references:
+- Buf CLI and schema governance: https://buf.build/docs/cli/
+- Buf breaking-change detection: https://buf.build/docs/breaking/
+- Tonic Prost code generation: https://docs.rs/tonic-prost-build/latest/tonic_prost_build/
+- Python gRPC code generation: https://grpc.io/docs/languages/python/basics/
+
+**Status:** Buf CLI + pinned Tonic/Prost Rust generation + grpcio-tools Python generation selected. CI must enforce schema lint, compatibility and generated-code freshness.
