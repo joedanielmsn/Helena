@@ -13,9 +13,10 @@ Read and follow these files in order:
 4. TECHNICAL_ARCHITECTURE.md — selected stack, component boundaries and validation gates.
 5. DECISIONS_AND_ADRS.md — selected decisions D-001 through D-051 and their status.
 6. REQUIREMENTS_TRACEABILITY.md — feature-to-task mapping and release coverage.
-7. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
-8. CODING_STANDARDS.md — mandatory engineering rules.
-9. TESTING_STRATEGY.md — required verification.
+7. THREAT_MODEL.md — security/privacy assets, trust boundaries, threat scenarios and required controls.
+8. IMPLEMENTATION_CHECKLIST.md — task IDs, dependencies and acceptance summaries.
+9. CODING_STANDARDS.md — mandatory engineering rules.
+10. TESTING_STRATEGY.md — required verification.
 
 Product requirements are not optional suggestions. Do not reduce the approved feature baseline, replace features with placeholders, or reinterpret Helena as a generic chatbot. If documents conflict, stop the affected task and report the exact conflict; do not guess.
 
