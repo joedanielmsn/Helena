@@ -65,3 +65,13 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Benchmark memory retrieval at increasing corpus sizes; establish explicit latency and RAM thresholds before adopting sqlite-vec or a separate vector database.
 - Test sensitivity enforcement, consent boundaries, provenance display, correction/deletion propagation across all derived stores and backup restoration.
 - Verify no full transcripts or sensitive records enter backups, logs, external workers or Git without the required permission.
+
+## Voice and audio validation
+- Test sherpa-onnx streaming and non-streaming ASR, TTS and VAD through the replaceable audio interface.
+- Measure time-to-first-partial-transcript, end-of-utterance latency, TTS time-to-first-audio, interruption latency and CPU/RAM/VRAM use.
+- Test noisy environments, silence, background audio, device hot-plug, sample-rate changes, microphone loss and audio-device restart.
+- Test barge-in, cancellation, bounded buffers, echo handling and graceful shutdown under load.
+- Evaluate supported speech models across the languages selected for 1.0; document accuracy and voice naturalness rather than relying on demos.
+- Verify microphone indicators, separate permission, pause/revoke, no raw-audio retention by default and speaker-recognition consent gates.
+- Audit each speech model, voice and dataset licence independently; test required notices/model cards in packaging.
+- Benchmark whisper.cpp as an alternative transcription implementation before finalising the primary streaming ASR path.
