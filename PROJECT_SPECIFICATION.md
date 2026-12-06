@@ -1735,3 +1735,21 @@ Security must be enforced by independent, authoritative mechanisms rather than r
 10. An emergency control to pause ongoing automation, delegation and sensor activity where supported, clearly reporting what has stopped and what already-completed external actions cannot be undone.
 
 The permission engine and enforcement points must remain outside the authority of any AI model, plugin or delegated agent. Models may propose actions but cannot grant themselves permissions, weaken policy, bypass approval gates or alter security controls. Security-sensitive policy changes require a separately governed owner-authorised process. All security mechanisms must be testable, observable, documented and fail safely when permission state or validation is unavailable.
+
+
+## Technical Architecture — Privacy and Data Protection
+
+Helena must use privacy-preserving, local-first data handling with transparent, owner-controllable controls. Include:
+
+1. Local-first processing, keeping personal information on the owner's device wherever practical and clearly identifying features that require external processing.
+2. Data classification separating public, personal, confidential and highly sensitive information, with handling rules appropriate to each class.
+3. Explicit retention policies by data category and purpose, including expiry, review and deletion behaviour.
+4. Consent-based collection: sensitive information and sensor-derived data require appropriate explicit authorisation; access must be purpose-limited.
+5. External data controls governing what information may leave the device, which services may receive it, for what purpose and under which permission.
+6. Memory controls allowing the owner to inspect, correct, export and delete stored memories, with transparent provenance and retention behaviour.
+7. Data minimisation: collect, process, disclose and retain only information necessary for the authorised task.
+8. Separate, visible and revocable permissions for browser sessions, microphone, camera, screen observation, files and other sensors or data sources.
+9. A privacy dashboard showing what Helena collects, processes, stores, retains and shares, including active permissions and relevant data flows.
+10. Data portability through documented, interoperable export formats, with sensitive credentials excluded by default and migration integrity verified.
+
+Implement a privacy firewall between Helena's local memory and online models, agents and external services. External workers receive only task-specific, minimised context explicitly authorised for disclosure; they must never receive unrestricted memory or filesystem access. Redact or omit sensitive details where possible, track what was disclosed, and treat returned content as untrusted. Local processing is preferred for private information. Privacy controls cannot be silently weakened by Helena, plugins or agents.
