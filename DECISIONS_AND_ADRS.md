@@ -224,3 +224,12 @@ Use fastembed-rs (Apache-2.0) to run ONNX embeddings inside the Rust-owned memor
 
 ### D-031 rationale and boundaries
 Use CPAL as the cross-platform audio input/output abstraction. On CachyOS enable its native PipeWire backend and prefer PipeWire, then PulseAudio, then ALSA fallback. CPAL 0.18 adds native PipeWire and PulseAudio backends. Keep audio callbacks real-time safe and minimal; transfer samples through bounded preallocated buffers to worker threads. Never run inference, blocking I/O, network requests or heavy processing in the callback. Device availability is not microphone permission; Rust's permission/audio state machine owns consent and visible indicators. Test device changes, suspend/resume, formats, latency and fallbacks.
+## Qt desktop shell implementation direction — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-032 | Qt 6.12.x prototype with thin C++17 host, Qt Quick/QML, Quick Controls, Quick Layouts and QLocalSocket JSON-RPC bridge | Selected direction; target-machine prototype pending |
+
+### D-032 rationale and boundaries
+Use Qt 6.12.x for the prototype. Keep C++17 limited to bootstrap, native desktop/window integration and the local IPC bridge. QML owns presentation and ephemeral view state only. Initial modules: Core, Gui, Qml, Quick, QuickControls2, QuickLayouts and Network. Use CMake and qt_add_qml_module. Avoid Qt Quick 3D (Godot is the renderer), Qt GRPC/HTTP Server/QML Compiler/Lottie/Timeline and unnecessary modules. QML talks only to a narrow typed C++ facade; QLocalSocket carries JSON-RPC 2.0 to Rust. Rust remains the sole permission/state authority.
+
+Prefer Qt modules under LGPLv3, but audit each exact module/version; some Qt modules are GPLv3-only or offer GPLv2 choices. Do not assume the entire Qt distribution shares one licence. Prototype transparent windows, focus/taskbar/workspaces, DPI/multi-monitor, GPU use, accessibility and IPC reconnect on CachyOS/NVIDIA; compare an alternative before final ADR acceptance.
