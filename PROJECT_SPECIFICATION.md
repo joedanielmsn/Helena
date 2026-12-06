@@ -1165,3 +1165,16 @@ The subsystem should detect anomalies and failures, correlate available evidence
 Track reliability and improvement over time using transparent, evidence-based measures such as task completion and verification outcomes, failure rates, recovery success, integration availability, and resource trends. Preserve relevant logs and provenance while minimising sensitive data and providing inspection and retention controls. Report material incidents, uncertainty, and unresolved faults clearly.
 
 Diagnostics must not silently weaken security, bypass safeguards, expand permissions, expose credentials or private data, or create paid usage. Changes to core security, permissions, protected files, system configuration, or important system/production components require explicit user approval. The diagnostic subsystem itself must be tested, bounded, and designed so that a failure in monitoring cannot disable core safety controls.
+
+## Helena Desktop interface structure and extensibility
+
+The Helena Desktop interface should include all of the following initial sections:
+- **Home:** Helena's holographic presence, conversation, current activity and relevant updates.
+- **Memory:** Browse, search, inspect and manage Helena's memories.
+- **Projects:** Helena's independent projects, ambitions, progress, milestones, blockers and approval requests.
+- **Astral Studio:** Creative work, experiments, stories, designs and works in progress.
+- **Knowledge:** Research, discoveries, learning progress and the Personal Skill Library.
+- **Workspace:** Helena's independent workspace, files, terminal, browser, databases and development tools.
+- **Settings:** Appearance, permissions, integrations, privacy, security and system controls.
+
+The interface should be modular and extensible, allowing additional sections and features to be introduced as Helena's capabilities evolve. Sections should be reorganisable and customisable where appropriate, while maintaining a coherent, discoverable experience. Helena's astral holographic presence remains central to the desktop experience and should feel integrated into the interface rather than like an avatar attached to a conventional dashboard. New sections must respect the established privacy, permission, safety and reliability boundaries.
