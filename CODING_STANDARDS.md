@@ -81,3 +81,13 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Pin and audit dependencies; review licences and security advisories.
 - Use typed errors and explicit cancellation/timeouts; avoid panics as routine control flow in production paths.
 - Test permission decisions, state transitions, concurrency, recovery and resource limits.
+
+
+## Tokio and asynchronous Rust requirements
+- Use Tokio for asynchronous runtime services; do not introduce a second async runtime without an approved ADR and a compelling interoperability reason.
+- Never perform unbounded CPU-heavy work or blocking system calls directly on Tokio worker threads.
+- Bound spawned tasks, queues, blocking work and external concurrency.
+- Propagate cancellation and enforce operation deadlines/timeouts.
+- Design for backpressure and graceful shutdown; avoid detached tasks with unclear ownership.
+- Prefer structured task ownership and explicit error propagation over panics or silent task failure.
+- Test cancellation, overload, timeout, shutdown and recovery behaviour.
