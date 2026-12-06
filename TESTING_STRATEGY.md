@@ -143,3 +143,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Measure input/output latency, underruns, overruns, callback duration and CPU usage.
 - Verify callbacks perform no blocking I/O, model inference, unbounded allocation or blocking locks.
 - Verify permission revocation stops capture promptly and indicators reflect actual capture state.
+## Qt desktop shell validation
+- Build with the pinned Qt 6.12.x patch and CMake on CachyOS; verify module deployment and licence notices.
+- Test transparent windows, focus/taskbar/workspace behaviour, always-on-top, dragging, resizing and multiple windows.
+- Test high-DPI scaling, multi-monitor hot-plug, mixed scaling and compositor/session differences.
+- Measure idle/active CPU, GPU, RAM, frame pacing and startup time on the target laptop.
+- Test QLocalSocket disconnect/reconnect, stale snapshot recovery, malformed/oversized messages and protocol version mismatch.
+- Verify QML cannot bypass the typed bridge, open arbitrary sockets, invoke commands or access credentials.
+- Test keyboard-only use, screen readers, contrast, scaling, reduced motion and focus navigation.
