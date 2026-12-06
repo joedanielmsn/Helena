@@ -258,7 +258,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 
 
 ## System tray and backup tests
-- Verify QSystemTrayIcon/QMenu availability and activation on the target KDE/CachyOS session; test tray unavailable/reappears, close-to-hide, explicit exit and app restart.
+- Verify Windows notification-area/tray behavior, unavailable/reappearing tray, close-to-hide, explicit exit and app restart on Windows 11.
 - Confirm the Qt Widgets dependency is limited to tray integration and the primary UI remains Qt Quick/QML.
 - Test SQLite VACUUM INTO on WAL databases with active writes, long-running readers, low disk space, cancellation and simulated interruption.
 - Verify completed snapshots pass integrity_check and incomplete temp snapshots are never promoted.
