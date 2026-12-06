@@ -105,3 +105,14 @@ The owner delegated technology selection and approved autonomous research/select
 - External model APIs: HTTPS/HTTP provider adapters, never direct exposure of internal gRPC services.
 
 This avoids a bespoke backend RPC protocol while avoiding gRPC client dependencies in the UI and renderer. The gateway is not a security authority; every privileged action returns to the Rust policy engine. UDS paths must be in a private per-user runtime directory, use restrictive permissions and peer-credential checks where supported. Windows later uses named-pipe transport with current-user ACLs. Durable task state belongs in persistent storage, not transient RPC streams. Validate performance, compatibility, reconnection, cancellation, backpressure and shutdown on target hardware before 1.0.
+
+| ID | Decision | Status |
+|---|---|---|
+| D-018 | Python worker architecture: CPython + asyncio + grpc.aio; uv-managed locked environments; no general agent framework owns orchestration | Confirmed |
+| D-019 | llama.cpp/llama-server with GGUF is the initial local inference engine | Confirmed |
+
+### D-018 rationale and boundaries
+The owner delegated technology selection. Rust remains the central coordinator and permission authority. Python is limited to AI adapters, specialist integrations and skills. Use stable gRPC AsyncIO for Protobuf service contracts; keep blocking/CPU-heavy work off the event loop and use bounded process workers. Start with a small managed worker service and split only for a demonstrated isolation/dependency/resource reason. Avoid a general agent framework as a source of truth for planning, permissions, memory or model routing. Use Pydantic selectively for untrusted JSON/config validation, not as a replacement for Protobuf. Use uv with pyproject.toml and a committed lockfile; do not pollute system Python. Exact interpreter minor version is selected after compatibility checks.
+
+### D-019 rationale and boundaries
+Select llama.cpp as the initial local inference runtime, using its standalone llama-server process and GGUF models. It supports CPU and GPU inference, quantized weights, configurable GPU layer offload, OpenAI-compatible API endpoints, parallel decoding and continuous batching. The server is supervised by the Rust core and exposed only through a local-only endpoint; Python and Rust clients use a provider-neutral model adapter. This fits a modest VRAM target better than assuming a full model must reside entirely on GPU. The exact model, quantisation, context length, GPU offload and concurrency are hardware benchmark outcomes, not fixed assumptions. Model weights have independent licences and must be reviewed individually; the MIT licence of llama.cpp does not license model weights.
