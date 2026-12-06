@@ -538,3 +538,21 @@ Research references:
 - Bubblewrap: https://github.com/containers/bubblewrap
 
 **Status:** Playwright Python + dedicated Chromium profile selected for browser automation. Tokio process execution + Bubblewrap + cap-std selected for terminal/file task boundaries. Persistent browser authentication remains conditional on verified keyring-backed storage.
+## Camera and environmental awareness — selected local pipeline
+**Camera capture on Linux:** Use the XDG Camera portal (`org.freedesktop.portal.Camera`) to request camera access, then consume the authorised PipeWire remote using the Rust `pipewire` bindings (0.10.x). Do not open V4L2 devices directly as a fallback that bypasses portal consent. Future Windows/macOS camera capture uses separate OS permission adapters behind a `CameraCaptureProvider` interface.
+
+**Vision processing:** Use MediaPipe Tasks in the CPython 3.14 worker for the initial local vision tasks: Holistic Landmarker (pose, hand and face landmarks), with optional Object Detector only after a separate model/quality/resource review. The first release uses landmarks for coarse presence, posture, gesture and head-orientation context; it does not identify a person's identity. Do not infer health conditions, emotions or intent as facts from pose/face landmarks. Process downsampled frames at a bounded low rate; send only task-scoped frames from Rust to the worker; do not record video or retain raw frames by default. The camera permission is separate from screen capture and microphone permission and has its own visible indicator, pause and revocation.
+
+**Ambient sound events:** Use YAMNet's 521-class audio-event classifier as the initial benchmark candidate, exported to ONNX and run with ONNX Runtime CPU in a separate bounded worker. Use a provenance-verified ONNX conversion and compare outputs against the reference model before accepting it. The model uses approximately 0.975-second input windows and has 3.7M weights; its scores are not calibrated probabilities and its classification quality is limited. Treat results as uncertain low-stakes observations only; never trigger consequential actions based solely on a sound label. The model weights/code are Apache-2.0; the AudioSet class map is CC BY-SA 4.0 and needs its own notice. Ambient sound recognition has a separate opt-in microphone capability from conversational speech recognition. Keep only coarse event labels/timestamps when the user enables environmental memory; raw audio is discarded by default.
+
+**Privacy/social rules:** No stranger profiling. Presence/gesture awareness does not equal identity recognition. Familiar-person recognition is disabled by default and requires a separate explicit owner decision, informed consent from the person being enrolled, local-only processing, retention/deletion controls and a dedicated privacy review. Helena waits for the owner to introduce guests and must not autonomously greet or identify them.
+
+Research references:
+- XDG Camera portal: https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Camera.html
+- PipeWire Rust bindings: https://pipewire.pages.freedesktop.org/pipewire-rs/pipewire/
+- MediaPipe Python setup and supported Python versions: https://developers.google.com/edge/mediapipe/solutions/setup_python
+- MediaPipe Holistic Landmarker: https://developers.google.com/edge/mediapipe/solutions/vision/holistic_landmarker
+- YAMNet model and 521 classes: https://www.tensorflow.org/hub/tutorials/yamnet and https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
+- ONNX Runtime Python: https://onnxruntime.ai/docs/get-started/with-python
+
+**Status:** XDG Camera portal + PipeWire + MediaPipe Tasks selected for local camera awareness; YAMNet ONNX + ONNX Runtime CPU selected as ambient-sound benchmark direction. Exact model assets require approval, provenance/licence review and target-hardware evaluation.
