@@ -75,8 +75,9 @@ A commit, screenshot or agent assertion alone is not verification. Link every ta
 - [ ] P3-11 Localisation framework — prepare UI strings, locale selection, plural/date/number formatting and translation extraction. Depends: P3-02. Accept: locale can change without rebuilding UI; untranslated strings have safe fallback.
 - [ ] P3-12 Command palette/custom layouts — keyboard-first command palette, user-configurable panels/layouts and persistence. Depends: P3-03. Accept: shortcuts, search, layout save/restore and accessibility tests pass.
 - [ ] P3-13 System tray and application lifecycle — tray presence, close-to-hide behaviour, explicit exit confirmation, startup/shutdown controls and session restore. Depends: P3-01/P3-03. Accept: close, hide, restart, logout and explicit exit flows pass on supported CachyOS desktop sessions.
+- [ ] P3-15 Unified search — one permission-filtered search surface across authorised conversation history, memory, projects, Knowledge, files, research, skills and Astral Studio. Depends: P3-03/P4-10/P4-12/P5-05/P6-05/P6-08. Accept: source adapters preserve provenance and access scopes; no result leaks data from an ungranted source; ranking and empty/error states are tested.
 - [ ] P3-14 Widget host framework — built-in widget API, panel lifecycle, layout persistence, resource limits and capability declarations for future extensions. Depends: P3-03/P3-12/P2-04. Accept: built-in widgets render independently, can be added/removed/reordered and cannot access privileged APIs without grants.
-- [ ] P3-10 Gate G3 — shell/renderer integration. Depends: P3-01..P3-09 and P3-11..P3-14. Accept: independent recovery, responsive UI and no placeholder-only critical flows.
+- [ ] P3-10 Gate G3 — shell/renderer integration. Depends: P3-01..P3-09 and P3-11..P3-15. Accept: independent recovery, responsive UI and no placeholder-only critical flows.
 
 ## Phase 4 — Intelligence, memory and voice
 
