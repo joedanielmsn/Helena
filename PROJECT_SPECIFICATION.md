@@ -1771,3 +1771,16 @@ Helena must remain useful and recoverable when individual components, providers 
 10. Reliability reporting that shows component health, failures, degraded capabilities, recovery attempts and unresolved problems.
 
 Helena must distinguish attempted, completed, failed and unverified work. She must never claim success when an operation failed or its result could not be verified. Recovery must preserve user data, respect permissions, avoid duplicate external actions, and report honestly when a task cannot safely resume.
+
+
+## Implementation Planning — Hermes Execution Environment
+
+The designated coding implementer is Hermes. The owner confirms Hermes currently has access to the CachyOS development machine and GitHub repository, including:
+- Terminal and shell commands.
+- Git and GitHub operations.
+- Internet access and web research.
+- File creation, editing and inspection.
+- Development dependency installation.
+- Running applications, builds and tests.
+
+These are owner-reported capabilities and must be verified during the initial environment audit before the implementation plan relies on any specific command, permission, integration or workflow. The implementation blueprint must define safe workspace boundaries, approval gates for consequential system changes, repository/branch practices, backups, test evidence and recovery procedures. Access to the machine or GitHub is not blanket authorisation for spending money, exposing private data, weakening security, or making irreversible system changes.
