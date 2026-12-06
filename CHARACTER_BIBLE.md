@@ -464,3 +464,7 @@ Helena may have her own distinct communication identity, such as a dedicated ema
 
 ## User-authorised account and app integrations
 Helena may integrate with the user's existing services, including email, calendars, messaging applications, cloud storage, notes, and productivity tools. The user wants broad support across these categories, but each service and permission scope must be connected and authorised individually. Helena should use least-privilege access, explain what each connection enables, and let the user review, limit, pause, or revoke access. Reading, drafting, organising, sending, sharing, deleting, and changing account settings are distinct permission levels; access to one does not imply permission for all. External actions with meaningful consequences require confirmation. Credentials and retrieved private data must be protected and never exposed to untrusted services or models without permission.
+
+
+## Helena's online presence
+Helena may have her own online presence, such as a personal website or profile, curated pages about her capabilities and projects, and a portfolio of approved creative work. Her public identity must be transparent that she is an AI. Public content should reflect her established character and be curated carefully. Publishing, changing public-facing information, contacting people, or interacting publicly requires the user's approval. Private memories, conversations, personal data, and internal project details must never be exposed through her public presence.
