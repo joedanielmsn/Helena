@@ -6,7 +6,7 @@
 **Status:** Selected implementation architecture for Helena Desktop 1.0. Qt/Godot/model/voice choices have explicit target-machine prototype or benchmark gates; these are validation tasks, not open-ended architecture planning. Hermes must not redesign the stack without reporting evidence and obtaining owner approval.
 
 ## Principles
-Modular, replaceable components; explicit versioned contracts; one local central coordinator; online models/agents as untrusted specialists; independent permission enforcement; local-first privacy; fault isolation without premature microservices; resource-aware operation on the reported 16 GB RAM / 4 GB VRAM laptop; CachyOS first; open-source and licence compliance.
+Modular, replaceable components; explicit versioned contracts; one local central coordinator; online models/agents as untrusted specialists; independent permission enforcement; local-first privacy; fault isolation without premature microservices; resource-aware operation on the reported 16 GB RAM / 4 GB VRAM laptop; Windows 11 x64 first; Linux is a possible later port; open-source and licence compliance.
 
 ## Logical layers
 These are responsibilities, not a requirement for ten separate processes:
@@ -40,7 +40,7 @@ Operations should carry principal, task, requested capability, resource scope, p
 - **Resource manager:** measured hardware limits; owner work takes priority; avoid unbounded model/agent concurrency.
 
 ## Communication
-- Rust ↔ Python/backend workers: proto3 Protobuf + gRPC (Tonic on Tokio; grpc.aio in Python) over private per-user UDS on Linux.
+- Rust ↔ Python/backend workers: proto3 Protobuf + gRPC (Tonic on Tokio; grpc.aio in Python) over a validated Windows local transport; see PLATFORM_WINDOWS.md.
 - Qt/QML ↔ Rust: JSON-RPC 2.0 over QLocalSocket through a narrow Rust-owned gateway.
 - Godot ↔ Rust: JSON-RPC 2.0 over an authenticated loopback-only WebSocket endpoint.
 - TypeScript UI plugin ↔ Rust: bounded JSON-RPC 2.0 over child-process stdio; no network listener.
@@ -69,18 +69,18 @@ Keep separate: public source/docs; app config; private memories/conversation rec
 | Memory | Markdown canonical records; SQLx/SQLite FTS5; fastembed-rs + multilingual-e5-small |
 | Durable tasks | Apalis SQLite + SQLx |
 | Voice | sherpa-onnx; Zipformer/Whisper ASR; Kokoro/Matcha TTS; Silero VAD; CPAL audio I/O |
-| Audio devices | CPAL 0.18.x; PipeWire preferred on Linux |
+| Audio devices | CPAL 0.18.x; validate WASAPI backend on Windows |
 | Resource monitoring | sysinfo + optional NVML backend |
-| Desktop awareness | XDG ScreenCast/RemoteDesktop/Camera portals + PipeWire/EIS; AT-SPI; cap-std |
+| Desktop awareness | Windows UI Automation; user-authorized Windows Graphics Capture; scoped filesystem capabilities |
 | Camera/ambient awareness | MediaPipe Tasks local landmarks; YAMNet ONNX + ONNX Runtime CPU, separately permissioned |
 | Weather/world clock | Local IANA timezone database; optional Open-Meteo non-commercial adapter, manual city only, CC BY attribution |
-| Media controls | MPRIS 2.2 over session D-Bus, per-player capability grants |
+| Media controls | Windows media-session APIs / SystemMediaTransportControls, per-player capability grants |
 | Browser | Playwright Python + dedicated Chromium profile |
-| Process execution | Tokio process API + Bubblewrap + Landlock/seccomp where supported |
-| TypeScript UI plugins | Optional Node.js 26 LTS worker, Bubblewrap-isolated, stdio JSON-RPC and declarative UI tree |
+| Process execution | Tokio process API + validated Windows worker isolation profiles; see PLATFORM_WINDOWS.md |
+| TypeScript UI plugins | Optional Node.js LTS worker with validated Windows isolation, stdio JSON-RPC and declarative UI tree |
 | Credentials | Secret Service via Rust keyring abstraction |
 | Encrypted backups | age-format archives, implementation subject to maturity review |
-| Packaging | CachyOS/Arch PKGBUILD; systemd user services |
+| Packaging | Windows installer; user-controlled startup integration |
 | Diagnostics | Rust tracing; Python structlog |
 | Dependency checks | cargo-deny; pip-audit |
 | Project licences | GPL-3.0-or-later code; CC BY-SA 4.0 documentation; asset-specific licences |
@@ -99,7 +99,7 @@ These gates validate the selected architecture; they do not authorise Hermes to 
 If a gate fails, Hermes must stop the affected workstream, preserve evidence and report the failure. It may propose alternatives but must not silently change a selected component or weaken a security boundary.
 
 ## Acceptance
-Every 1.0 requirement maps to a component/contract; trust boundaries and permissions are explicit; critical prototypes pass on CachyOS; resource feasibility and licence compatibility are evidenced; material ADRs have owner approval.
+Every 1.0 requirement maps to a component/contract; trust boundaries and permissions are explicit; critical prototypes pass on Windows 11 x64; resource feasibility and licence compatibility are evidenced; material ADRs have owner approval.
 
 
 ## Language strategy — selected
@@ -118,7 +118,7 @@ Qt 6 with Qt Quick/QML is the leading candidate for the primary desktop shell. K
 ### Why Qt currently leads
 Helena's main shell is a highly custom, animated, multi-section desktop application. Qt Quick/QML is a mature fit for that workload and avoids making the primary UI dependent on a browser engine. A Rust core can remain a separate authority and communicate through a documented local interface. This adds a language boundary, so the IPC/in-process design must be deliberately chosen and tested.
 
-### Required CachyOS prototype before ADR acceptance
+### Required Windows 11 prototype before ADR acceptance
 Build minimal equivalent prototypes for Qt Quick/QML and at least one alternative (Tauri or GTK; Slint can be a lightweight challenger). Test on the actual target desktop session/compositor and NVIDIA driver:
 1. Transparent floating window with correct alpha compositing and no opaque/white flash.
 2. Always-on-top and normal-window modes; focus, taskbar and workspace behaviour.
@@ -127,7 +127,7 @@ Build minimal equivalent prototypes for Qt Quick/QML and at least one alternativ
 5. Smooth animation and GPU usage at idle and during activity.
 6. Keyboard navigation, screen-reader semantics and reduced-motion support.
 7. Startup, shutdown, crash recovery and memory footprint.
-8. Packaging and runtime dependencies on CachyOS.
+8. Packaging and runtime dependencies on Windows 11 x64.
 9. Licence/SBOM audit of exact modules and bundled assets.
 
 Record measured results, exact OS/desktop/compositor/driver versions, test code and screenshots/logs. Do not infer success from documentation alone.
@@ -140,7 +140,7 @@ Record measured results, exact OS/desktop/compositor/driver versions, test code 
 - GTK Wayland and opacity: https://docs.gtk.org/gtk4/wayland.html and https://docs.gtk.org/gtk4/method.Widget.set_opacity.html
 - Slint window API and licensing: https://docs.slint.dev/latest/docs/slint/reference/window/window/ and https://github.com/slint-ui/slint/blob/master/LICENSE.md
 
-**Status:** Qt 6.12.x + thin C++17 host + QML/Quick Controls is the selected implementation direction. Final release acceptance remains conditional on the specified CachyOS/NVIDIA prototype, GTK4 comparison and exact-module licence audit.
+**Status:** Qt 6.12.x + thin C++17 host + QML/Quick Controls is the selected implementation direction. Final release acceptance remains conditional on the specified Windows 11/NVIDIA prototype and exact-module licence audit.
 
 
 ## Core runtime language — owner-approved
@@ -151,22 +151,22 @@ Record measured results, exact OS/desktop/compositor/driver versions, test code 
 **Tokio is selected as the asynchronous runtime for the Rust core.** Use it for asynchronous task scheduling, timers, I/O and network services where async execution is appropriate. Keep CPU-heavy work off Tokio's async worker threads using bounded blocking pools or dedicated worker processes. Apply explicit concurrency limits, cancellation, deadlines, backpressure and graceful shutdown. Do not make every operation asynchronous by default; use straightforward synchronous code for simple bounded work.
 
 ## Inter-process communication and contracts — selected architecture
-**Decision:** Use Protocol Buffers (proto3) as the canonical typed contract format and gRPC for service-to-service RPC between backend components. On CachyOS/Linux, carry local gRPC traffic over filesystem-backed Unix domain sockets (UDS). The Rust core uses Tokio + Tonic; Python AI/worker services use the official gRPC Python runtime and generated Protobuf bindings. Keep schemas in one version-controlled shared contract package and generate language bindings in CI/builds rather than hand-maintaining duplicate message definitions.
+**Decision:** Use Protocol Buffers (proto3) as the canonical typed contract format and gRPC for service-to-service RPC between backend components. On Windows, validate named-pipe transport across the exact Rust/Python gRPC libraries; use the authenticated loopback fallback only as specified in PLATFORM_WINDOWS.md. The Rust core uses Tokio + Tonic; Python AI/worker services use the official gRPC Python runtime and generated Protobuf bindings. Keep schemas in one version-controlled shared contract package and generate language bindings in CI/builds rather than hand-maintaining duplicate message definitions.
 
 **Desktop and renderer bridge:** Qt/QML and the separate holographic renderer use a narrow Rust-owned local UI gateway over Qt's QLocalSocket/QLocalServer transport abstraction. Use JSON-RPC 2.0 request/response/notification envelopes with explicit protocol version, request IDs, bounded payloads and validated method-specific schemas. This avoids forcing gRPC libraries into QML or the renderer and uses Qt's native local-socket API (Unix domain sockets on Unix; named pipes on Windows). The gateway is a deliberately small presentation API, not a second authority: all commands still pass through Rust's central policy/permission engine.
 
 **Transport boundaries:**
-- Rust ↔ Python/backend workers: gRPC + Protobuf over UDS on Linux.
+- Rust ↔ Python/backend workers: gRPC + Protobuf over validated Windows named pipes or authenticated loopback transport.
 - Qt/QML ↔ Rust UI gateway: JSON-RPC 2.0 over QLocalSocket.
 - Holographic renderer ↔ Rust UI gateway: same narrow JSON-RPC local bridge; no direct access to privileged tools.
 - External model/provider APIs: provider-specific HTTPS/HTTP APIs through adapters; do not expose internal gRPC services to the internet.
 - Durable jobs/events: persist important work state in the core's database/queue; do not treat an in-memory RPC stream as a durable message broker.
 
-**Security and reliability requirements:** Put filesystem sockets under a private per-user runtime directory (0700 directory; socket access limited to the owning user), use filesystem-backed sockets rather than abstract namespace sockets, validate peer credentials where supported, reject unexpected clients, cap message/frame sizes and concurrent requests, apply deadlines/timeouts and cancellation, and log security-relevant operations without logging secrets or sensitive payloads. On Windows, implement the transport abstraction with named pipes and current-user ACLs; do not assume Linux UDS APIs are portable. The gateway must expose only presentation-level methods and must never bypass policy checks.
+**Security and reliability requirements:** Put filesystem sockets under a private Windows named pipes with explicit restrictive ACLs or authenticated loopback transport, use filesystem-backed sockets rather than abstract namespace sockets, validate peer credentials where supported, reject unexpected clients, cap message/frame sizes and concurrent requests, apply deadlines/timeouts and cancellation, and log security-relevant operations without logging secrets or sensitive payloads. On Windows, implement the transport abstraction with named pipes and current-user ACLs; do not assume Linux UDS APIs are portable. The gateway must expose only presentation-level methods and must never bypass policy checks.
 
 **Why this combination:** Protobuf provides generated cross-language contracts and an explicit compatibility discipline; gRPC provides unary and streaming RPC, deadlines and flow control; Tokio/Tonic integrate with the Rust async core; gRPC Python has generated-code support and documented UDS examples. Qt exposes QLocalSocket as Unix local domain sockets on Unix and named pipes on Windows, making it a natural UI bridge. A single JSON-over-socket design would be simpler initially but would require us to invent and maintain backend RPC semantics, streaming, cancellation and schema discipline. A single gRPC design would impose gRPC client dependencies and integration work on the Qt/QML and renderer layers. The split keeps the backend strongly typed while keeping the presentation bridge lightweight.
 
-**Scope:** This is the selected 1.0 architecture, subject to implementation validation on the target CachyOS machine. Benchmark connection setup, sustained event streaming, latency, CPU/RAM use, reconnection, cancellation, overload and shutdown. Do not replace it based on preference alone; record measured blockers and propose an ADR if necessary.
+**Scope:** This is the selected 1.0 architecture, subject to implementation validation on the target Windows 11 x64 machine. Benchmark connection setup, sustained event streaming, latency, CPU/RAM use, reconnection, cancellation, overload and shutdown. Do not replace it based on preference alone; record measured blockers and propose an ADR if necessary.
 
 Research references:
 - Protobuf schema evolution: https://protobuf.dev/programming-guides/editions/ and https://protobuf.dev/programming-guides/json/
