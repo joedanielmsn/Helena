@@ -336,3 +336,13 @@ Research references:
 - Multilingual E5 model card, 384 dimensions, 100 languages, 512-token limit and query/passage prefixes: https://huggingface.co/intfloat/multilingual-e5-small
 
 **Status:** FastEmbed Rust + multilingual-E5-small selected for the initial memory embedding path. Validate retrieval quality, multilingual behaviour, CPU/RAM use and index rebuilds on the target machine.
+## Audio device I/O — selected implementation
+Use **CPAL 0.18.x** as the Rust-owned cross-platform audio device I/O abstraction. On CachyOS/Linux enable the native PipeWire backend and prefer it at runtime; retain PulseAudio and ALSA as fallbacks. CPAL 0.18 adds native PipeWire and PulseAudio backends, with PipeWire preferred when available. Keep device enumeration, input/output stream lifecycle, sample-format negotiation and device-change handling behind a stable Helena audio interface. Windows compatibility uses CPAL's WASAPI backend; macOS uses CoreAudio.
+
+Audio callbacks must remain real-time safe: no model inference, disk I/O, blocking locks, network operations, unbounded allocation or logging that can block. Use bounded preallocated/ring buffers to hand audio to worker threads. Handle device hot-plug, default-device changes, suspend/resume, sample-rate/channel conversion and stream errors. Resampling and denoising occur outside the callback. Microphone permission and visible indicators remain owned by the Rust permission/audio state machine; CPAL device availability is not permission.
+
+Research references:
+- CPAL supported platforms and backends: https://github.com/RustAudio/cpal
+- CPAL 0.18 native PipeWire/PulseAudio release notes: https://github.com/RustAudio/cpal/releases
+
+**Status:** CPAL 0.18.x selected; native PipeWire is the preferred CachyOS backend. Validate the actual PipeWire session, microphone/speaker devices, hot-plug, latency, suspend/resume and fallback behaviour on the target laptop.
