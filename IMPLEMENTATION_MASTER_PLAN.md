@@ -73,3 +73,7 @@ Each batch reports task IDs/status, branch/commits/files, exact commands/actions
 
 ## Open audit/ADR items
 Actual repo state; hardware/desktop/compositor/storage; GUI and renderer; local model/backend; voice stack; memory/Obsidian semantics; IPC; sandbox/plugin model; packaging/update; formal licence and asset/model rights; realistic hardware targets. Gather evidence; do not invent answers.
+
+
+## Language-selection requirement
+The owner is comfortable with multiple programming languages because AI agents will perform much of the coding. This is permission to choose the best justified language per subsystem, not permission to add languages without need. The architecture phase must compare language/runtime choices, interop cost, maintainability, test tooling, security, licensing, contributor accessibility and target-hardware performance. Keep the number of languages deliberate; document every boundary and obtain owner approval for the final stack.
