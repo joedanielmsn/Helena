@@ -25,7 +25,7 @@
 | §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
 | §7 Privacy, memory and local-first operation | P2-03, P2-09, P2-13, P2-15, P2-17, P4-09..P4-14, P5-10, P7-04, P7-12 | Permission, retention, deletion, external-disclosure, export, backup and restore evidence |
 | §8 Operating-system direction | Helena OS is post-1.0; Desktop OS integration: P5-08, P7-06 | Desktop uses standard integration and remains independently installable; no OS respin before separate approval |
-| §9 Engineering principles | P1-01..P1-12, P2-01..P2-17, P7-01..P7-12 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
+| §9 Engineering principles | P1-01..P1-12, P2-01..P2-17, P7-01..P7-13 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
 | §10 Ideas to explore / autonomy and learning | P4-06..P4-08, P6-05..P6-09 | Preserve each idea's product status; implement only where approved and mapped to a bounded task |
 
 ### 1.1 Personality, continuity and learning
@@ -138,7 +138,7 @@
 | Voice and speech system | P4-15..P4-19 |
 | Holographic rendering | P0-05, P3-07..P3-10 |
 | Networking and communication | P1-04..P1-05, P2-05..P2-06, P4-03, P6-01, P6-10 |
-| Security and privacy | THREAT_MODEL.md T-01..T-20; PERMISSION_CATALOG.md; P2-03, P2-09..P2-15, P4-04, P5-01..P5-17, P6-01..P6-14, P7-03 |
+| Security and privacy | THREAT_MODEL.md T-01..T-20; PERMISSION_CATALOG.md; P2-03, P2-09..P2-17, P4-04, P5-01..P5-17, P6-01..P6-15, P7-03 |
 | Reliability and fault tolerance | P2-01..P2-17, P7-04 |
 
 ## 2. PROJECT_SPECIFICATION.md traceability
