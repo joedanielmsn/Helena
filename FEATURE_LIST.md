@@ -1004,3 +1004,19 @@ Help should be discoverable and understandable without requiring the owner to se
 - Allow Helena to design, prototype, test and document her own extensions in an isolated workspace.
 - Require review and appropriate owner approval before installing or activating self-created or third-party extensions.
 - Treat extensions as untrusted: enforce least privilege, sandboxing where feasible, provenance checks and security boundaries; extensions cannot override core principles or permissions.
+
+
+## Desktop and Operating-System Integration
+- **Initial platform: CachyOS/Linux.** Prioritise native Linux desktop integration and validate the experience on CachyOS first.
+- Keep operating-system-specific functionality modular so Windows and other platforms can be supported later without redesigning the core application.
+- Provide native system tray integration.
+- Support configurable global keyboard shortcuts.
+- Integrate with the Linux desktop shell, taskbar/panel and desktop environment where supported.
+- Support multi-monitor awareness and placement.
+- Provide file associations for Helena-supported formats where supported by the desktop environment.
+- Integrate with native operating-system notifications.
+- Offer clipboard integration with clear privacy controls and user-configurable access.
+- Support optional startup and background-service integration, controlled by the owner.
+- Integrate with supported desktop applications through explicit, permission-scoped interfaces.
+- Provide a documented API for other desktop applications to communicate with Helena.
+- Respect operating-system permissions, desktop-environment differences and graceful degradation when a capability is unavailable.
