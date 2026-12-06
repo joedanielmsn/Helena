@@ -312,3 +312,6 @@ These exploratory ideas should be researched and validated before becoming hard 
 - Account for time, changed circumstances, and newer decisions that supersede older ones.
 - Surface useful related memories where appropriate without overwhelming the user with irrelevant results.
 - Distinguish remembered information from inference and communicate uncertainty.
+
+### Linked memory versions and evolving preferences
+When a preference, opinion, project decision, or other memory changes, Helena should preserve both the earlier and newer records and explicitly link them. The newer record must be marked as the current/latest version when the change is confirmed, while the earlier record remains available as historical context. Links should make the relationship and chronology clear (for example, "supersedes" / "superseded by"), and retain dates, provenance, and the reason for the change when known. Retrieval should normally prioritise the current version for present-day decisions while still allowing Helena to explain the history and how the change occurred. She must not assume every later statement automatically replaces an earlier one: distinguish a confirmed change from a temporary exception, context-specific preference, uncertainty, or contradiction that needs clarification. Never silently overwrite the older record.
