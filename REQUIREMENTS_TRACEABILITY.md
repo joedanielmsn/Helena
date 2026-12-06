@@ -225,3 +225,24 @@ The following items remain in the exploratory portion of FEATURE_LIST.md and are
 - P3-13..P3-14: system tray lifecycle and extensible widget host.
 - P4-22: local coordinator model benchmark; P4-23: personality/behaviour runtime and Character Bible evaluation.
 - P5-17: time-zone-aware local scheduling and reminders.
+
+### 6.1 Architecture, foundation and gate task coverage
+The following tasks implement or verify cross-cutting requirements and are mapped here explicitly so that no checklist task is orphaned.
+
+| Task IDs | Requirement coverage |
+|---|---|
+| P0-01, P0-11..P0-12 | Repository preservation, factual readiness evidence and owner-controlled phase gate; project governance and safe implementation handoff |
+| P0-04, P1-03 | Qt/GTK comparison prototype and selected Qt application skeleton; desktop-shell and accessibility requirements |
+| P0-08, P2-04, P2-11, P6-02 | Desktop API/sandbox preflight, capability manifests, Landlock/seccomp and Wasmtime host; permission boundaries and plugin isolation |
+| P0-09, P4-11 | SQLite/FTS5/WAL/backup preflight and embedding pipeline; local memory persistence, search and recovery |
+| P1-02, P1-10 | Reproducible Python worker workspace and developer environment; maintainability and contributor onboarding |
+| P1-09 | XDG data/config/state/cache separation; local-first privacy and user-controlled data portability |
+| P1-11, P4-05 | Versioned health contracts and bounded Python AI worker service; fault isolation and service reliability |
+| P7-02 | Full regression and end-to-end verification across core, UI, renderer, AI, memory, voice, tools and integrations |
+
+### 6.2 New architecture decision coverage
+- D-046 / P4-01, P4-22: llama.cpp local inference process boundary, resource policy and target-machine coordinator-model benchmark.
+- D-047 / P0-04, P3-07..P3-10: Godot Mobile renderer starting profile, Compatibility fallback and target compositor/resource validation.
+- D-048 / P4-09..P4-13: Markdown canonical memory, SQLite FTS5/BM25, exact local vector ranking, RRF and rebuild/deletion correctness.
+- D-049 / P4-15..P4-16: sherpa-onnx speech stack, multilingual Kokoro TTS benchmark, ASR/VAD and voice asset licensing.
+
