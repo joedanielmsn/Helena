@@ -136,3 +136,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test chunking/overlap, model-version changes, re-embedding, stale-vector detection and full index rebuild from Markdown.
 - Verify corrections, supersession and deletion remove all derived embeddings and cached results.
 - Measure batch embedding CPU/RAM/latency and ensure background embedding does not block foreground interactions.
+## Audio device integration tests
+- Test CPAL PipeWire backend selection on CachyOS, then PulseAudio/ALSA fallback.
+- Test device enumeration, default-device changes, unplug/replug, suspend/resume and stream recovery.
+- Test common sample rates, channel layouts and sample formats; verify resampling correctness.
+- Measure input/output latency, underruns, overruns, callback duration and CPU usage.
+- Verify callbacks perform no blocking I/O, model inference, unbounded allocation or blocking locks.
+- Verify permission revocation stops capture promptly and indicators reflect actual capture state.
