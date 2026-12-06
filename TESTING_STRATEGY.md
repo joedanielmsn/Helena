@@ -269,3 +269,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify no game-extracted assets, copied dialogue/music/voice recordings or unlicensed third-party materials are present in release artifacts.
 - Verify the shipped voice is an original synthetic voice profile, not a clone/close imitation of the original voice actor.
 - Verify project-name/brand and character IP review is completed before Stable release.
+
+
+## Public-release asset and brand review
+- Inventory every character, voice, model, animation, texture, font, icon, music, sound effect and written asset included in the release.
+- Verify creator/source, exact revision/hash, licence, attribution and redistribution rights for every item.
+- Confirm no protected game assets, dialogue, music, logos or extracted/closely recreated character/voice material is included.
+- Verify voice assets are licensed synthetic voices and are not clones or imitations of a real voice actor.
+- Confirm SBOM/asset manifest and notices match the actual package contents; unresolved rights block Stable release.
