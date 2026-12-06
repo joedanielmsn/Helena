@@ -344,3 +344,21 @@ Use the XDG Camera portal to request camera access and consume the authorised Pi
 
 ### D-042 rationale and boundaries
 Use a provenance-verified ONNX conversion of YAMNet with ONNX Runtime CPU in a bounded worker. It processes roughly 0.975-second windows and its class scores are not calibrated probabilities. Use results only as uncertain low-stakes observations; never trigger consequential actions from a sound label alone. Ambient-sound listening is a separate opt-in microphone capability from voice conversation. Discard raw audio by default. YAMNet model/code are Apache-2.0; AudioSet class map is CC BY-SA 4.0 and needs a separate notice. Compare ONNX output with the reference model and audit conversion provenance before use.
+
+
+## Online model-provider eligibility and disclosure policy — 2026-12-06
+| ID | Decision | Status |
+|---|---|---|
+| D-043 | Every remote provider/model requires a dated, source-linked eligibility and data-handling manifest; fail closed on unknown or incompatible terms | Confirmed policy; compliant provider allowlist remains empty pending review |
+
+### D-043 rationale and boundaries
+The Rust Model Gateway must evaluate more than price. Each provider/model manifest records account-age requirements, permitted application audience (including restrictions on services likely accessed by under-18s), geography, model-specific terms, pricing and charge triggers, free-tier quotas/expiry, retention, human review, training/improvement use, data location/subprocessors where published, tool capabilities and last verification date. If required information is unknown, stale, contradictory or incompatible with the account holder or Helena's audience, block the request before network transmission.
+
+Research checked 2026-12-06:
+- Gemini API Additional Terms require users to be 18+, prohibit API clients directed toward or likely accessed by under-18s, and state that unpaid-service prompts and responses may be used to improve Google products and may be reviewed by humans; sensitive/confidential/personal information must not be submitted to unpaid services: https://ai.google.dev/gemini-api/terms
+- Groq Services Agreement requires users to be 18+ and states the Cloud Services are not for consumer use: https://console.groq.com/docs/legal/services-agreement
+- OpenRouter Terms require users to be 18+ and flow through underlying model-provider terms: https://openrouter.ai/terms
+
+Accordingly, Gemini API, Groq Cloud and OpenRouter are not approved for the current project configuration. Keep their adapters disabled; do not configure credentials or route requests to them. An adult account/API key is not a workaround for an application-audience restriction. Do not automate account creation, misstate age, bypass access controls or use proxies to evade provider restrictions. Reconsider only after a fresh terms review establishes compatibility. No paid fallback, automatic billing activation, auto-recharge or over-quota charge is permitted.
+
+Private memory, credentials, files, account content and sensor data remain local-only by default. External context requires minimisation, explicit disclosure permission and provider-specific data-use compatibility. A provider that may use unpaid prompts for product improvement or human review must not receive sensitive, confidential or personal data.
