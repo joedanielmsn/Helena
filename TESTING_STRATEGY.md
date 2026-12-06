@@ -151,3 +151,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test QLocalSocket disconnect/reconnect, stale snapshot recovery, malformed/oversized messages and protocol version mismatch.
 - Verify QML cannot bypass the typed bridge, open arbitrary sockets, invoke commands or access credentials.
 - Test keyboard-only use, screen readers, contrast, scaling, reduced motion and focus navigation.
+## MCP integration security tests
+- Test protocol-version negotiation, capability discovery, stdio and Streamable HTTP transports.
+- Test malicious/misleading tool descriptions, annotations, prompts and returned content as untrusted input.
+- Test schema/argument validation, oversized outputs, timeouts, cancellation, server crashes and reconnect.
+- Verify local MCP servers cannot access home directories, session bus, display sockets, credentials or network unless specifically granted.
+- Verify remote endpoints are allowlisted and scoped credentials remain in the keyring.
+- Verify every MCP call is checked by Rust permission policy and sensitive actions require confirmation.
+- Verify server-initiated sampling is disabled by default and cannot cause hidden provider calls.
