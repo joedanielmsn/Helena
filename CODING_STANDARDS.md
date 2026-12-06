@@ -64,3 +64,11 @@
 
 ## Definition of done
 Scope met; tests and acceptance criteria evidenced; security/privacy/resource impact reviewed; docs updated; changes committed and recoverable; no concealed blockers.
+
+
+## Multi-language codebase
+- Multiple languages are permitted when each has a clear subsystem responsibility and measurable benefit.
+- Avoid adding a language for convenience in one small feature if it creates disproportionate build, security, packaging or maintenance burden.
+- Every language boundary must have documented schemas/contracts, ownership, error handling, versioning and tests.
+- Keep hot-path interfaces efficient and minimise unnecessary serialization/process hops.
+- Maintain consistent formatting, linting, dependency pinning, security scanning and CI coverage for every language.
