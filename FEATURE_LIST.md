@@ -587,3 +587,14 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Enforce workspace boundaries, least privilege, resource limits, and auditable command history.
 - Do not grant unrestricted access to the user's system shell, personal files, protected system areas, or production environments.
 - Require relevant approval for protected/system changes, external actions, production deployment, or chargeable operations. No spending without explicit approval.
+
+
+### Dedicated and Shared Browser Access
+
+- Provide Helena with a dedicated browser integrated into her workspace for research, documentation, educational content, and authorised web workflows.
+- Support use of the user's existing browser when the user explicitly enables the integration and grants relevant permissions.
+- Keep Helena's browser profile and the user's browser/session context distinguishable; use profile/session isolation where practical.
+- Support research tabs, bookmarks, source capture, comparison, and continuity across permitted sessions.
+- Treat signed-in session access as scoped, not blanket permission: reading private content, changing settings, submitting forms, publishing, messaging, purchases, and other consequential actions require the relevant permission or approval.
+- Respect privacy, platform terms and age restrictions; never bypass access controls or age gates.
+- Make active profile, permissions, and consequential actions transparent and auditable.
