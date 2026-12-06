@@ -688,3 +688,12 @@ The Helena Desktop interface should include all of the following initial section
 - **Settings:** Appearance, permissions, integrations, privacy, security and system controls.
 
 The interface should be modular and extensible, allowing additional sections and features to be introduced as Helena's capabilities evolve. Sections should be reorganisable and customisable where appropriate, while maintaining a coherent, discoverable experience. Helena's astral holographic presence remains central to the desktop experience and should feel integrated into the interface rather than like an avatar attached to a conventional dashboard. New sections must respect the established privacy, permission, safety and reliability boundaries.
+
+## Navigation, command palette and custom workspaces
+
+Helena Desktop should combine three complementary navigation and layout systems:
+1. **Collapsible sidebar:** Main sections, expandable sub-sections and favourites, with the ability to hide the sidebar to maximise workspace area.
+2. **Universal command palette:** Search across sections and available content, navigate directly to features, find memories and projects, launch tools, and request actions from Helena. Results and actions must respect permissions and access boundaries.
+3. **Customisable workspace:** Movable, resizable and pinnable panels, with configurable layouts and the ability to create, save, switch between and manage custom workspaces.
+
+Provide useful activity-oriented workspace presets, including coding, studying, gaming and creative work, while allowing users to create their own layouts. Layout customisation should not weaken privacy, security, permission or safety controls. Navigation should remain coherent, discoverable and accessible as new sections are added.
