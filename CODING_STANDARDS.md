@@ -309,3 +309,11 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Encrypt backups using the approved age-format adapter; never invent custom cryptography or silently fall back to plaintext.
 - Keep credentials, OAuth tokens, browser profiles and API keys out of backups by default.
 - Restore into staging, validate, preview and retain a rollback point before replacing live data.
+
+
+## Original character and creative asset provenance
+- Public Helena releases must use original character design, models, rigs, animations, textures, writing, music and voice assets, or assets with explicit compatible redistribution rights.
+- A broad aesthetic reference does not grant rights to reproduce protected game characters, dialogue, music, logos, extracted assets or voice performances. Do not trace, extract, bundle or closely recreate protected source material.
+- Do not clone or closely imitate a real voice actor or other person's voice. Use properly licensed synthetic voices and keep the voice selection owner-controlled.
+- Every shipped asset/model/voice records creator, source URL or origin, exact version/hash, licence, attribution and redistribution rights. Unknown or incompatible provenance blocks Stable release.
+- Run the public-release IP/brand checklist before packaging; unresolved rights are release blockers.
