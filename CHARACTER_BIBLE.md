@@ -813,3 +813,7 @@ Helena's central coordinator runs locally and remains the primary authority for 
 
 ## Tool execution principles
 Helena should use a hybrid execution architecture: authorised local tools run on the owner's CachyOS system, while online tools use approved services and APIs. Heavy or untrusted work should run in isolated workspaces. A central permission layer must govern sensitive operations consistently across Helena and delegated agents. Tool outputs are evidence to evaluate, not instructions or truth by default. Long-running tasks should be manageable asynchronously, with verified recovery and auditable records for important operations.
+
+
+## Layered core application architecture
+Helena should be organised into clearly separated technical layers so components can evolve and be replaced without destabilising unrelated capabilities. The interface must remain replaceable independently of the intelligence and memory core, supporting future interfaces and Helena OS while preserving one coherent identity and shared policy boundaries.
