@@ -561,3 +561,16 @@ Helena Desktop should provide a unified, multimodal conversation experience:
 - **Multimodal input:** Accept supported screenshots, documents, images, audio and other supported content, and clearly communicate unsupported formats or processing limitations.
 
 Users should be able to switch fluidly between text and voice without losing the relevant conversational context. Audio, screen and file access remain independently permissioned and controllable. Conversation context must not silently grant permission to observe, retain, transmit or act on information.
+
+## Desktop presence and notifications
+
+Helena Desktop should support these presence and notification modes:
+- **Floating holographic presence:** Helena can remain visibly present above or alongside other applications, without unnecessarily obstructing the user's work.
+- **Mini mode:** A compact version of her holographic presence that uses minimal screen space while retaining quick access.
+- **Expanded mode:** Full access to conversation and the broader Helena Desktop workspace.
+- **Notification bubbles:** Small, expressive, context-appropriate notifications for discoveries, reminders, milestones and important events.
+- **Quick interaction:** Direct interaction through clicking and configurable keyboard shortcuts.
+- **Do Not Disturb and focus modes:** Respect quiet periods and focused activity, while allowing genuinely critical alerts through according to the established priority rules.
+- **Custom positioning:** Allow users to choose and adjust Helena's position, including across multiple monitors.
+
+Transitions between presence modes should be smooth and preserve conversational/task context. Helena may adapt her position and presentation to avoid covering important content, while respecting user placement preferences. Notifications should be prioritised, concise, configurable and non-intrusive. Presence and notification features must not imply observation or sensor access that has not been authorised.
