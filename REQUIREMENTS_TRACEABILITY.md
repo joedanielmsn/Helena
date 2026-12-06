@@ -158,7 +158,7 @@
 | §13 Reliability, performance and user experience | P2-01..P2-16, P3-05, P7-04..P7-05 |
 | §14 Testing and acceptance | P1-06..P1-08, P7-01..P7-05 |
 | §15 Suggested implementation roadmap | Superseded by IMPLEMENTATION_MASTER_PLAN.md |
-| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-051 |
+| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-052 |
 | §17 Coding-agent instructions | Superseded by HERMES_INSTRUCTIONS.md |
 | §18 Definition of success | Gate G7 and owner 1.0 acceptance |
 
@@ -263,3 +263,11 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 | Original astral character design and 3D assets | D-051, P3-08 | Asset manifest records creator, source, hash, licence, attribution and redistribution rights |
 | Original synthetic voice and licensed speech assets | D-051, D-049, P0-07, P4-15..P4-16 | No cloned voice; each model/voice pack independently reviewed |
 | Public-release brand/IP clearance | D-051, P7-07, P7-13 | Written rights/provenance checklist; unresolved rights block Stable release |
+
+
+### D-052 TypeScript UI plugin traceability
+| Capability | Decision/task mapping | Acceptance evidence |
+|---|---|---|
+| TypeScript UI worker runtime | D-052, P6-15 | Node.js LTS worker sandbox, bounded stdio protocol and no ambient authority |
+| Declarative UI rendering | PLUGIN_SYSTEM_SPEC.md, P6-15 | Host validates tree and renders allowlisted Qt Quick components only |
+| Plugin action requests | P2-03, P6-15 | Rust re-authorises each action; worker cannot grant capabilities |
