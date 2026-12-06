@@ -321,3 +321,18 @@ Research references:
 - Matcha sherpa-onnx model catalogue: https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/matcha.html
 
 **Status:** Zipformer INT8 + Whisper multilingual fallback, Silero VAD, Kokoro English TTS + Matcha fallback are the 1.0 benchmark shortlist. Exact default voice and model pack are selected after quality, accent, language, latency, licensing and resource tests.
+## Memory embedding runtime and model — selected direction
+**Runtime:** Use `fastembed-rs` (Apache-2.0) inside the Rust-owned memory service. It provides local ONNX-based embeddings and supports `intfloat/multilingual-e5-small`; no Python embedding sidecar is required. Pin the crate/runtime and audit transitive dependencies.
+
+**Model:** Use `intfloat/multilingual-e5-small` (MIT) as the initial embedding model: 384 dimensions, 12 layers, 512-token input limit, trained for roughly 100 languages. Low-resource languages may have reduced quality. Apply the required prefixes exactly: `passage: ` for stored memory chunks and `query: ` for retrieval queries, including non-English text. Normalize embeddings consistently and use cosine/dot-product ranking only with the matching normalization convention.
+
+**Retrieval:** Keep SQLite FTS5/BM25 as the dependable lexical path. Store vectors and metadata (model ID, revision/hash, dimensions, normalization, chunker version, creation time) in SQLite. Begin with bounded exact in-process similarity ranking; do not add a separate vector database or SQLite vector extension until measured corpus size/latency justifies it. Hybrid retrieval combines lexical and semantic candidates, applies importance/sensitivity/temporal/context filters, and preserves provenance. No semantic result can bypass sensitivity or access controls.
+
+**Chunking and migrations:** Split long records into stable, overlapping chunks before embedding; respect the model's 512-token limit and do not silently truncate away meaningful memory. Re-embed when model revision, chunking or preprocessing changes; retain model/version metadata so stale vectors can be identified and rebuilt. Embeddings are derived data and must be deleted/rebuilt when the canonical Markdown record is corrected, superseded or deleted. Generate embeddings in bounded background batches so memory capture and foreground interaction remain responsive.
+
+Research references:
+- FastEmbed Rust model list and ONNX runtime: https://docs.rs/fastembed/latest/fastembed/ and https://docs.rs/fastembed/latest/fastembed/enum.EmbeddingModel.html
+- FastEmbed Rust repository/licence: https://github.com/Anush008/fastembed-rs
+- Multilingual E5 model card, 384 dimensions, 100 languages, 512-token limit and query/passage prefixes: https://huggingface.co/intfloat/multilingual-e5-small
+
+**Status:** FastEmbed Rust + multilingual-E5-small selected for the initial memory embedding path. Validate retrieval quality, multilingual behaviour, CPU/RAM use and index rebuilds on the target machine.
