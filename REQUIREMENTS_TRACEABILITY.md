@@ -18,7 +18,7 @@
 | Feature List section / capability | Implementation tasks | Acceptance evidence |
 |---|---|---|
 | §1 Identity and experience | P3-08..P3-09, P4-06, P6-07..P6-08 | Character Bible behaviour and presentation evaluations; consistent identity across text, voice and hologram |
-| §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17..P5-18, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
+| §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17..P5-19, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
 | §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16, D-051 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
 | §4 Listening and interaction | P0-07, P4-15..P4-19, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
 | §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-23, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
@@ -158,7 +158,7 @@
 | §13 Reliability, performance and user experience | P2-01..P2-16, P3-05, P7-04..P7-05 |
 | §14 Testing and acceptance | P1-06..P1-08, P7-01..P7-05 |
 | §15 Suggested implementation roadmap | Superseded by IMPLEMENTATION_MASTER_PLAN.md |
-| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-053 |
+| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-054 |
 | §17 Coding-agent instructions | Superseded by HERMES_INSTRUCTIONS.md |
 | §18 Definition of success | Gate G7 and owner 1.0 acceptance |
 
@@ -278,3 +278,10 @@ The following tasks implement or verify cross-cutting requirements and are mappe
 |---|---|---|
 | Local world clock | D-053, P5-18 | IANA timezone tests; no network or location permission |
 | Weather widget | D-053, P5-18, weather.forecast.read | Manual city only; Open-Meteo non-commercial terms/rate limits; CC BY attribution; cache/offline tests; no GPS |
+
+
+### D-054 local media controls traceability
+| Capability | Decision/task mapping | Acceptance evidence |
+|---|---|---|
+| Local player discovery and metadata | D-054, P5-19, media.metadata.read | MPRIS 2.2 only; per-player opt-in; no external metadata disclosure |
+| Basic playback control | D-054, P5-19, media.playback.control | Play/Pause/Next/Previous/optional seek; no OpenUri/Quit/playlist modification |
