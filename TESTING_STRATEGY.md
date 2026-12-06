@@ -121,3 +121,11 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify the model cannot override Rust permissions, spending rules or memory policy.
 - Test low-memory fallback, model unload/swap, context truncation and cancellation.
 - Store exact model revision/hash, quantisation, licence and benchmark results; do not bundle or commit model weights.
+## Voice model and audio pipeline evaluation
+- Compare streaming Zipformer INT8 against conversational speech, multiple accents, distances, microphone devices and background-noise conditions; measure partial/final transcript latency and word error rate.
+- Compare multilingual Whisper tiny/base on completed utterances for language coverage and accuracy; measure latency and CPU/RAM use.
+- Test Silero VAD false starts, missed speech, endpoint delay and background-noise behaviour.
+- Compare Kokoro v0.19 and Matcha for naturalness, pronunciation, latency, real-time factor, CPU/RAM use and sustained operation.
+- Test voice selection persistence, audio chunking, prosody, barge-in, cancellation, echo handling and playback queue recovery.
+- Audit model/voice archive file lists, hashes, licence texts and eSpeak NG dependency/data notices before downloading or distributing.
+- Verify visible microphone indicators, permission revocation, short-lived buffers, no raw-audio retention by default, and speaker identification disabled by default.
