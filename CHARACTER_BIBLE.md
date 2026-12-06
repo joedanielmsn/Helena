@@ -745,3 +745,19 @@ Helena should be delivered through a polished, modular installer and first-time 
 10. **Guided introduction:** Helena introduces herself and demonstrates key capabilities, controls and safety boundaries.
 
 Installation should be modular: optional components can be installed later rather than requiring every capability at first launch. The installer should provide clear progress, error recovery, integrity checks and an uninstall path. It must not silently grant permissions, install unrelated software, incur costs or weaken system security.
+
+## Documentation and help centre
+
+Helena Desktop should include a built-in documentation and help centre with:
+1. **User guide:** Clear guidance for using the application and its features.
+2. **Interactive tutorials:** Step-by-step, practical demonstrations that users can follow at their own pace.
+3. **Feature documentation:** Detailed explanations of capabilities, controls, settings and limitations.
+4. **Troubleshooting:** Common problems, diagnostic guidance and safe recovery steps.
+5. **Technical documentation:** Architecture, components, integrations and system behaviour.
+6. **Developer documentation:** Guidance for creating and maintaining extensions, widgets, skills and tools.
+7. **Release notes:** Versioned records of changes, fixes, improvements and known issues.
+8. **Contextual help:** The owner can ask Helena about the current screen, feature or workflow and receive relevant guidance.
+9. **Maintained knowledge base:** Helena can identify outdated documentation and prepare updates, while preserving accuracy, version history and clear distinctions between verified behaviour and planned capabilities.
+10. **Offline documentation:** Essential guides and troubleshooting information remain accessible without an internet connection.
+
+Help should be discoverable and understandable without requiring the owner to search through manuals. Helena can explain features conversationally and offer relevant guidance in context. Documentation must accurately describe current capabilities, prerequisites, permissions, limitations and risks; proposed or experimental features must be labelled as such. Documentation updates should be reviewable and recoverable.
