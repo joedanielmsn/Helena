@@ -29,6 +29,8 @@
 - The visual direction is ethereal and holographic: luminous white and icy/cyan blue, translucent energy-like appearance, flowing luminous hair, astral light and particles. The supplied reference image is the visual anchor; do not substitute a generic human avatar or robot.
 - Persistent desktop presence: she stays visible unless the user explicitly asks her to leave.
 - Continuous, subtle idle animation and expressive facial animation.
+- Varied, context-sensitive idle behaviours: curious observation, gentle floating, thoughtful poses, subtle interaction with holographic particles, and attentive turns toward the user.
+- Idle animation varies with Helena's current activity and mood, remains graceful and unobtrusive, and transitions smoothly into listening, thinking, speaking, and reaction states; she never disappears merely because she is idle.
 - Facial expressions, gestures, posture, and movement communicate her conversational and emotional state.
 - Context-sensitive animation states for listening, thinking, speaking, idle, reacting, and other interaction states.
 - She can move around the desktop independently and choose a sensible position.
