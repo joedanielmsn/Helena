@@ -172,3 +172,12 @@ Scope met; tests and acceptance criteria evidenced; security/privacy/resource im
 - Contributors retain copyright; no copyright assignment or CLA is required.
 - Do not require DCO sign-offs until a privacy-conscious contribution process is approved; never demand public personal information without a clear, documented need.
 - Reject dependencies/assets with unknown or incompatible licences from release builds.
+## Credential and private-data handling
+- Store external credentials only in the OS credential store through the trusted Rust vault abstraction.
+- On Linux use freedesktop Secret Service; verify KWallet and other provider behaviour.
+- Fail closed: never write credentials to plaintext config, environment files, logs or database columns as a fallback.
+- Keep raw credentials inside trusted core/provider connectors; plugins/workers receive only scoped brokered operations.
+- Use restrictive permissions for XDG data/config/state directories; do not claim this protects against same-user malware.
+- Never log secrets, auth headers, private memory payloads or decrypted backup contents.
+- Use age-format encryption for backups containing private data; store recovery keys/passphrases separately and test restoration.
+- Do not implement cryptographic primitives or key derivation manually; use vetted, maintained implementations and reviewed parameters.
