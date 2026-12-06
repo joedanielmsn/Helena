@@ -143,6 +143,23 @@ Plan a clear settings/control area for:
 
 Settings can be delivered incrementally, but the architecture should not make them difficult to add.
 
+### 4.4 Personal projects dashboard
+
+The desktop application must include a built-in Personal Projects Dashboard for Helena's self-directed work. This is part of the desktop app itself, not a separate website or mandatory external service.
+
+The dashboard should provide a transparent overview of:
+- Active projects and ambitions, with descriptions, goals, priorities, and current status.
+- What Helena is currently researching, learning, planning, or building.
+- Prototype work, including demonstrations or accessible project artifacts where available.
+- Completed projects and discoveries.
+- Progress history, milestones, next steps, blockers, and resource use where useful.
+- Items awaiting user input or approval, with a clear explanation of what approval would permit.
+
+The user should be able to inspect project details and activity, pause or resume work, and cancel projects. Controls must be clear and effective; pausing or cancelling should stop relevant background work and communicate any safe cleanup that may be needed. The dashboard must distinguish proposed, in-progress, tested, completed, and approval-pending work, and must not present unverified outcomes as completed.
+
+The dashboard should respect privacy and permission boundaries: show meaningful activity without exposing secrets or sensitive data unnecessarily. It should also make background activity and resource usage sufficiently transparent for the user to understand what Helena is doing.
+
+
 ---
 
 ## 5. 3D avatar and desktop presence
