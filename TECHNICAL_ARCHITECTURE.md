@@ -230,3 +230,20 @@ Research references:
 - AppImage desktop integration (future option): https://docs.appimage.org/reference/desktop-integration.html
 
 **Status:** Selected CachyOS/Arch-native packaging and user-session service model for 1.0. Final PKGBUILD, dependency closure, signatures/attestations, upgrade/rollback and clean-install/uninstall tests remain release gates.
+## Project licensing and contribution provenance — selected direction
+**Application source code:** GPL-3.0-or-later. This matches the project's copyleft preference and is compatible with Qt modules offered under LGPLv3 or GPLv3, provided the selected Qt module is actually used under an applicable compatible licence. Do not combine GPLv3 code with GPLv2-only components unless a separate compatible licensing path is verified. Audit every Qt module and transitive dependency at the exact pinned version.
+
+**Documentation:** CC BY-SA 4.0 for Helena-authored project documentation. **Shipped original non-software creative assets** (for example, character artwork, models and animation assets) may use CC BY-SA 4.0 where the contributor has the rights and explicitly agrees. Do not apply these project licences automatically to user-created Astral Studio outputs, private memories, user files, model outputs, or third-party assets. Every third-party model, voice, dataset, font, icon, texture and other asset retains its own licence and provenance record.
+
+**Contribution policy:** Contributors retain copyright; do not require copyright assignment. Maintain clear source/provenance records and require contributors to confirm they have the right to submit each contribution under its indicated licence. Do not require public legal names, personal email addresses or a DCO sign-off until a privacy-conscious contribution process has been reviewed. DCO 1.1 records that submitted personal information and sign-offs may be retained indefinitely; avoid imposing this without a clear need and transparent policy. No CLA is selected for 1.0.
+
+**Compliance:** Use SPDX identifiers in file headers/metadata where appropriate and maintain a machine-readable licence inventory/SBOM. Include required licence texts and notices in distributions. Reject unlicensed or unclear-provenance assets from shipped builds until resolved. Model and voice licences must be evaluated independently of inference-engine code licences.
+
+Research references:
+- Qt licensing/module table: https://doc.qt.io/qt-6/licensing.html
+- Qt open-source obligations: https://www.qt.io/development/open-source-lgpl-obligations
+- GNU GPL compatibility FAQ: https://www.gnu.org/licenses/gpl-faq.html
+- CC BY-SA 4.0 legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+- DCO 1.1 and public-record implications: https://www.eclipse.org/legal/dco/dco.html and https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html
+
+**Status:** GPL-3.0-or-later for code and CC BY-SA 4.0 for documentation are selected project directions. Complete a full repository/dependency/asset provenance and compatibility audit before adding final licence files or shipping bundled assets. This is an engineering recommendation, not legal advice.
