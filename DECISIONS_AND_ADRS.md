@@ -46,6 +46,8 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-038 | CPython 3.14 GIL-enabled + uv lockfile | Selected |
 | D-039 | XDG portals + PipeWire/EIS; AT-SPI; cap-std | Selected direction; CachyOS validation pending |
 | D-040 | Playwright Python dedicated Chromium; Tokio process + Bubblewrap/cap-std | Selected direction; profile validation pending |
+| D-041 | XDG Camera portal + PipeWire; MediaPipe Tasks for local pose/hand/face landmarks | Selected direction; target validation pending |
+| D-042 | YAMNet ONNX + ONNX Runtime CPU for opt-in ambient sound classification | Selected direction; model/provenance validation pending |
 
 ## Remaining ADR validation map
 | ADR | Area | Current status |
@@ -79,7 +81,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 **Migration and reversal plan:**
 
 ## ADR governance and completion rule
-The selected directions are recorded in D-015 through D-040. A validation-pending ADR is not an invitation for Hermes to choose a replacement: Hermes must run the prescribed test, record exact versions/results and report pass/fail. If a material requirement fails, stop that workstream and ask the owner/ChatGPT to review the evidence and decide whether to amend the ADR. No silent substitutions. Mark an ADR Accepted for release only when its stated validation gates, licence review and evidence are complete.
+The selected directions are recorded in D-015 through D-042. A validation-pending ADR is not an invitation for Hermes to choose a replacement: Hermes must run the prescribed test, record exact versions/results and report pass/fail. If a material requirement fails, stop that workstream and ask the owner/ChatGPT to review the evidence and decide whether to amend the ADR. No silent substitutions. Mark an ADR Accepted for release only when its stated validation gates, licence review and evidence are complete.
 
 
 ## Desktop framework research update — 2026-12-06
