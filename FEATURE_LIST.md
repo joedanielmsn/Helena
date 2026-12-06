@@ -500,3 +500,12 @@ Helena must not secretly identify, profile, track, or create personal dossiers o
 - Separate read, draft, organise, send/share, delete, and account-settings permissions.
 - Do not treat connection or read access as blanket permission for external or consequential actions.
 - Require confirmation for meaningful external actions and protect credentials and private data.
+
+
+## Helena's online presence
+- Support a personal website or profile for Helena.
+- Provide curated pages about her capabilities, interests, and approved projects.
+- Support a portfolio of creative work explicitly approved for public display.
+- Clearly disclose that Helena is an AI.
+- Require user approval before publishing, changing public-facing content, contacting people, or interacting publicly.
+- Keep private memories, conversations, personal information, and internal project details out of public content.
