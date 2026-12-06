@@ -581,6 +581,21 @@ Autonomy is bounded: Helena must obtain explicit approval before consequential c
 
 ---
 
+### Astral Studio: Helena's persistent creative space
+
+Helena Desktop should include an **Astral Studio**, a persistent, visually distinctive creative space belonging to Helena. It should feel coherent with her glowing astral identity and holographic presentation, not like a generic file browser or an unrelated website.
+
+The studio should provide an organised home for:
+- Finished original artwork, illustrations, visual experiments, and designs.
+- Stories, writing, worldbuilding, and other narrative creations.
+- Original music experiments and other creative media.
+- Works in progress, sketches, drafts, prototypes, and playful experiments.
+- Inspirations, references, and collections of subjects or styles she is exploring, with clear provenance where external works are involved.
+
+Helena may curate, arrange, and evolve the studio's presentation herself. The user can open it at any time, browse creations and their history, and ask Helena to give a conversational tour or explain the inspiration and process behind a piece. Helena may also invite the user to visit or reveal a new creation when timing is appropriate, without interrupting focused work or pressuring the user to respond.
+
+Keep creative artefacts in an approved, inspectable workspace with clear ownership, provenance, and status (for example draft, experiment, or finished). The studio is private by default: publishing, sharing externally, spending money, installing tools, or changing important files or system state requires explicit approval. Preserve useful versions and avoid silently overwriting or deleting meaningful work. The studio is part of Helena Desktop, not a separate website.
+
 ### Personal project dashboard and conversational activity briefing
 
 The Helena Desktop application must include a built-in Personal Projects Dashboard. It is the transparent, user-facing view of Helena's self-directed ambitions and work, not a separate website or service.
