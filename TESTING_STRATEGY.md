@@ -176,3 +176,10 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test idempotency under duplicate delivery and crash after external side effect but before job acknowledgement.
 - Verify task payloads contain no credentials and that permission policy is checked again at execution time.
 - Test consistent backup/restore of memory Markdown, memory SQLite and runtime SQLite with WAL active.
+## Cross-language contract tests
+- Run Buf format, lint, build and strict breaking-change checks in CI.
+- Regenerate Rust and Python bindings and fail if generated files differ from committed outputs.
+- Run Rust↔Python gRPC contract tests for all service methods, optional fields, unknown fields and error semantics.
+- Test version negotiation and backward-compatible additive schema changes.
+- Verify removed Protobuf field numbers/names are reserved and never reused.
+- Test durable job payload version migrations independently of RPC schema migrations.
