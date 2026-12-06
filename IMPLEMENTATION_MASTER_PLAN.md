@@ -241,7 +241,7 @@ The following explicit tasks close gaps found between the feature inventory and 
 - P2-17: consistent encrypted backup/restore, integrity checks and granular restore.
 - P3-13: system-tray lifecycle, close-to-hide and explicit exit confirmation.
 - P3-14: safe built-in widget host with versioned capability declarations.
-- P4-22: coherent personality/behaviour runtime evaluated against CHARACTER_BIBLE.md.
+- P4-23: coherent personality/behaviour runtime evaluated against CHARACTER_BIBLE.md.
 - P5-17: local time-zone-aware scheduling and reminders, independent of calendar sync.
 - P7-12: documented portable import/export with secrets excluded by default.
 
