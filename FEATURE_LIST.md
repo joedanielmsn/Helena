@@ -845,3 +845,19 @@ Helena Desktop should support:
 8. **Update management:** Check for updates and prepare them, while requiring user approval before installing significant updates or making consequential changes.
 
 Helena should not silently abandon unfinished work during shutdown. Track task state and recovery checkpoints, explain what can and cannot be safely resumed, and avoid claiming that external or delegated work was stopped unless verified. Startup and shutdown processes should be robust, configurable and respectful of the owner's control.
+
+## Backup, versioning and disaster recovery
+
+Helena Desktop should provide a comprehensive backup and recovery system:
+1. **Memory and database backups:** Automatically back up memories, indexes and databases, preserving provenance and relationships.
+2. **Configuration versioning:** Maintain recoverable versions of Helena's configuration and user settings.
+3. **Workspace recovery:** Back up Helena's independent workspace, including research, projects, prototypes and creative work.
+4. **Git-based code versioning:** Use Git for Helena's source code, scripts and tools, with clear commit history and safe branch practices.
+5. **Encrypted sensitive backups:** Encrypt sensitive backup data and protect keys and credentials separately.
+6. **Granular restore:** Restore individual files, memories or components, as well as complete supported environments.
+7. **Integrity and corruption recovery:** Detect corrupted data and recover from verified healthy backups where possible.
+8. **Configurable schedules and retention:** Let the owner configure backup frequency, retention and storage limits.
+9. **Optional external backups:** Support external backup destinations only with explicit authorisation and clear disclosure of what data leaves the device.
+10. **Recovery testing:** Periodically verify backup integrity and test restoration safely, without overwriting live data.
+
+Backups must preserve privacy, access controls, provenance and version history. Personal memories, credentials, private vault contents and model weights must not be casually committed to GitHub. Secrets should never be stored in ordinary source control. External backup, retention and deletion behaviour must be transparent and user-controlled. Recovery procedures should be documented and tested, and Helena must report verification failures honestly.
