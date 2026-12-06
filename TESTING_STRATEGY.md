@@ -4,14 +4,14 @@
 
 
 ## Goals
-Verify functional correctness, security, privacy, reliability, resource use and usability on the supported CachyOS environment. A green unit suite alone is not release readiness.
+Verify functional correctness, security, privacy, reliability, resource use and usability on the supported Windows 11 x64 environment. A green unit suite alone is not release readiness.
 
 ## Test levels
 - Unit: deterministic logic, schemas, policy and state transitions.
 - Component: runtime, memory, model, voice, renderer, tools and integrations with controlled fakes.
 - Integration: real contracts, IPC, storage, provider adapters and lifecycle.
 - End-to-end: owner workflows across UI, conversation, memory, tools and permissions.
-- Platform/system: CachyOS, compositor, multi-monitor, tray, startup, installer and hardware.
+- Platform/system: Windows 11 build, DWM, multi-monitor/DPI, tray, startup, installer and hardware.
 - AI evaluation: task quality, factuality, calibration, routing, policy compliance and uncertainty.
 - Security/adversarial: prompt injection, malicious extensions/agents, permission bypass, path traversal, credential leakage and sandbox boundaries.
 - Performance/stability: startup, idle/active resource use, latency, thermals, long runs, crashes and recovery.
@@ -42,7 +42,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 
 ## IPC and contract validation
 - Add generated-code consistency and Protobuf backward-compatibility checks to CI; test unknown fields and supported schema evolution.
-- Test Rust Tonic ↔ Python gRPC interoperability over filesystem UDS on CachyOS.
+- Test Rust Tonic ↔ Python gRPC interoperability over the validated Windows transport (named pipes or authenticated loopback fallback).
 - Test UI and renderer JSON-RPC framing, schema validation, request correlation, notifications, reconnect and protocol-version negotiation over QLocalSocket.
 - Test socket directory and file permissions, peer identity checks, rejection of unexpected clients, malformed/oversized frames, resource exhaustion and permission-boundary enforcement.
 - Test gRPC deadlines, cancellation, streaming flow control, bounded concurrency, backpressure, worker crashes and core shutdown.
@@ -80,7 +80,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Benchmark whisper.cpp as an alternative transcription implementation before finalising the primary streaming ASR path.
 ## Plugin/tool sandbox validation
 - Verify Wasmtime component isolation, host capability allow-lists, memory/fuel/time/output limits and ABI compatibility.
-- Verify Bubblewrap namespace setup and effective filesystem/process/network isolation on the supported CachyOS kernel.
+- Verify the selected Windows AppContainer/restricted-token/Job Object/ACL worker isolation profile and effective filesystem/process/network restrictions.
 - Test Landlock availability and enforcement; test reviewed seccomp profiles where supported.
 - Test sandbox setup failure: untrusted code must be refused, never run unsandboxed by fallback.
 - Attempt path traversal, symlink escapes, undeclared file access, home/session-bus/display access and network access; all must be denied unless specifically granted.
@@ -88,7 +88,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test CPU/memory/process/file-descriptor/output exhaustion, cancellation, timeout, worker crash, restart, revocation and quarantine.
 - Verify systemd user-unit restrictions actually applied; do not assume unsupported directives are enforced.
 ## Packaging, update and release verification
-- Build PKGBUILD in a clean supported CachyOS/Arch environment and verify dependency closure and package contents.
+- Build and install the Windows installer in a clean Windows 11 x64 environment and verify dependency closure, signatures where available, upgrade and uninstall behavior.
 - Verify source checksums/signatures and release artifact attestations against the expected repository/workflow identity.
 - Generate and inspect the SBOM; check for untracked bundled assets, model weights, secrets and private data.
 - Test fresh install, upgrade, downgrade/rollback, uninstall and reinstall while preserving user data/configuration.
@@ -140,14 +140,14 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify corrections, supersession and deletion remove all derived embeddings and cached results.
 - Measure batch embedding CPU/RAM/latency and ensure background embedding does not block foreground interactions.
 ## Audio device integration tests
-- Test CPAL PipeWire backend selection on CachyOS, then PulseAudio/ALSA fallback.
+- Test CPAL WASAPI device selection, microphone permissions, device hot-plug and interruption on Windows 11.
 - Test device enumeration, default-device changes, unplug/replug, suspend/resume and stream recovery.
 - Test common sample rates, channel layouts and sample formats; verify resampling correctness.
 - Measure input/output latency, underruns, overruns, callback duration and CPU usage.
 - Verify callbacks perform no blocking I/O, model inference, unbounded allocation or blocking locks.
 - Verify permission revocation stops capture promptly and indicators reflect actual capture state.
 ## Qt desktop shell validation
-- Build with the pinned Qt 6.12.x patch and CMake on CachyOS; verify module deployment and licence notices.
+- Build with the pinned Qt 6.12.x Windows MSVC kit; verify windeployqt deployment, QML modules, MSVC runtime and licence notices.
 - Test transparent windows, focus/taskbar/workspace behaviour, always-on-top, dragging, resizing and multiple windows.
 - Test high-DPI scaling, multi-monitor hot-plug, mixed scaling and compositor/session differences.
 - Measure idle/active CPU, GPU, RAM, frame pacing and startup time on the target laptop.
@@ -194,7 +194,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Run cargo-deny licence/advisory/bans/source checks and pip-audit against locked Python dependencies in CI.
 - Test CI fails on new unapproved licences, known vulnerable dependencies, unpinned dependencies and unexpected package sources.
 ## Python runtime compatibility tests
-- Build and install the locked Python environment on supported CachyOS x86-64 using CPython 3.14 GIL-enabled.
+- Build and install the locked Python environment on Windows 11 x64 using the pinned CPython version and verified Windows wheels.
 - Verify grpcio, grpcio-tools, Pydantic and sherpa-onnx wheels/install paths for the exact pinned versions.
 - Test gRPC async cancellation, deadlines, worker restart and malformed Protobuf/Pydantic payloads.
 - Verify CPU-heavy work does not block event loops and process-worker concurrency is bounded.
@@ -206,7 +206,7 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Test AT-SPI enumeration, accessible actions, event updates and applications with missing/incomplete accessibility trees.
 - Verify vision fallback only runs during an approved ScreenCast session and marks uncertainty.
 - Test cap-std directory boundaries, path traversal, symlink escapes, revoked capabilities and file-type changes.
-- Validate on CachyOS KDE Wayland and X11 fallback; verify graceful degradation on unsupported compositors.
+- Validate on Windows 11 DWM, display scaling, multi-monitor hot-plug and supported window/input behavior.
 ## Browser and terminal isolation tests
 - Verify Playwright always uses Helena's dedicated profile and cannot access the user's default browser profile/cookies.
 - Verify unauthenticated contexts are ephemeral and authenticated persistence is disabled if OS keyring encryption is unavailable.
