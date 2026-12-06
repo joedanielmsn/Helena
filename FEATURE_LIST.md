@@ -930,3 +930,17 @@ Help should be discoverable and understandable without requiring the owner to se
 - Translate documents and messages when requested, preserving meaning and formatting where possible.
 - Provide offline language capabilities where installed models and resources support them.
 - Allow Helena to learn additional languages as capabilities expand; track proficiency and communicate uncertainty rather than overstating fluency.
+
+
+## Update and Version Management
+- Automatically check for available application and component updates.
+- Offer stable, experimental and development channels with clear risk descriptions.
+- Provide detailed changelogs and update previews explaining proposed changes.
+- Check dependencies, compatibility and system requirements before applying updates.
+- Create and verify appropriate backups before significant updates.
+- Support rollback to a previous known-good version where technically feasible.
+- Update modular components independently when safe and compatible.
+- Clearly highlight security updates and their urgency.
+- Allow Helena to research, assess and prepare update plans independently.
+- Require owner approval before significant installations, protected production changes or consequential updates.
+- Report update status, validation results, failures and limitations honestly.
