@@ -263,3 +263,22 @@ Research references:
 - age format and Rust library: https://docs.rs/age/latest/age/ and https://github.com/FiloSottile/age
 
 **Status:** Secret Service + Rust keyring integration and age-format encrypted backups selected as the direction. Verify KWallet/Secret Service behaviour on the target CachyOS desktop, locked/unavailable states, credential revocation and backup/restore before release.
+## AI provider gateway and zero-spend policy — selected architecture
+**Single authority:** Implement a Rust-owned Model Gateway and provider registry inside the trusted core. It owns provider selection, capability metadata, credentials access, quotas, request limits, retries/fallbacks and spend policy. Python workers request model operations through versioned Protobuf/gRPC contracts; they do not independently select providers or store general provider credentials. This keeps external model traffic and the zero-spend gate under one authority.
+
+**HTTP clients:** Use Tokio-compatible Rust `reqwest` for provider HTTPS requests, with strict TLS verification, redirect restrictions, explicit connect/read/total timeouts, bounded response sizes and streaming cancellation. Python uses `httpx.AsyncClient` for other authorised asynchronous HTTP integrations where a Python library is appropriate. Do not add an independent API proxy/gateway for 1.0.
+
+**Provider abstraction:** Define a small provider-neutral request/response interface and explicit capability declarations per model: context limits, input modalities, structured output, tool-call support, streaming, token accounting, rate limits, region/retention policy and cost classification. Use an OpenAI-compatible adapter only for documented compatible endpoints; implement native adapters when compatibility is incomplete. Never assume compatibility from a provider's marketing claim. Validate model capabilities with contract tests.
+
+**Zero-spend enforcement:** Default-deny all remote model calls. A provider/model is eligible only when its current terms/pricing are reviewed and its cost is explicitly verified as zero for the intended usage. Unknown, missing, ambiguous or changed pricing; uncertain billing status; quota exhaustion; absent usage metadata; or policy-service failure means block the request before network transmission. Do not rely solely on provider-reported price or a third-party proxy's budget counter. Enforce local request/token/concurrency quotas and retain an auditable usage record. No paid/chargeable request can be made unless the owner explicitly changes the spending policy through a separate approval flow; no agent or plugin can do this.
+
+**Privacy and eligibility:** Before sending context, apply the local privacy firewall and minimise the payload. External provider use must comply with that provider's current eligibility/age terms and the user's permissions. Do not automate account creation, bypass age checks or represent a provider as available when its terms do not permit use.
+
+**Why no LiteLLM proxy in 1.0:** LiteLLM has broad provider support and budget/rate-limit features, but a separate proxy plus its configuration/database/cache would duplicate the Model Gateway and create another policy/configuration surface. A single-user local product benefits from a smaller Rust-owned authority. Reconsider only if provider breadth or operational needs materially justify it.
+
+Research references:
+- Reqwest async Tokio HTTP client: https://docs.rs/reqwest/latest/reqwest/
+- HTTPX async client and streaming: https://www.python-httpx.org/async/
+- LiteLLM budgets/rate limits (evaluated alternative): https://docs.litellm.ai/docs/proxy/budgets and https://docs.litellm.ai/docs/proxy/organization_budgets
+
+**Status:** Rust-owned Model Gateway and fail-closed zero-spend policy selected. Exact provider allowlist, model catalogue and eligibility/pricing review are maintained as changeable data and must be revalidated before activation.
