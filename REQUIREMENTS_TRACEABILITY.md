@@ -18,12 +18,12 @@
 | Feature List section / capability | Implementation tasks | Acceptance evidence |
 |---|---|---|
 | §1 Identity and experience | P3-08..P3-09, P4-06, P6-07..P6-08 | Character Bible behaviour and presentation evaluations; consistent identity across text, voice and hologram |
-| §2 Desktop application | P3-01..P3-06, P3-11..P3-12, P5-09..P5-13, P7-11 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
+| §2 Desktop application | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17, P7-11..P7-12 | Lifecycle, navigation, conversation, settings, notifications, custom layouts, onboarding and recovery tests |
 | §3 3D character and persistent desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16 | Godot prototype; overlay, animation, focus, click-through, multi-monitor, crash isolation and lip-sync tests |
-| §4 Listening and interaction | P0-07, P4-15..P4-19, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
-| §5 Personality, autonomy and time awareness | P4-06..P4-08, P5-09, P5-16, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
-| §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
-| §7 Privacy, memory and local-first operation | P2-03, P2-09, P2-13, P2-15, P4-09..P4-14, P5-10, P7-04 | Permission, retention, deletion, external-disclosure, export, backup and restore evidence |
+| §4 Listening and interaction | P0-07, P4-15..P4-19, P4-22, P5-14..P5-16 | Voice, wake-key/word, VAD, turn-taking, interruption, camera and ambient sound permission tests |
+| §5 Personality, autonomy and time awareness | P4-06..P4-08, P4-22, P5-09, P5-16..P5-17, P6-05..P6-09 | Conversation/behaviour evaluations, proactive-interruption tests, project continuity and safe autonomy tests |
+| §6 AI model and runtime | P0-06, P2-14, P4-01..P4-08, P4-20..P4-22, P4-22 | Model benchmark reports, zero-spend enforcement, routing, delegation, fallback and resource tests |
+| §7 Privacy, memory and local-first operation | P2-03, P2-09, P2-13, P2-15, P2-17, P4-09..P4-14, P5-10, P7-04, P7-12 | Permission, retention, deletion, external-disclosure, export, backup and restore evidence |
 | §8 Operating-system direction | Helena OS is post-1.0; Desktop OS integration: P5-08, P7-06 | Desktop uses standard integration and remains independently installable; no OS respin before separate approval |
 | §9 Engineering principles | P1-01..P1-12, P2-01..P2-16, P7-01..P7-10 | CI, modularity, contracts, test coverage, reliability, licence and release evidence |
 | §10 Ideas to explore / autonomy and learning | P4-06..P4-08, P6-05..P6-09 | Preserve each idea's product status; implement only where approved and mapped to a bounded task |
@@ -34,7 +34,7 @@
 |---|---|
 | Independent judgement, disagreement and honest uncertainty | P4-06..P4-08 |
 | Curiosity, sharing discoveries and evolving interests | P4-06, P6-05, P6-07 |
-| Humour, contextual tone and emotional continuity | P3-09, P4-06, P4-16 |
+| Humour, contextual tone and emotional continuity | P3-09, P4-06, P4-16, P4-22 |
 | Memory capture, retention, review and evolving categories | P4-09..P4-14 |
 | Memory retrieval, temporal/associative links and supersession | P4-10..P4-13 |
 | Independent learning, knowledge map and learning verification | P6-05, P6-07, P6-09 |
@@ -46,7 +46,7 @@
 | Capability | Tasks |
 |---|---|
 | One local central coordinator | P4-01..P4-06 |
-| Free/zero-cost online specialist models | P4-03..P4-04, P4-07 |
+| Free/zero-cost online specialist models | P4-03..P4-04, P4-07, P4-20..P4-21 |
 | Multi-model collaboration and disagreement resolution | P4-07..P4-08 |
 | Tool/skill registry and discovery | P6-03..P6-05 |
 | Autonomous tool creation in isolated workspaces | P2-10..P2-12, P6-04, P6-09 |
@@ -79,15 +79,15 @@
 | Capability | Tasks |
 |---|---|
 | Separate Helena identity and transparent AI identity | P6-10 |
-| User-authorised account/service integrations | P2-09, P6-10 |
+| User-authorised account/service integrations | P2-09, P6-10, P6-13..P6-14 |
 | Website, social and community participation | P6-10, with platform eligibility and explicit send/publish approval |
 | Multi-agent delegation and collaborator network | P4-07, P6-06 |
 | Integrated terminal | P5-06 |
 | Dedicated browser profile and isolated contexts | P5-07 |
-| Databases and knowledge infrastructure | P2-07..P2-08, P4-09..P4-14 |
+| Databases and knowledge infrastructure | P2-07..P2-08, P2-17, P4-09..P4-14 |
 | API connectors and integration platform | P4-03, P6-01, P6-10 |
-| Plugin marketplace and trust lifecycle | P6-01..P6-05 |
-| Scheduling and task management | P2-08, P5-09, P6-07 |
+| Plugin marketplace and trust lifecycle | P6-01..P6-05, P6-13..P6-14 |
+| Scheduling and task management | P2-08, P5-09, P5-17, P6-07 |
 | Notifications and reminders | P5-09 |
 | Self-monitoring and diagnostics | P1-08, P2-02, P2-13..P2-15, P5-10 |
 
@@ -95,19 +95,19 @@
 
 | Capability | Tasks |
 |---|---|
-| Navigation, command palette and custom workspaces | P3-03, P3-12 |
+| Navigation, command palette and custom workspaces | P3-03, P3-12, P3-14 |
 | Unified multimodal conversation | P3-06, P4-15..P4-16 |
 | Desktop presence and notification bubbles | P3-04, P5-09 |
 | Themes and interface customisation | P3-02, P3-12 |
-| Live widgets and extensible widget system | P5-12, P6-03 |
+| Live widgets and extensible widget system | P3-14, P5-12, P6-03 |
 | Unified search | P4-10..P4-12, P5-05, P5-11 |
 | Security Centre and granular permissions | P2-03, P2-13, P2-15, P5-10 |
 | Personalised Home and activity timeline | P3-03, P5-09, P5-12 |
-| Single-user model | P3-01..P3-03; no guest or multi-profile subsystem |
+| Single-user model | P3-01..P3-03, P3-13; no guest or multi-profile subsystem |
 | Accessibility and usability | P3-05, P3-11 |
 | Performance and resource management | P0-02, P2-14, P7-05 |
 | Startup, shutdown and session continuity | P2-01..P2-02, P3-01, P7-06 |
-| Backup, versioning and disaster recovery | P2-07..P2-08, P4-13, P7-04 |
+| Backup, versioning and disaster recovery | P2-07..P2-08, P2-17, P4-13, P7-04, P7-12 |
 | Controlled self-improvement | P2-10, P6-09 |
 | Installer and first-time setup | P7-06, P7-11 |
 | Documentation and help centre | P7-09 |
@@ -115,7 +115,7 @@
 | Multilingual support and localisation | P3-11, P4-15 |
 | Update and version management | P7-06..P7-08 |
 | Error handling, diagnostics and recovery | P1-08, P2-02, P7-04 |
-| Storage, import/export and portability | P2-07, P4-09..P4-14, P7-04 |
+| Storage, import/export and portability | P2-07, P2-17, P4-09..P4-14, P7-04, P7-12 |
 | Extensibility and desktop integration | P5-08, P6-01..P6-05 |
 
 ### 1.6 Technical architecture and open-source governance
@@ -138,15 +138,15 @@
 | Voice and speech system | P4-15..P4-19 |
 | Holographic rendering | P0-05, P3-07..P3-10 |
 | Networking and communication | P1-04..P1-05, P2-05..P2-06, P4-03, P6-01, P6-10 |
-| Security and privacy | P2-03, P2-09..P2-15, P4-04, P5-01..P5-16, P6-01..P6-12 |
-| Reliability and fault tolerance | P2-01..P2-16, P7-04 |
+| Security and privacy | P2-03, P2-09..P2-15, P4-04, P5-01..P5-16, P6-01..P6-14 |
+| Reliability and fault tolerance | P2-01..P2-17, P7-04 |
 
 ## 2. PROJECT_SPECIFICATION.md traceability
 
 | Project Specification section | Implementation mapping |
 |---|---|
 | §§1–3 Vision, identity and delivery scope | All phases; Desktop 1.0 gates G0–G7 |
-| §4 Desktop application requirements | P3-01..P3-06, P3-11..P3-12, P5-09..P5-13, P7-11 |
+| §4 Desktop application requirements | P3-01..P3-06, P3-11..P3-14, P5-09..P5-13, P5-17, P7-11..P7-12 |
 | §5 Avatar and desktop presence | P0-05, P3-04, P3-07..P3-10, P4-16 |
 | §6 Listening, wake and conversation | P4-15..P4-19, P5-14..P5-16 |
 | §7 AI model and runtime management | P0-06, P2-14, P4-01..P4-08 |
@@ -158,7 +158,7 @@
 | §13 Reliability, performance and user experience | P2-01..P2-16, P3-05, P7-04..P7-05 |
 | §14 Testing and acceptance | P1-06..P1-08, P7-01..P7-05 |
 | §15 Suggested implementation roadmap | Superseded by IMPLEMENTATION_MASTER_PLAN.md |
-| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-042 |
+| §16 Open decisions | Current status is DECISIONS_AND_ADRS.md D-001 through D-045 |
 | §17 Coding-agent instructions | Superseded by HERMES_INSTRUCTIONS.md |
 | §18 Definition of success | Gate G7 and owner 1.0 acceptance |
 
@@ -183,7 +183,7 @@
 | §12 Independent activity and proactivity | P5-09, P6-07..P6-09 |
 | §13 Temporal awareness | P4-09..P4-13, P5-09 |
 | §14 Memory and privacy | P2-03, P4-09..P4-14, P5-10 |
-| §15 Stable principles and boundaries | P2-03, P5-10, P6-03..P6-04 |
+| §15 Stable principles and boundaries | P2-03, P5-10, P6-03..P6-04, P6-13..P6-14 |
 | §16 Still to decide / validate | Creative/character details remain governed by the Character Bible; they do not authorise stack changes |
 
 ## 4. Unmapped-requirement rule
@@ -197,3 +197,31 @@ Before closing any milestone:
 6. Update this matrix when task IDs or feature scope changes.
 
 **Release condition:** P7-01 must verify this matrix against the current FEATURE_LIST.md, PROJECT_SPECIFICATION.md and CHARACTER_BIBLE.md. Any unmapped 1.0 requirement blocks G7 unless the owner explicitly approves a documented exception.
+
+
+## 5. Explicitly deferred or gated capabilities
+
+The following items remain in the exploratory portion of FEATURE_LIST.md and are not silently promoted into Desktop 1.0:
+
+| Capability | 1.0 treatment | Reason / future gate |
+|---|---|---|
+| Familiar-person visual recognition | Disabled; P6-12 is a gate only | Requires separate owner approval, informed consent from each enrolled person, local-only design and privacy review |
+| Familiar-speaker identification | Disabled by default; not part of 1.0 | Requires separate biometric/privacy review, consent and a reliable technical basis |
+| Room-scale 3D mapping and persistent spatial tracking | Deferred | Camera landmark pipeline is not a validated room-mapping system; avoid implying spatial precision |
+| Continuous physical-activity recognition | Deferred | Not needed for core companion experience; requires proportionate sensing and separate evaluation |
+| Ambient-light estimation and automatic environmental adaptation | Exploratory | No guaranteed ambient-light sensor; do not infer lighting from unrelated camera access without a separate design |
+| Helena-owned external email/social accounts and public profile | Deferred | Requires provider-specific age/audience terms, transparent AI identity, owner approval and external-action safeguards |
+| Autonomous social-media/community posting or messaging | Not autonomous in 1.0 | Read/research may be considered through approved APIs; all outward communication requires point-of-action approval |
+| Unlisted account connectors | Disabled until individually reviewed | D-043 provider manifest, D-045 OAuth path, official API, age/audience/region and privacy review required |
+| Calendar sync | Optional future connector | P5-17 local reminders work independently; calendar access requires separate connector approval and scopes |
+| FreeLLMAPI runtime routing | Candidate only; P4-21 feasibility spike | Rust must know and approve the actual upstream before dispatch and every fallback; no Premium or paid route |
+
+## 6. New decision and task coverage
+
+- D-043 / P4-20: provider eligibility, application-audience, privacy and zero-spend manifest.
+- D-044 / P4-21: FreeLLMAPI feasibility only; not a production dependency.
+- D-045 / P6-13..P6-14: OAuth/OIDC account connector lifecycle with separate capability grants.
+- P2-17 / P7-12: encrypted backup/restore and portable import/export.
+- P3-13..P3-14: system tray lifecycle and extensible widget host.
+- P4-22: personality/behaviour runtime and Character Bible evaluation.
+- P5-17: time-zone-aware local scheduling and reminders.
