@@ -243,3 +243,12 @@ Record test ID, requirement/task IDs, commit, environment, exact command/procedu
 - Verify unknown or age/audience-incompatible connectors remain disabled under D-043.
 - Verify read-only grants cannot invoke write/send/publish actions; consequential external actions pause for point-of-action confirmation.
 - Verify no connector can create external accounts or social profiles autonomously in Desktop 1.0.
+
+
+## Product completeness and continuity tests
+- Verify system-tray presence, close-to-hide, explicit exit confirmation, startup/shutdown and session recovery on the target desktop.
+- Verify widget add/remove/reorder/layout persistence, resource limits and capability isolation.
+- Evaluate personality and behaviour against CHARACTER_BIBLE.md for stable identity, contextual tone, curiosity, respectful disagreement, uncertainty, apology/repair and non-intrusive proactivity; reject manipulative, dependent or fabricated-human-experience behaviour.
+- Test reminder recurrence, timezone changes, daylight-saving transitions, snooze/dismiss, DND priorities, restart recovery, cancellation and duplicate-delivery prevention.
+- Test encrypted backup creation, integrity verification, corrupted archive rejection, granular restore preview, rollback and recovery after interrupted backup/restore.
+- Test portable export/import round trips, stable IDs/links/provenance, duplicate handling and default exclusion of credentials/secrets.
