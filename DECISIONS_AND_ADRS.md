@@ -53,6 +53,7 @@ Product requirements are recorded in PROJECT_SPECIFICATION.md, FEATURE_LIST.md a
 | D-045 | OAuth Authorization Code + PKCE S256 via system browser; scoped/revocable connector grants | Selected architecture; connector-specific reviews pending |
 | D-046 | llama.cpp/llama-server as supervised local inference runtime; Rust retains all policy authority | Selected; target performance and security validation pending |
 | D-047 | Godot Mobile renderer initial hologram profile; Compatibility fallback; Forward+ only if justified | Selected starting profile; CachyOS/compositor and resource prototype pending |
+| D-048 | Markdown canonical memory + SQLite FTS5/BM25 and exact local vector ranking; RRF hybrid retrieval; no vector DB/extension by default | Selected direction; recall/rebuild evaluation pending |
 | D-044 | FreeLLMAPI as optional OpenAI-compatible upstream router behind Rust Model Gateway | Candidate only; security and provider-policy feasibility pending |
 
 ## Remaining ADR validation map
@@ -439,3 +440,14 @@ Research references:
 - Risk: Per-pixel transparency and window behaviour vary by GPU driver, display manager and compositor, even though Godot documents Linux X11/Wayland support. This must be validated on the actual CachyOS session.
 - Acceptance: Prototype transparent window, always-on-top/workspace behaviour, click-through and hit regions, multi-monitor/DPI, animation smoothness, idle/active GPU and VRAM while local inference is loaded, frame pacing, crash recovery and reduced-motion. Record exact compositor/driver/Godot versions and measurements.
 - Sources: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html ; https://docs.godotengine.org/en/4.6/classes/class_displayserver.html
+
+
+## D-048: Memory retrieval and derived indexes
+- Status: Accepted direction; retrieval and recovery evaluation pending
+- Date: 2026-12-06
+- Decision: Markdown remains canonical and portable. Use SQLite/FTS5 for lexical search and metadata; store normalised 384-dimensional float32 multilingual-e5-small embeddings in SQLite and perform exact in-process cosine ranking for the initial single-user corpus. Combine lexical and semantic ranked lists using Reciprocal Rank Fusion (RRF). Do not add a vector extension or separate vector database in 1.0 by default.
+- Rationale: The memory corpus is initially local and single-user. Exact ranking avoids another extension/daemon and keeps the database rebuildable. FTS5 provides BM25 lexical retrieval; E5 provides multilingual semantic retrieval. RRF avoids combining raw BM25 and cosine values on incomparable scales.
+- Model handling: multilingual-e5-small is MIT-licensed, has 384-dimensional embeddings, a 512-token input limit and supports multilingual retrieval. Use the required passage-prefix for stored chunks and query-prefix for search queries, including non-English inputs. Normalise vectors consistently. Keep exact model revision/hash and chunker/preprocessing version.
+- Data integrity: Markdown records are the source of truth; SQLite, FTS and embeddings are derived. Rebuild all derived indexes from canonical records. Corrections, supersession and deletion must propagate to FTS and embeddings and be verifiable. Do not store full conversation transcripts by default.
+- Reversal: Add sqlite-vec or another vector index only when measured corpus size, latency and memory thresholds are exceeded and a benchmark proves the benefit.
+- Sources: https://www.sqlite.org/fts5.html ; https://huggingface.co/intfloat/multilingual-e5-small
