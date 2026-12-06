@@ -1113,3 +1113,20 @@ Adopt the following initial logical layers, with explicit interfaces and depende
 The owner has chosen a **copyleft** philosophy for Helena's own source code. The goal is to allow people to inspect, study, modify, fork and redistribute Helena while requiring distributed derivative works to remain open under the same or a compatible copyleft licence, subject to the actual licence terms. This is intended to protect the openness of the community-developed project rather than permit proprietary closed-source derivatives of the covered code.
 
 **GPL-3.0-or-later is the leading candidate to evaluate, not yet the formally selected project licence.** Before adoption, review compatibility with the selected GUI framework and every dependency/module, linking and plugin architecture, distribution method, contributions, assets and model-related materials. Keep the application licence distinct from licences for dependencies, plugins, model weights, datasets, voices, artwork and other assets. Publish clear contribution and third-party notice policies. Do not claim that all content or runtime models are covered by Helena's source-code licence.
+
+
+## Open-Source Community Contribution Model (Confirmed)
+
+Helena will use an open, community-oriented development model with:
+1. A public source repository and transparent project history.
+2. Community pull requests and code contributions.
+3. A public issue tracker for bug reports, discussion and feature requests.
+4. Community-developed plugins, tools, skills and integrations.
+5. A public development roadmap with clear status and priorities.
+6. Automated tests and CI checks before contributions are merged.
+7. Maintainer review for security-sensitive code, permissions, data handling and core architecture.
+8. Clear contribution guidelines, coding standards and developer documentation.
+9. Community translations and localisation.
+10. Community-maintained platform and application integrations.
+
+A formal plugin/extension ecosystem is a key part of this direction: independent developers should be able to add capabilities through documented, versioned interfaces without needing to modify Helena's core. Extensions remain untrusted by default, use least privilege and appropriate isolation, disclose their permissions, and cannot override Helena's core privacy, security or permission boundaries. Contribution and distribution policies must be consistent with the final copyleft licence and third-party dependency licences. Public contributions must not contain private memories, credentials, personal files, model weights or other owner data.
