@@ -21,7 +21,7 @@ Helena is intended to be a persistent, personality-led AI companion integrated i
 The project has two related but distinct deliverables:
 
 1. **Helena Desktop** — the first product to build. It contains the companion experience and the services required to make it work.
-2. **Helena OS** — a later Helena-oriented operating-system experience based initially on CachyOS. The intention is to reuse its installer and proven infrastructure where sensible rather than create an entire distribution and installer from scratch.
+2. **Helena OS** — a possible later Helena-oriented operating-system experience. It is deferred until Desktop 1.0 is stable and requires separate planning; no base distribution or installer is selected.
 
 The desktop application must come first. It should become coherent, useful, testable, and reliable before deep operating-system customization begins.
 
@@ -33,7 +33,7 @@ The desktop application must come first. It should become coherent, useful, test
 - One carefully selected local model as the normal primary model.
 - Hardware-aware model/runtime selection and resource management.
 - Long-term, inspectable memory, with Obsidian as the preferred direction.
-- A modular architecture that can later integrate with a customized CachyOS-based system.
+- A modular architecture that can support a separately approved future platform or OS initiative.
 - Confirmation before uncertain or consequential actions.
 
 This specification distinguishes agreed product direction from open engineering choices. Do not invent certainty where the project has not selected a framework, language, model, database, avatar engine, speech stack, or installer technology.
