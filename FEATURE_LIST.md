@@ -919,3 +919,14 @@ Help should be discoverable and understandable without requiring the owner to se
 - Clearly distinguish completed work, ongoing activity, failures/blockers and actions awaiting owner approval.
 - Keep notifications concise, actionable, configurable and non-intrusive; avoid notification fatigue.
 - Respect permissions for any external notification channel and never imply an external action has been completed unless verified.
+
+
+## Multilingual Support and Localisation
+- Support multiple interface and conversation languages, with the ability to configure them separately.
+- Detect the language being used and support natural language switching within a conversation.
+- Localise dates, times, numbers, measurements and other regional formats.
+- Provide supported voice options and language-appropriate pronunciation.
+- Support right-to-left layouts and text where applicable.
+- Translate documents and messages when requested, preserving meaning and formatting where possible.
+- Provide offline language capabilities where installed models and resources support them.
+- Allow Helena to learn additional languages as capabilities expand; track proficiency and communicate uncertainty rather than overstating fluency.
