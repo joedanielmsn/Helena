@@ -171,3 +171,21 @@ Research references:
 - sherpa-onnx supported TTS models and languages: https://k2-fsa.github.io/sherpa/onnx/tts/all/
 - whisper.cpp supported backends, quantisation, VAD and real-time example: https://github.com/ggml-org/whisper.cpp
 - Piper engine and voice licensing: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+## Holographic renderer — selected implementation direction
+**Selection:** Godot 4 as the leading renderer for Helena's dedicated, replaceable 3D hologram process. Use GDScript for ordinary scene, animation and presentation logic; do not add C# or C++ unless a measured need justifies it. Keep the renderer separate from the Qt/QML desktop shell and Rust core. The renderer owns presentation only: 3D scene, rig, facial/eye animation, gaze, gestures, animation blending, lip-sync presentation and visual effects. It does not own identity, memory, task planning, permissions, tool execution or sensor policy.
+
+**Integration:** The Rust core supervises renderer lifecycle and publishes validated presentation-state commands through the existing narrow UI gateway. Use JSON-RPC 2.0 messages over an authenticated loopback WebSocket endpoint for the Godot process (bound only to 127.0.0.1/::1, ephemeral port where practical, per-launch random capability token, strict origin/peer checks, payload limits and schema validation). The renderer must not expose a remotely reachable listener. The Qt shell continues to use QLocalSocket for its local UI bridge. The renderer has no direct access to privileged tools, memory stores, credentials or external network APIs. It must reconnect safely and request a fresh presentation snapshot after restart.
+
+**Why Godot:** Godot documents transparent windows on Linux/X11/Wayland, always-on-top, polygon-based mouse passthrough, window focus controls and screen-reader support. It provides built-in 3D skeletal animation and animation blending, reducing the amount of custom rendering/animation infrastructure Helena would otherwise need. Godot is MIT-licensed; include its licence and required third-party notices. Character models, rigs, animations, textures, audio and other assets have separate provenance/licence records.
+
+**Alternatives considered:** Bevy offers a Rust-native engine and animation capabilities, but would couple the renderer more tightly to the Rust ecosystem and require more custom work for desktop-overlay behaviour and authoring workflows. A custom Vulkan renderer would create unnecessary engineering and maintenance burden. Godot is therefore the stronger initial productivity and feature-completeness choice; Bevy remains a future alternative if Godot proves incompatible or too resource-intensive.
+
+**Prototype gate before final ADR-004 acceptance:** On the actual CachyOS desktop session and NVIDIA driver, test per-pixel transparency/alpha edges, always-on-top and workspace behaviour, click-through and interactive hit regions, dragging/positioning, multi-monitor/DPI/hot-plug, animation smoothness, idle and active GPU/CPU/RAM usage, frame pacing, startup/shutdown/crash recovery, IPC reconnection, reduced-motion/accessibility, packaging and licence notices. Compare at least one simple Bevy or native-window challenger only if Godot fails a material requirement. Record exact versions, test project, measurements and logs. Keep renderer failure isolated from conversation and core operation.
+
+Research references:
+- Godot feature list (transparent overlays, polygon mouse passthrough, always-on-top, screen readers): https://docs.godotengine.org/en/stable/about/list_of_features.html
+- Godot Window transparency and platform caveats: https://docs.godotengine.org/en/4.6/classes/class_window.html
+- Godot scripting-language guidance: https://docs.godotengine.org/en/stable/getting_started/step_by_step/scripting_languages.html
+- Godot MIT licence and third-party notices: https://godotengine.org/license/ and https://docs.godotengine.org/en/stable/about/complying_with_licenses.html
+
+**Status:** Godot 4 selected as the leading implementation direction; final acceptance remains conditional on the target-machine prototype and asset/dependency licence audit.
