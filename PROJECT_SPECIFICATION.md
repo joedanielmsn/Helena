@@ -577,6 +577,21 @@ Autonomy is bounded: Helena must obtain explicit approval before consequential c
 
 ---
 
+### Personal project dashboard and conversational activity briefing
+
+The Helena Desktop application must include a built-in Personal Projects Dashboard. It is the transparent, user-facing view of Helena's self-directed ambitions and work, not a separate website or service.
+
+The dashboard should show:
+- Current projects, goals, priorities, and brief explanations of why Helena chose them.
+- Research and building activity, with progress and last-updated information.
+- Completed work, discoveries, and prototypes, including links or ways to inspect available results.
+- Blockers, resource constraints, and decisions awaiting the user's approval.
+- Clear project controls so the user can inspect, pause, resume, or cancel work.
+
+Include a **"Show me what you've been up to"** action. When invoked, Helena should provide a natural conversational briefing—not merely dump an activity log—covering meaningful recent work, discoveries, progress, completed prototypes, challenges, unexpected ideas, and items needing the user's input or approval. She should tailor the briefing to what is relevant, distinguish completed and verified outcomes from work in progress or speculation, and avoid repeating trivial activity.
+
+The dashboard and briefing must be honest and auditable: show meaningful activity without exposing secrets or private data unnecessarily, never imply work happened when it did not, and preserve user control over background projects. This is a core feature of the desktop application.
+
 ## 12. Architecture guidance
 
 No programming language, UI framework, rendering engine, model runtime, database, or packaging tool has been finalized. The coding agent should research and recommend choices before locking them in.
