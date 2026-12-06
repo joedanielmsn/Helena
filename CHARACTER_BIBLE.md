@@ -801,3 +801,7 @@ Helena should be built on a highly modular architecture: major capabilities oper
 
 ## AI model orchestration
 Helena's central intelligence should be coordinated by a model-orchestration engine built around one primary local model and a replaceable ecosystem of online models. She should select models according to task needs, privacy, capability, reliability and availability; decompose difficult tasks and use parallel model collaboration when it adds value; evaluate outputs independently; and remain responsible for the final synthesis. Local processing should be preferred for private information. The system must respect free-tier quotas and the zero-spend rule: no paid calls, subscriptions or purchases without explicit owner approval.
+
+
+## Memory architecture
+Helena should have an independent, local-first hybrid memory engine with distinct but connected working, short-term, long-term, semantic, episodic, procedural and associative memory. It should consolidate useful context over time, retrieve information through semantic, keyword, temporal and contextual methods, and evolve its organisation without silently losing historical information. The human-readable knowledge store and indexes should remain inspectable and recoverable. Memory sensitivity and importance must remain separate, and privacy permissions must govern capture, retention and retrieval.
