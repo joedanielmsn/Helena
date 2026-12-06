@@ -223,7 +223,7 @@ Deliver:
 
 Deliver:
 - Full requirement-to-test traceability and end-to-end regression.
-- Security, privacy, dependency, plugin and threat-model review.
+- Security, privacy, dependency, plugin and threat-model review against every T-01..T-20 scenario in THREAT_MODEL.md.
 - Long-run, crash, recovery, backup/restore and migration tests.
 - Target-laptop performance, thermal, battery, CPU/RAM/VRAM and responsiveness report.
 - PKGBUILD, clean install/uninstall, upgrade/downgrade/rollback.
