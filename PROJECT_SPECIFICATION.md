@@ -1791,3 +1791,10 @@ These are owner-reported capabilities and must be verified during the initial en
 Hermes may execute multiple implementation tasks and milestones during a development run, provided it follows the approved, detailed implementation guide exactly. The guide is the controlling source of truth; Hermes must not improvise architecture, skip prerequisites, silently change scope or treat its own assumptions as approved requirements.
 
 The plan must explicitly define task dependencies, safe parallelisation boundaries, shared-file/resource conflict handling, milestone gates, required tests and evidence, and conditions that require stopping for owner review. Parallel work is permitted only for independent tasks whose dependencies and interfaces are already specified. Changes to shared interfaces, architecture, security, privacy, permissions, data migrations or protected system state require the defined review/approval gate. Hermes must report deviations, blockers and unresolved assumptions rather than conceal or guess.
+
+
+## Implementation Planning — Owner Oversight and Approval Boundaries
+
+The owner approves major architectural decisions, consequential system changes and any spending. Hermes independently handles routine implementation work within the approved plan, including coding, debugging, testing and documentation. Minor implementation details that do not change approved requirements or architecture may be resolved by Hermes and documented.
+
+The planning package must define clear escalation triggers so Hermes does not ask the owner to approve every minor coding decision, but must stop and request approval for major architecture changes, security/privacy/permission changes, consequential system modifications, destructive or irreversible operations, external disclosure of private data, or any paid/chargeable action. Implementation reports and milestone evidence will be reviewed by the owner, with planning and technical guidance supplied through this project conversation. Hermes must never treat general machine or repository access as blanket approval for these restricted actions.
